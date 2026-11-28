@@ -1,0 +1,65 @@
+# Validation and acceptance
+
+Status: proposed checks, not test results. Phase 0 document verification is separate from future production validation.
+
+## Gate outcomes
+
+Each check returns `pass`, `fail`, or `review_required`, with input hashes, tool/check version, measurements, thresholds if applicable, and evidence. A stage advances only when mandatory technical checks pass and required human decisions are present. Never convert a subjective unknown into an automated pass. Warnings are visible and have an explicit owner/disposition. “Seamless” is a verified claim per output revision, not an assumed property of a template name.
+
+## Reference verification
+
+Verify image decoding, dimensions/aspect, standalone composition rather than a collage, absence of obvious watermarks/logos/unwanted text, provenance/rights completeness, and relation to the original concept. Analyze camera/composition, geometry budget, materials/lights, practical Eevee techniques, animated elements, motion path, periodic strategy, and expected deviations. Flag infeasible volumetrics/simulation details before creating a scene. Inspect similarity candidates alongside reference and concept; independent authorship cannot be proved by a low score. Human confirms MVP feasibility/rights and selected reference.
+
+## Loop methodology
+
+For proposed 10-second 30 fps MVP, `N=300`. Evaluate periodic state using phase `((f-1) mod N)/N`. Deliver frames 1 through N, not N+1. A validation-only frame N+1 corresponds to the same periodic state as frame 1; it is never appended to the final video. Wrapping a camera/object abruptly is acceptable only if the visible scene and temporal effects remain continuous.
+
+Check object transforms, camera/lens, materials, emission, lights, procedural noise/time inputs, particles/instances, and any compositing. Random choices use recorded seeds and periodic fields. Stateful simulation needs a proven periodic bake; MVP should prefer analytic periodic motion. Test temporal accumulation, motion blur and history warm-up on the selected Eevee build; transform equality alone is insufficient.
+
+Measure frame 1 versus validation-only frame N+1 using identical rendering conditions and a documented image metric. Also compare the actual wrap transition N→1 against neighboring transitions (including motion direction/speed and brightness). First and last delivered frames are adjacent samples, so they should not be required to be identical. Duplicate endpoints can create a visible pause even when an endpoint metric passes.
+
+Thresholds are calibrated in Phase 4 using a known-good tunnel and deliberately broken variants; record values and metric version in configuration. Until calibrated, loop result remains `review_required`. No universal SSIM/pixel-difference cutoff is asserted here. Inspect repeat playback for at least three cycles at normal speed and at the seam, in both preview and final delivery encodes. Human visual review is mandatory for the first MVP.
+
+## Visual and technical quality
+
+Inspect reference-to-scene fidelity without requiring literal reproduction. Look for clipping, z-fighting, aliasing, banding, flicker, sudden exposure/color changes, distracting noise, broken geometry, visible instance wraps, watermarks/text, and near-duplicate composition. Review stills at delivery resolution plus whole-video playback; a few sample frames cannot establish temporal quality. HD must remain clear after downscale.
+
+Probe actual video properties: codec/container/profile, pixel format, dimensions, progressive scan, square pixels, exact rational FPS, decoded frame count, duration, color primaries/transfer/matrix/range, bitrate where constrained, and unwanted audio streams. Fully decode each final output; a zero encoder exit code or FFprobe header alone is insufficient. Check duration against N/FPS with an explicitly chosen timebase tolerance; the proposed N=300 at 30/1 implies 10 seconds and exactly 300 delivered frames. Validate loop again after encoding/conversion because timing or duplicated frames may change the seam.
+
+Native 4K evidence includes scene/render settings and frame dimensions, not merely the encoded resolution. HD conversion retains source timing/content and source checksum. Metadata must list actual measured properties separately for both variants. A profile mismatch blocks target-platform readiness even if generic technical validation passes.
+
+## Behavioral acceptance cases
+
+| ID | Scenario and expected result | Requirements |
+| --- | --- | --- |
+| T01 | Relocate a fixture workspace; relative paths still resolve. Attempt `..`, absolute outputs, symlink/junction escape, unsafe slug/case collision, and occupied filename; reject without changing existing bytes | R01, R09, R22 |
+| T02 | Add an enabled category/subcategory through valid JSON; plan uses it without core code changes. Invalid IDs or retired/new content mismatch produce clear errors | R03 |
+| T03 | Studio routes concept, reference, Blender, validation, render, conversion, metadata, publisher tasks. Direct specialist/CLI mutation still uses state guards; no duplicate responsibility implementation | R02, R04 |
+| T04 | Exact concept hash/signature collides and is rejected/resolved before generation. Similar palette/composition/motion flags human review; distinct concept proceeds with recorded evidence. Batch reservation prevents race | R05, R16 |
+| T05 | Provider absent saves prompt and waits. Corrupt image, collage, missing provenance, infeasible scene, rejected/unconfirmed reference each prevents Blender project/master copy. Approved valid standalone reference allows transition | R06, R07, R11 |
+| T06 | Copy master then construct scene; before/after master hashes match. Existing scene/reference/video hashes survive retries and revision. Missing dependencies or incompatible master block safely | R08, R09, R22 |
+| T07 | Known-good periodic scene passes calibrated metrics and human repeat playback. Broken endpoint, nonperiodic light, camera jump, duplicate endpoint and flicker fixtures fail or require review; final encode checked separately | R10, R11 |
+| T08 | Missing/rejected preview approval prevents final render. Changing scene/seed/reference/profile invalidates relevant approvals. Required human approvals cannot be created by automated validator | R12 |
+| T09 | Interrupt render after some complete frames; resume reuses only verified matching frames. Partial/corrupt frames render to new paths. 4K and HD fully decode with expected timing/resolutions; original checksum unchanged | R13, R16 |
+| T10 | Metadata grounded in actual video; relevant ranked English keywords only, no padding, actual filenames/variant properties, one active metadata.md. Missing/stale platform rules, over-limit keywords, false loop claims, unresolved rights/AI classification block readiness | R14, R15, R17 |
+| T11 | Kill worker before/after artifact and DB commits, expire lease, cancel batch member, alter input key, encounter DB lock. Reconcile without duplicate process, false success, overwritten artifacts, or lost history | R16 |
+| T12 | Preparation makes no upload/submit calls. Wrong account/hash/absent authorization blocks upload. Mock ambiguous remote upload enters unknown state. Successful authorized upload still makes zero submit calls; logs redact secrets | R18, R22 |
+| T13 | Git dry-run inspection includes source/docs/skills/catalogs/prompts/tests and selected LFS binaries; excludes all production projects, runtime DB/WAL/logs, platform records, local config/secrets | R19 |
+| T14 | Restore consistent SQLite snapshot plus selected project/template/config/asset versions in an isolated workspace. Integrity/FK/hash checks pass, paths work, incomplete jobs recover, approval/external uncertainty remains explicit | R20 |
+| T15 | Approved legacy import dry run inventories licenses/hashes/dependencies and collisions; copy-based trial changes no original path/bytes. Missing approval prevents migration entirely | R21 |
+
+Use small synthetic fixtures for guard and failure tests. Do not generate production media just to test Phase 1. Real Blender/FFmpeg tests begin when those tools and production scope are authorized. Network behavior uses mocks until exact external-action authorization exists.
+
+## First MVP acceptance checklist
+
+- One new project in cybersecurity/month/id-slug layout, original concept and history/similarity evidence.
+- One verified standalone reference with saved prompt, analysis, provenance, rights disposition and human confirmation before Blender production.
+- Exact immutable tunnel master version; copied scene and deterministic periodic animation with no broken dependencies.
+- Still/video previews; calibrated loop/visual checks; human approval bound to current scene/profile.
+- Native 3840×2160 and derived 1920×1080 outputs at the approved profile; no resolution subdirectories; complete decode and final-loop review pass.
+- English title, description, ordered relevant keywords, category/subcategory/type, descriptive filenames, actual technical properties, loop/disclosure status and platform notes in one metadata.md.
+- Current selected platform profile satisfied; rights/AI interpretation resolved; local submission record identifies exact output/metadata hashes.
+- History contains stage successes/failures and approvals; interruption/resume demonstrated; original/master files untouched; backup/restore drill passed at least once before MVP sign-off.
+- No automatic upload in MVP and no automatic submission in any phase.
+
+A video that merely renders is not MVP completion. Missing human review, unresolved policy, absent HD derivative for the approved 4K MVP, or unrecoverable history fails the exit gate.

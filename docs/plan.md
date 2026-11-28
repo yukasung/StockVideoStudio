@@ -1,0 +1,115 @@
+# Implementation plan
+
+Status: approval proposal. Phase 0 is complete only when its document checks pass. Do not proceed to Phase 1 without user approval. Each subsequent phase must satisfy its dependencies and exit criteria; package installation and external actions retain their own authorization boundaries.
+
+## Phase 0 — specification (current)
+
+- **Objective:** Establish a consistent, reviewable system design.
+- **Scope:** Read-only inspection and the 11 requested planning documents.
+- **Dependencies:** User brief and current accessible workspace.
+- **Required skills:** Architectural reasoning; read-only inspection of reusable skill guidance. No new production skills.
+- **Deliverables:** README.md, AGENTS.md, and nine named docs; inventory, decisions, requirements and acceptance mapping.
+- **Acceptance criteria:** R01–R24 addressed; all document links resolve; no production code/assets or installations; inspection limits explicit.
+- **Test cases:** Document inventory, local-link check, unique required filenames, consistency review against brief.
+- **Risks:** Unknown toolchain, asset availability, platform and rights requirements.
+- **Exit criteria:** Planning checks pass, final report delivered, work stops for approval.
+
+## Phase 1 — workspace and durable foundation
+
+- **Objective:** Establish safe deterministic local operations before creative production.
+- **Scope:** Root/path guards, JSON config/catalog contracts, CLI/service entry, SQLite migrations/events/jobs, manifest projection, artifact registration, doctor, backup prototype and Git policy. No Blender production.
+- **Dependencies:** Phase 0 approval; choose Python baseline. Obtain separate approval before installing dependencies/tools.
+- **Required skills:** stock-video-studio contract; existing skill-creator guidance when authoring its minimal implementation.
+- **Deliverables:** Tested Python foundation, initial category/type catalogs, portable defaults, ignored local overrides, entry skill, Git ignore/LFS selection, backup/restore instructions.
+- **Acceptance criteria:** R01–R04, R09, R16, R19–R22 foundation; empty directories created only as needed; missing tools produce useful capability reports.
+- **Test cases:** T01–T03, queue claim/restart subset of T11, T13, SQLite snapshot/restore subset of T14; relocating fixture workspace preserves paths.
+- **Risks:** Path escapes, Windows naming/case issues, manifest/DB divergence, unintended secret logging.
+- **Exit criteria:** Containment, no-clobber, DB migration/restore and state guards pass on current host; supported/tested OS matrix recorded.
+
+## Phase 2 — concepts and verified references
+
+- **Objective:** Produce original, reproducible concepts with a verified practical reference before Blender.
+- **Scope:** Director and reference-designer skills, exact/structured similarity checks, prompt recipes, manual import, optional interactive provider adapter, provenance, reference review gate. API/ComfyUI contract defined; concrete integrations only when configured and authorized.
+- **Dependencies:** Phase 1 exit; provider/containment decision, supplied rights evidence and any cost authorization.
+- **Required skills:** stock-video-studio, stock-video-director, stock-video-reference-designer; reusable imagegen capability when permitted.
+- **Deliverables:** Cybersecurity concept, prompt/intake records, one verified reference if production reference creation/import is authorized; otherwise a tested waiting-input path using approved fixtures.
+- **Acceptance criteria:** R05–R07, R12; missing image prevents project/master copy; one image per concept by default; no paid fallback.
+- **Test cases:** T04–T05, reference part of T08; provider absent/unavailable, corrupted/manual non-PNG input, unresolved rights, exact duplicate reservation, restart while awaiting reference.
+- **Risks:** Similarity heuristics overpromise novelty; built-in tool external staging; generated references too complex for Eevee.
+- **Exit criteria:** An authorized actual MVP reference is verified, or the phase is explicitly accepted as capability-only with production still waiting; Blender production requires the verified actual reference regardless.
+
+## Phase 3 — tunnel master and scene construction
+
+- **Objective:** Create a reproducible original Eevee tunnel scene without altering masters.
+- **Scope:** Author/register a new tunnel master under a separately explicit master-authoring task, template manifest/parameter schema, compatibility smoke test, project allocation, copied scene, deterministic periodic animation and dependency packaging.
+- **Dependencies:** Phase 1 foundation, Phase 2 verified reference for actual production, approved Blender installation/setup if needed, compatible hardware.
+- **Required skills:** stock-video-studio, blender-director.
+- **Deliverables:** Versioned tunnel master, licensed asset inventory, new production scene and manifest, baseline render capability report.
+- **Acceptance criteria:** R08–R10; hash-stable master, no missing external assets, scene copied before editing, exact duration/FPS/loop plan recorded.
+- **Test cases:** T06, scene-periodicity portion of T07; absent template, unsupported engine, scene collision, read-only master, relocated dependency smoke render.
+- **Risks:** Eevee API differences, GPU/headless incompatibility, visually repetitive tunnel, non-periodic lighting/randomness.
+- **Exit criteria:** Actual scene opens and renders test frames; master unchanged; all active materials/motion have a documented periodic strategy.
+
+## Phase 4 — previews, loop checks, and human approval
+
+- **Objective:** Prove the intended visual result and periodic motion before final render expense.
+- **Scope:** Still/video previews, periodic endpoint/temporal measurements, validator skill, subjective review and mandatory approval binding. Decide any measurement-library dependency before installation.
+- **Dependencies:** Phase 3 scene and FFmpeg/FFprobe capability; approved measurement thresholds and review process.
+- **Required skills:** stock-video-studio, stock-video-renderer, stock-video-validator.
+- **Deliverables:** preview.jpg, preview.mp4, validation report, repeat-play inspection evidence, approval or rejection with bound hashes.
+- **Acceptance criteria:** R10–R12; technical failure blocks approval/render; stale approval is invalid; no duplicate endpoint frame in playback.
+- **Test cases:** T07–T08; intentional seam jump, pause caused by duplicate endpoint, nonperiodic light/particle state, stale approval after changed seed/profile.
+- **Risks:** Scalar metrics miss perceived seams; preview resolution hides detail artifacts; temporal rendering history varies.
+- **Exit criteria:** Preview checks pass and operator approves actual scene/profile; no final render until then.
+
+## Phase 5 — final render, recovery, and HD conversion
+
+- **Objective:** Produce validated 4K and matching HD without loss of completed work.
+- **Scope:** One local render worker, per-frame inventory, immutable attempt outputs, encode/full-decode validation, original-preserving HD downscale, converter skill, controlled interruption/resume.
+- **Dependencies:** Phase 4 approval, selected delivery/color profile, capacity benchmark and encoding capabilities.
+- **Required skills:** stock-video-studio, stock-video-renderer, stock-video-converter, stock-video-validator.
+- **Deliverables:** Descriptively named 4K/HD files, frame inventory, technical properties, comparison/review report, durable render history.
+- **Acceptance criteria:** R13, R16; expected frame count/timing, full decode, unchanged source hash, resumed missing frames only, no overwrite.
+- **Test cases:** T09, T11; kill during render/encode, corrupt a copied fixture frame, alter scene key, insufficient space, cancel, output name collision, wrong color/range tags.
+- **Risks:** Disk volume, thermal/runtime limits, codec/color mismatch, partial frame mistaken for valid output.
+- **Exit criteria:** Both actual outputs pass technical/visual checks; interruption/resume proof recorded; no unexplained file changes.
+
+## Phase 6 — metadata, policy, and local stock preparation (MVP exit)
+
+- **Objective:** Finish one complete submission-prepared Cybersecurity Tunnel Loop.
+- **Scope:** Metadata and publisher skills, final-video review, shared metadata.md, chosen platform profile with current verified limits/rules, local readiness record, history finalization. No upload in MVP.
+- **Dependencies:** Phase 5 validated outputs; target-platform choice and reviewed rights/AI interpretation.
+- **Required skills:** stock-video-studio, stock-video-metadata, stock-video-publisher, stock-video-validator.
+- **Deliverables:** Accurate English metadata, current platform-profile evidence, final validation.json, local submission records and complete project/history.
+- **Acceptance criteria:** R14–R18, R23; all MVP checklist items pass; unknown policy/rights blocks platform readiness; no automatic submission.
+- **Test cases:** T10, local preparation portion of T12; irrelevant/over-limit keywords, stale profile, unsupported codec, mismatched metadata hash, wrong loop claim or AI disclosure.
+- **Risks:** Rules change, unclear classification of AI-reference-only workflow, metadata hallucination, platform ineligibility.
+- **Exit criteria:** All R23 checks pass for the actual video and selected platform; human can review and manually upload/submit. A generic package alone is not target-platform readiness.
+
+## Phase 7 — batch, library expansion, and recovery hardening
+
+- **Objective:** Scale safely after one complete MVP is proven.
+- **Scope:** Bounded batch requests, diversity/reservations, one-worker scheduling, remaining nine template types incrementally, concrete API/ComfyUI adapters as needed, restore drills, optional copy-based legacy migration.
+- **Dependencies:** Phase 6 MVP exit; per-template feasibility/licenses; approved provider costs, dependencies, and separately approved migration inventory if applicable.
+- **Required skills:** All applicable production skills; existing skill-creator guidance for scoped refinements.
+- **Deliverables:** Batch reports, additional validated template versions, provider capability tests, recovered workspace proof, optional approved migration mapping.
+- **Acceptance criteria:** R03, R08, R16, R20–R21; no duplicate exact concepts; blocked jobs isolated; no assumptions that smoke/morphing/transition behavior is identical to tunnel loops.
+- **Test cases:** T02, T04, T11, T14–T15; duplicate batch members, provider outage/cost limit, restart across jobs, template-specific loops/non-loop labels, source hashes unchanged after copy.
+- **Risks:** Near-duplicate spam, resource exhaustion, simulation baking complexity, license conflicts.
+- **Exit criteria:** Bounded batches recover correctly; every enabled template/provider has its own acceptance evidence; restore drill passes.
+
+## Phase 8 — controlled upload assistance (optional)
+
+- **Objective:** Upload validated files to a supported draft/staging destination under exact authorization.
+- **Scope:** One platform adapter at a time; account-alias credentials, hash-bound authorization, remote receipt reconciliation and status records. Submission remains human-only.
+- **Dependencies:** Phase 6 readiness and chosen platform's permitted upload method; explicit implementation and per-upload authorization. Phase 7 is optional, not a hard prerequisite.
+- **Required skills:** stock-video-studio, stock-video-publisher, stock-video-validator.
+- **Deliverables:** Disabled-by-default upload capability, mock/authorized upload evidence, reconciliation procedure and receipts.
+- **Acceptance criteria:** R18, R22; no upload without matching authorization; no submit command/path; ambiguous remote outcome does not trigger blind resend.
+- **Test cases:** T12; changed hashes/account, expired approval, auth failure with redacted logs, remote timeout after acceptance, upload success with no submit call.
+- **Risks:** Upload API may not exist or may publish implicitly; such targets remain manual-only.
+- **Exit criteria:** Authorized upload is reviewable and recoverable; final submission still performed by the human.
+
+## Change control
+
+Keep changes small enough to test against one phase objective. A failed exit gate is not permission to bypass it. Revise specifications and decision records when approved scope changes. Do not predict fixed delivery dates until dependency setup and the first actual render benchmark are known.
