@@ -124,3 +124,7 @@ doctor ตรวจ path/configuration เท่านั้น ไม่ใช�
 ## MCP ขั้นแรกที่พัฒนาแล้ว
 
 [Contracts และ fake transport](blender-mcp-contracts.md) พัฒนาแล้วตามคำสั่งแยกของผู้ใช้: immutable JSON/tool/backend interfaces, failure/cancel contracts และ fake แบบตรวจคำขอตามลำดับ ใช้ fixtures จำลองที่อ้างอิง source/version/license และ pin hash ผ่าน 19 tests โดยไม่ติดตั้ง dependency หรือเชื่อม/เปิด Blender ยังไม่มี runtime adapter, SDK transport, CLI readiness ใหม่ หรือการเชื่อมกับ production services ขั้นถัดไปคือ read-only adapter parsing/capability checks ด้วย fake เท่านั้นหลังได้รับคำสั่งเพิ่มเติม คง MCP-only, HD จาก 4K, ตรวจ metadata ทีละงาน และ Manual Upload
+
+## อัปเดตการส่งไฟล์: ไม่ใช้ CSV
+
+ผู้ใช้อัปโหลดผ่านหน้าเว็บทีละไฟล์และกรอก metadata เอง ให้ stock-video-publisher เตรียมวิดีโอกับ Title/Description/Keywords ภาษาอังกฤษที่อนุมัติแล้วใน metadata.md พร้อมชื่อไฟล์/hash และ Keywords คั่นด้วย comma สำหรับคัดลอก ไม่สร้าง CSV หรือเรียก upload csv การอ้างถึง CSV ในบันทึกเก่าเป็นประวัติ โค้ด/tests เดิมยังเก็บไว้ ไม่ได้แก้หรือลบในงานนี้ คงการตรวจทีละ animation, MCP-only และ Manual Upload

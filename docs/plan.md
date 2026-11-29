@@ -140,3 +140,7 @@ The [Template-batch plan](batch-template-production.md) defines the operator-req
 See [server evaluation and ordered adapter/tests plan](blender-mcp-evaluation.md). Preferred development candidate: pinned djeada/blender-mcp-server local bridge, conditional on capability gaps. Next implementation proposal is backend/transport contracts and offline fixtures, then read-only adapter parsing/readiness; real transport and installation remain separate. M01–M14 are proposed tests, not results. Preserve native-render uncertainty and compositing safety gates before unattended queues.
 
 Implementation update: [MCP step 1](blender-mcp-contracts.md) delivers contracts, pinned synthetic fixtures and a test-only strict fake transport with 19 passing tests. Read-only adapter/schema validation and readiness (step 2), all real connections, service migration and production acceptance remain pending. The broad M01–M14 matrix is not marked complete by these contract tests.
+
+## Manual website entry update
+
+The latest delivery workflow supersedes CSV deliverables in earlier Phase 8/batch descriptions: prepare exact video bindings and copy-ready approved English Title/Description/Keywords in metadata.md. The operator uploads and fills website fields one file at a time. Do not generate CSV. Historical CSV implementations/tests remain unchanged; no code removal or runtime migration is implied.

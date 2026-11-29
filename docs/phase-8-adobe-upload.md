@@ -2,17 +2,16 @@
 
 Current decision, 2026-11-29 (Asia/Bangkok): the user will upload manually in Adobe Contributor Portal. SFTP and all programmatic uploads are retired. No SFTP client, curl capability, host key, account configuration or stored credentials are required. The application neither uploads nor submits content, including through browser automation.
 
-The system retains approved metadata, actual-video/rights/AI-policy checks, local file preparation, UTF-8 CSV and human-recorded outcomes. Actual media/platform readiness still requires the real production evidence described in [Phase 6](phase-6-metadata-preparation.md). Fixture media is never real stock-ready content.
+The latest user workflow uses one-file-at-a-time website upload and manual metadata entry, with **no CSV generation**. The system retains approved metadata, actual-video/rights/AI-policy checks, local file preparation and human-recorded outcomes. Actual media/platform readiness still requires the real production evidence described in [Phase 6](phase-6-metadata-preparation.md). Fixture media is never real stock-ready content.
 
-`metadata prepare` creates a local generic record, or an Adobe-prepared record with a current reviewed policy profile and disclosure decision. `upload prepare` takes the Adobe-prepared record and one selected variant (native or HD). It creates a verified copy with a short descriptive filename and immutable package record inside the project, preserving original final videos. No account/credential or network access is involved. `upload inspect` shows that exact file, hash and metadata binding. `upload csv` generates a UTF-8 CSV with Filename, Title and ordered Keywords matching the **prepared copy's filename**; upload that copy if using its CSV. Original export names remain unchanged.
+`metadata prepare` creates a local generic record, or an Adobe-prepared record with a current reviewed policy profile and disclosure decision. `upload prepare` takes the Adobe-prepared record and one selected variant (native or HD). It creates a verified copy with a short descriptive filename and immutable package record inside the project, preserving original final videos. No account/credential or network access is involved. `upload inspect` shows that exact file, hash and metadata binding. Provide copy-ready English Title, Description and comma-separated approved Keywords in metadata.md, mapped to the prepared video filename/hash. Do not invoke `upload csv`; its historical implementation/tests remain present, but it is excluded from the current workflow. Original export names remain unchanged.
 
-The user selects the prepared video in Contributor Portal, imports the CSV if desired, checks title/keywords/category/releases and AI disclosure, then submits personally. The application cannot infer whether any of these actions occurred. `upload record-status` records only an explicitly reported Portal outcome and local evidence; it performs no external action. Stale policy blocks creating a new export package, while historical status/evidence can still be recorded against its original package binding.
+The user selects one prepared video at a time in Contributor Portal, manually enters the approved Title/Description/Keywords where supported, checks category/releases and AI disclosure, then submits personally. The application cannot infer whether any of these actions occurred. `upload record-status` records only an explicitly reported Portal outcome and local evidence; it performs no external action. Stale policy blocks creating a new export package, while historical status/evidence can still be recorded against its original package binding.
 
 ```text
 upload readiness
 upload prepare <adobe-preparation-artifact-id> --variant native|hd
 upload inspect <package-artifact-id>
-upload csv <package-artifact-id>
 upload status <package-artifact-id>
 upload record-status <package-artifact-id> --file <human-status-json>
 ```

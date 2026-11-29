@@ -61,3 +61,7 @@ The Tunnel .blend/textures have not been supplied to this checkout; during Phase
 ## Accepted Template-batch planning update
 
 Read docs/batch-template-production.md for the latest operator workflow and planned B01–B10 acceptance. Use Template copies per selected image, still approval before animation, motion/revision approval before a bounded sequential render run, and a future persistent local worker through MCP-only. Current batch run-one does not certify unattended operation. HD comes exclusively from encoded validated 4K video; preserve human delivery review gates. Review Title/Description/Keywords one animation at a time and create approved-Title delivery copies without renaming/overwriting originals. This documentation update authorizes no implementation, installation, MCP connection, Blender launch, production or Git commit/push. Manual Upload remains mandatory.
+
+## Manual website upload without CSV
+
+Latest user workflow: prepare video files and approved copy-ready English Title/Description/Keywords in metadata.md, mapped to exact filenames/hashes. The user uploads and fills website fields one file at a time. Do not generate CSV or invoke upload csv. Preserve historical CSV code/files/tests; this preference does not authorize code deletion or a new migration. Per-animation metadata review, MCP-only, 4K-to-HD lineage and Manual Upload remain unchanged.

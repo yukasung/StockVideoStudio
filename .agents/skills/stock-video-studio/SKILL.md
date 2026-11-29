@@ -1,6 +1,6 @@
 ---
 name: stock-video-studio
-description: Coordinate StockVideoStudio through guarded services for concept/reference, Blender scenes, Preview/render delivery, metadata/local preparation, bounded batches and local Adobe Stock preparation for manual upload. Use as the primary animation entry point; actual production and submission retain their own gates.
+description: Coordinate StockVideoStudio through guarded services for concept/reference, Blender scenes, Preview/render delivery, metadata/local preparation, bounded batches and local Adobe Stock preparation for manual website upload without CSV. Use as the primary animation entry point; actual production and submission retain their own gates.
 ---
 
 # StockVideoStudio
@@ -53,7 +53,7 @@ Current capabilities include the foundation, Phase 2 concept/reference intake, P
 | Metadata drafts / exact English review | `metadata request`, `build`, `inspect`, `review`, `complete`, `hold`, `overview`; see Phase 6 payloads |
 | Metadata reuse / local preparation | `metadata rebind`, `impacts`, scoped preference proposals/approval, `profile-create`, `prepare`; no network |
 | Bounded batches / expansion evidence | `batch create`, `step`, `next`, `run-one`, member cancel/resume/retry; `expansion readiness`, `propose`, `approve` |
-| Manual upload package / local CSV | `upload readiness`, `prepare`, `inspect`, `csv`, `status`, `record-status`; no account/client or network action |
+| Manual website upload package / copy-ready metadata | `upload readiness`, `prepare`, `inspect`, `status`, `record-status`; no CSV generation, account/client or network action |
 | Record human platform results | `upload record-status` records evidence only; no submit command exists |
 | Inspect Git tracking/exclusions | `git-audit` |
 | Explicit local snapshot | `backup create --quiesced` (only use `--source-only` when DB omission is intended) |
