@@ -1,6 +1,6 @@
 # Requirements and traceability
 
-Status: Phase 0 proposal. “Must” identifies a required production behavior; proposed defaults remain subject to approval. Phase allocations refer to [plan](plan.md). Tests refer to [validation](validation.md).
+Status: updated with accepted interview decisions on 2026-11-29. “Must” identifies a required production behavior; proposed defaults remain subject to approval. Phase allocations refer to [plan](plan.md). Tests refer to [validation](validation.md).
 
 | ID | Requirement | Phase | Acceptance evidence |
 | --- | --- | --- | --- |
@@ -9,13 +9,13 @@ Status: Phase 0 proposal. “Must” identifies a required production behavior; 
 | R03 | Configure categories, subcategories, animation types, keyword libraries, and defaults through validated JSON | 1–2 | T02 add category without code changes |
 | R04 | `stock-video-studio` is the primary production entry point and routes eight specialist skills without conflicting ownership | 2 | T03 routing and service guard tests |
 | R05 | Generate an original concept and compare against history before committing to production | 2 | T04 exact and likely-similar cases with evidence |
-| R06 | Generate/import exactly one standalone reference per concept by default; save prompt and wait if no provider; record provenance and rights | 2 | T05 missing, corrupt, unsupported, and unverified reference gates |
+| R06 | New concepts require a verified standalone reference; variants may copy the source with approved change list, major composition changes require a new reference; preserve provenance and wait if unavailable | 2 | T05 missing, corrupt, unsupported, and unverified reference gates |
 | R07 | Analyze reference for Eevee feasibility, composition, materials, motion, loop plan, and originality; block Blender until verified | 2–3 | T05 and recorded operator confirmation |
 | R08 | Maintain immutable versioned masters for ten specified animation types; copy into new production project before edits | 3, 7 | T06 master hash unchanged; MVP needs only tunnel master |
-| R09 | One unique project per animation at `projects/<category>/<YYYYMM>/<id>-<slug>/`; required artifacts created only as stages complete | 1–6 | T01, T06, T10 artifact manifest |
-| R10 | Create Eevee scenes, deterministic animation, still/video previews, and seamless loops | 3–4 | T07 visual/temporal evidence |
+| R09 | One unique project per animation at `projects/<YYYYMM>/<id>-<slug>/`; required artifacts created only as stages complete | 1–6 | T01, T06, T10 artifact manifest |
+| R10 | Create Eevee scenes via approved template/new-scene routes, still/video previews, loops and start–end clips; Cycles later | 3–4 | T07 visual/temporal evidence |
 | R11 | Validate references, previews, visual quality, loop continuity, final technical properties, and metadata | 2–6 | T05, T07–T10; human judgments recorded separately |
-| R12 | Require human approvals where configured; MVP reference and preview gates are mandatory | 2–4 | T08 absent, rejected, and stale approval cases |
+| R12 | Require human approvals where configured; reference/consolidated-plan, new-script, Preview, render-budget and metadata gates apply | 2–4 | T08 absent, rejected, and stale approval cases |
 | R13 | Render final video, derive Full HD from 4K when applicable, protect originals, verify actual outputs | 5 | T09 frame interruption, conversion, decode and properties |
 | R14 | Generate English title/description/relevant ranked keywords from actual validated video; one metadata.md for HD/4K | 6 | T10 content/evidence and shared metadata checks |
 | R15 | Include category, subcategory, animation type, descriptive filename, technical properties, loop status, AI disclosure, platform notes | 6 | T10 required-field and platform-profile checks |
@@ -26,14 +26,14 @@ Status: Phase 0 proposal. “Must” identifies a required production behavior; 
 | R20 | Separate production backup and recoverable SQLite snapshots; test restore and relocation | 1, 7 | T14 integrity, artifact hash and restore rehearsal |
 | R21 | Inspect/migrate legacy assets only under approved scope; copy rather than alter source; no migration in Phase 0 | 7 optional | T15 source hashes and dry-run plan |
 | R22 | Never delete existing files, overwrite protected media/scenes/references, modify masters, expose credentials, or install without approval | All | T01, T06, T12; code/command review |
-| R23 | MVP demonstrates one complete Cybersecurity Tunnel Loop including HD/4K, history, metadata, and local submission preparation | 2–6 | MVP checklist in validation.md |
+| R23 | MVP demonstrates one complete Cybersecurity Tunnel Loop including HD/4K, history, metadata, and approved generic metadata/local preparation, plus Object Reveal and new procedural Preview probes | 2–6 | MVP checklist in validation.md |
 | R24 | Phase 0 creates the 11 named documents only; no implementations, installed packages, media, or migration | 0 | Document inventory and workspace inspection |
 
 ## Catalog contract
 
-Category entries have stable `id`, English label, enabled flag, allowed animation-type IDs, subcategories, keyword-library references, and optional defaults. IDs use lowercase ASCII slugs; display labels may evolve without renaming existing project directories. Retired entries remain resolvable by historical projects. Unknown fields/IDs and invalid overrides fail with a specific error. Never create freeform category directories before catalog validation.
+Category entries have stable `id`, English label, enabled flag, allowed animation-type IDs, subcategories, keyword-library references, and optional defaults. IDs use lowercase ASCII slugs; display labels may evolve without renaming existing project directories. Retired entries remain resolvable by historical projects. Unknown fields/IDs and invalid overrides fail with a specific error. Category and collection changes never relocate files. Category/motion availability and library approval are separate from executable template capability.
 
-Initial category set:
+Planned category set (seed drafts; review Cybersecurity first, other categories may remain pending):
 
 | ID | Label | ID | Label |
 | --- | --- | --- | --- |
@@ -52,7 +52,18 @@ Future category additions need configuration validation and suitable assets/temp
 
 ## Project completeness
 
-At completion the project contains `project.json`, `concept.md`, `reference-prompt.md`, `reference.png`, `reference-analysis.md`, `scene.blend`, `preview.jpg`, `preview.mp4`, `validation.json`, descriptive final video file(s), an HD file when rendering 4K, and one `metadata.md`. Early stages may legitimately lack later artifacts. The original required names remain available; later revisions use siblings and manifest pointers as defined in data-model.md.
+At generic MVP completion, the project contains project.json and concept.md; selected reference/prompt/analysis under references/; a versioned consolidated plan; copied dependencies; scene/settings under revisions/; presentation-bound previews, validation and approval records; 4K/HD videos together in exports/; immutable approved metadata payload and one metadata.md overview. Required logical artifacts remain, but their old flat filenames/locations are superseded by [architecture](architecture.md). Early stages legitimately lack later outputs; never create placeholders.
+
+## Accepted extension requirements
+
+| ID | Requirement | Phase | Acceptance evidence |
+| --- | --- | --- | --- |
+| R25 | Stable project/collection/source IDs; reviewable revisions, one-shot MVP and per-aspect camera/approval; shared vs specific dependency invalidation | 1, 3–5 | T16 |
+| R26 | Versioned styles/assets/templates with exact copied provenance; library promotion/update requires user confirmation; new scripts confirmed before authoring | 1, 3–7 | T06, T16, T18 |
+| R27 | Versioned Master Keywords by independent dimensions, preserved user sources, normalization review and per-term approval; pending terms excluded; job-only terms approved separately | 1–2, 6 | T17 |
+| R28 | Two title proposals, short description, evidence-backed primary/supplementary keywords, selected ordered export, Thai review reasons and explicit metadata approval | 6 | T10, T17 |
+| R29 | Generic metadata first; Adobe top-10 relevance/order rule is profile-specific and does not select a default platform | 6 | T17 |
+| R30 | Sample-render budget approval, technical vs artistic checks and preview-only Object Reveal/procedural probes after Phase 1; .blend inspection deferred before Phase 3 | 3–5 | T18 |
 
 ## Nonfunctional targets
 

@@ -49,3 +49,7 @@ Examples checked on 2026-11-28: Adobe's FAQ permits qualifying generative AI vid
 These examples do not determine how an independently modeled Blender animation inspired by an AI reference must be classified. Record the actual AI use and have the operator resolve the chosen platform's interpretation. Until resolved, eligibility/disclosure is `review_required`; do not infer permission from another platform.
 
 Use consistent SQLite snapshots rather than copying a live main database file alone. The online backup mechanism is appropriate for snapshot creation. [SQLite backup documentation](https://sqlite.org/backup.html). The backup/restore procedure is specified in roadmap.md.
+
+## Interview compatibility boundary
+
+Eevee is the first production engine; record engine-specific template/material/style compatibility so Cycles can be added later. Initial clips include loop and start–end, one shot, 16:9, no simulation bake. Target platform remains undecided; Adobe top-10 ordering is a known profile rule in [metadata](metadata.md), not a selected destination. No new library/runtime dependency is implied by the interview. Actual Tunnel .blend/texture inspection is deferred until before Phase 3.

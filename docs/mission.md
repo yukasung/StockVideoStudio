@@ -12,7 +12,7 @@ Success is one complete Cybersecurity Tunnel Loop produced within a single works
 
 Design category and keyword catalogs; concept and reference workflows; master templates; Blender scene creation; previews and seamless loops; quality validation; render queues; downconversion; metadata; history and similarity checks; batch/resumable operation; platform-specific preparation; controlled uploading; and human submission. Initial delivery is a local operator workflow. No web dashboard, hosted service, distributed workers, unattended submission, or marketplace earnings system is planned.
 
-Phase 0 creates only the 11 requested Markdown documents. All runtime schemas, command names, code modules, skills, catalogs, policies, and profiles described here are proposals for later phases.
+Phase 0 originally created the 11 requested Markdown documents. The 2026-11-29 documentation-only interview revision adds the linked decision, Phase 1 and metadata contracts. All runtime schemas, command names, code modules, skills, catalogs, policies, and profiles described here are proposals for later phases.
 
 ## Environment evidence
 
@@ -50,3 +50,7 @@ Inspected files are under the installed Codex skill/plugin roots, outside the pr
 A single operator and one local render worker are sufficient for MVP. Filesystem is a local disk with adequate free space. The operator can obtain asset rights evidence and supply a reference if generation is unavailable. Proposed deliverable is silent SDR, with no recognizable people, brands, protected characters, embedded text, or external footage. The operator chooses the target platform before asserting submission readiness.
 
 The provider-independent design must support manual and interactive generation without pretending that Codex session tools are callable from Python. Built-in tools can stage outputs outside the workspace; strict containment requires an approved exception for copying such outputs in, or manual import instead. This is an unresolved decision, not a silent exception.
+
+## Accepted scope revision
+
+See [interview decisions](interview-decisions.md). Support template and new-scene routes, independent style/technique/motion catalogs, loops and start–end clips. Eevee/one-shot/16:9/no bake first. Tunnel reaches full generic MVP; Object Reveal and new procedural probes stop at Preview. User confirms plans, references, scripts when new, scoped previews, render estimates and metadata. Target platform is undecided; generic preparation is distinct from platform-ready submission. Existing user Tunnel file inspection is deferred before Phase 3 and does not block Phase 1.

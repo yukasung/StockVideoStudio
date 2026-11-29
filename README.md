@@ -1,6 +1,6 @@
 # StockVideoStudio
 
-Phase 0 — planning and specification. Prepared 2026-11-28 (Asia/Bangkok).
+Planning and specification. Phase 0 prepared 2026-11-28; accepted interview update 2026-11-29 (Asia/Bangkok).
 
 StockVideoStudio will turn short natural-language requests into original, reviewed stock animation projects using Codex Skills, deterministic Python automation, Blender Eevee, FFmpeg/FFprobe, and SQLite. All working production assets stay inside one portable workspace. There is no web application in the initial MVP.
 
@@ -10,6 +10,9 @@ StockVideoStudio will turn short natural-language requests into original, review
 
 | Document | Purpose |
 | --- | --- |
+| [Interview decisions](docs/interview-decisions.md) | Complete accepted interview summary and deferred choices |
+| [Phase 1 steps](docs/phase-1.md) | Ordered 1.1–1.8 foundation backlog and acceptance gates |
+| [Metadata and Master Keywords](docs/metadata.md) | Authoring, approval, provenance and Adobe ordering contract |
 | [AGENTS.md](AGENTS.md) | Instructions and file-protection boundaries for future work |
 | [Mission](docs/mission.md) | Outcomes, boundaries, environment inspection, and reuse findings |
 | [Requirements](docs/requirements.md) | Requirement IDs and acceptance traceability |
@@ -32,26 +35,29 @@ StockVideoStudio/
   config/              Portable defaults and machine-local overrides
   catalog/             Categories, animation types, and keyword libraries
   templates/blender/   Immutable, versioned master templates
-  assets/              Reusable, licensed assets
+  styles/              Versioned visual styles and compatibility rules
+  assets/              Reusable, licensed assets and deferred source intake
   prompts/             Versioned reusable prompt recipes
-  projects/            <category>/<YYYYMM>/<project-id>-<project-name>/
+  projects/            <YYYYMM>/<project-id>-<project-name>/
   src/                 Python package and Blender execution scripts
   platforms/           Policy profiles and platform-specific submission records
   scripts/             Thin operator and maintenance commands
   tests/               Behavioral, integration, and acceptance checks
-  runtime/             SQLite, jobs, logs, intake, frame caches, and backup staging
+  runtime/             SQLite, jobs, logs, intake, scratch, and backup staging
 ```
 
-Only this README, AGENTS.md, and the nine requested files in `docs/` exist after Phase 0. The tree above is a design, not an instruction to create empty directories. Category/month directories are created on demand. HD and 4K files share one project directory, with no resolution subdirectories.
+The initial 11 planning documents have been expanded with the accepted interview contracts. The tree above is a design, not empty-directory scaffolding. Month/project directories are created on demand. Functional project subfolders hold references, plans, copied dependencies, revisions, previews, validation, approvals, cache and metadata. HD/4K share exports/ without resolution subdirectories.
 
 ## First MVP
 
-One Cybersecurity Tunnel Loop: original concept, verified standalone reference, immutable template copy, Eevee scene, previews, loop validation, explicit preview approval, 4K render, Full HD downscale, English metadata, history, and a local submission-ready record. Proposed creative/technical defaults are 10 seconds, 30 fps, 3840×2160 and 1920×1080, silent SDR; these require confirmation before production and are not claims of platform compliance.
+One Cybersecurity Tunnel Loop: original concept, verified standalone reference, immutable template copy, Eevee scene, previews, loop validation, consolidated-plan, preview and sample-render budget approvals, 4K render, Full HD downscale, English metadata, history, and approved generic metadata/local preparation. Object Reveal and a newly constructed procedural scene additionally reach reviewed Preview after Phase 1. Platform-specific readiness waits for target selection. Proposed creative/technical defaults are 10 seconds, 30 fps, 3840×2160 and 1920×1080, silent SDR; these require confirmation before production and are not claims of platform compliance.
 
 The MVP prepares a package for human upload and submission. Later controlled uploads require explicit destination/file authorization. **Automatic submission is prohibited in every phase.**
 
 ## Findings and next decision
 
-The current workspace is `/Users/chainarongjaykeaw/Projects/StockVideoStudio`; `D:\Projects\StockVideoStudio` is a portability target from the brief, not an accessible source directory. The workspace was empty. Python 3.9.6 and Git 2.54.0 were observed; Blender, FFmpeg, FFprobe, and Git LFS were absent from PATH. No reusable production assets were found in the bounded inspection. See [mission](docs/mission.md) for limits.
+The current workspace is `/Users/chainarongjaykeaw/Projects/StockVideoStudio`; `D:\Projects\StockVideoStudio` is a portability target from the brief, not an accessible source directory. The workspace was empty at initial inspection; Git main was subsequently initialized and pushed with commit b594e73. Python 3.9.6 and Git 2.54.0 were observed; Blender, FFmpeg, FFprobe, and Git LFS were absent from PATH. No reusable production assets were found in the bounded inspection. See [mission](docs/mission.md) for limits.
 
 Approve Phase 1 to implement the local foundation, configuration, manifest/state contracts, and protection checks. This does not approve package installation, paid generation, migration, upload, or production rendering. Decisions and risks are listed in [roadmap](docs/roadmap.md).
+
+Tunnel source inspection is deferred until before Phase 3. The user has an existing .blend but has not supplied its path/dependencies. It is not a prerequisite for Phase 1. Template/new-scene routes, copied versioned libraries, scoped revisions and Category/Motion Master Keywords are detailed in the linked interview documents.

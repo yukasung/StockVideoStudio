@@ -9,7 +9,7 @@ Status: proposed 2026-11-28. Approval of Phase 0 documents does not imply approv
 | Specification | 0 | Consistent documents and explicit decisions; stop for user approval |
 | Safe foundation | 1 | Portable paths, tested guards/state/backup, capability report |
 | Directed production | 2–4 | Original verified reference, tunnel scene, reviewed preview |
-| First MVP | 5–6 | Validated 4K/HD, metadata, history, chosen-platform local preparation |
+| First MVP | 5–6 | Validated Tunnel 4K/HD, approved generic metadata/history; two reviewed Preview probes; platform preparation after target selection |
 | Operational expansion | 7 | Batch diversity, template library, providers and restore rehearsals |
 | Optional controlled upload | 8 | Authorized draft upload; submission remains human-only |
 
@@ -17,7 +17,7 @@ Use the detailed objective/scope/dependency/deliverable/acceptance/test/risk/exi
 
 ## Git strategy
 
-Initialize Git only in an approved implementation task; no Git repository was created in Phase 0. Track Python source, project skills, docs, portable JSON config, catalogs/keywords, reusable prompt recipes, platform policy profiles, scripts and tests. Track dependency declarations/locks when introduced. Use small commits associated with requirement IDs and phase exits; a local repository with normal branches is sufficient.
+Git initialization and initial push were completed in a separately authorized task (main, b594e73). Do not repeat initialization. Track Python source, project skills, docs, portable JSON config, catalogs/keywords, reusable prompt recipes, platform policy profiles, scripts and tests. Track dependency declarations/locks when introduced. Use small commits associated with requirement IDs and phase exits; a local repository with normal branches is sufficient.
 
 Design `.gitignore` before the first implementation commit: ignore `projects/` entirely; `runtime/` entirely (database, WAL/SHM, jobs, cache, frames, logs, backup staging); `.env` and credential/local config files; `platforms/*/records/`; Python caches/environments; Blender autosaves; temporary encodes and OS files. Per-project concepts/prompts/metadata are protected by production backups, not accidentally tracked alongside sensitive project media. Reusable prompt recipes in `prompts/` are tracked. Check candidate staged files before each commit; do not print secret contents.
 
@@ -61,11 +61,11 @@ No migration was performed. No source paths beyond bounded inspection are known.
 | --- | --- | --- |
 | D01 | Start Phase 1 | Approve foundation only; stop after Phase 0 until instructed |
 | D02 | Development OS/Python/tool installs | Current macOS first, Windows as a tested portability target; Python 3.11+ and exact Blender/FFmpeg builds chosen after capability review. Separate installation authorization required |
-| D03 | Initial target platform and upload method | Choose before Phase 6; manual upload/submission for MVP; no assumption of account/API access |
+| D03 | Initial target platform and upload method | Undecided: generic metadata first; choose before platform-ready preparation, not before generic metadata drafting; manual submission |
 | D04 | Reference provider and containment | Manual import or workspace-output API/ComfyUI for strict containment; built-in generation requires a specifically approved external-staging/copy exception if its output starts outside workspace |
 | D05 | Provider budget/data handling and rights | No automatic paid fallback; authorize provider, budget, what leaves machine, and acceptable license evidence before use |
 | D06 | Actual MVP delivery profile | Proposed 10 s, 30 fps, 4K plus HD, silent SDR. Confirm container/codec/color pipeline against selected platform before final render |
-| D07 | Template source and master authoring | No existing master found; authorize new original tunnel master or approve a copy-based import; new master versions never alter an existing master |
+| D07 | Template source and master authoring | User has existing Tunnel source; inspect read-only before Phase 3 once supplied, then authorize adaptation of a copy. Source not yet supplied; not a Phase 1 prerequisite |
 | D08 | Similarity/loop thresholds | Calibrate with good/broken examples in Phases 2/4; retain human review. No claim of automatic proof of originality |
 | D09 | Backup destination, retention and capacity | Approve external backup storage and measured targets before production sign-off; deletion/pruning separately authorized |
 | D10 | AI-reference-only disclosure interpretation | Record actual use; obtain operator decision against current chosen-platform policy before preparing eligible submission |
@@ -92,3 +92,7 @@ These are staged decisions, not a request to approve everything now. D01 is the 
 ## Recommended next phase
 
 Approve Phase 1: safe workspace foundation, state/manifest contracts, initial catalogs, capability reporting, and Git/backup policy. Before any install, present the required tool/version choice under the user's installation authorization rule. Do not start real reference generation, Blender production, migration, upload, or submission as part of that approval. Phase 0 ends with this specification and a report to the operator.
+
+## Interview implementation order
+
+Follow [Phase 1 steps](phase-1.md). Independent visual-style definitions live in styles/; approved text/config library versions are Git-tracked while binaries await LFS approval. Review exclusions for assets/intake/ before actual receipt; no binary intake or ignore-rule edits are performed by this documentation revision. Backups include copied dependencies, source intake, project frame caches where needed, approved metadata and Master source/review provenance. Snapshot/restore tests use a workspace-contained isolated directory; external backups remain separately authorized copies.

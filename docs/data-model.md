@@ -20,9 +20,9 @@ All identifiers use stable UUID strings unless a catalog/template version key is
 | concepts | id, request_id, revision, seed, text_path, text_hash, visual_descriptor_json, novelty_decision | Unique request/revision; similarity evidence links to existing projects |
 | reference_candidates | id, request_id, concept_id, path, source_hash, normalized_hash, provenance_json, analysis_path/hash, status | `pending`, `review_required`, `verified`, `rejected`; single selected candidate per request |
 | template_versions | template_id, version, path, sha256, blender_compatibility, parameters_schema, dependencies_json, license | Composite immutable ID/version; catalog registration references existing verified master |
-| projects | id, request_id, relative_dir, slug, category_id, created_at, creation_month, timezone, milestone, selected_template, manifest_revision, event_sequence | Unique request/project and relative_dir; original category/path remains stable |
+| projects | id, request_id, relative_dir, slug, category_id, created_at, creation_month, timezone, milestone, selected_template, manifest_revision, event_sequence | Unique request/project and relative_dir; category may change; original project path remains stable |
 | artifacts | id, request_id/project_id, kind, revision, path, sha256, size_bytes, created_at, attempt_id, parent_artifact_id, properties_json | One owning request/project; unique workspace path; immutable bytes; select active artifacts separately |
-| project_selections | project_id, kind, artifact_id, selected_at, event_sequence | One current artifact per logical role; variant roles include final_4k and final_hd |
+| project_selections | project_id, kind, artifact_id, selected_at, event_sequence | One selection per revision/shot/presentation/output role; resolution alone is not a unique role |
 | jobs | id, owner_id, stage, stage_key, status, attempt_no, lease_owner, lease_expires_at, heartbeat, process_identity, error, retry_count | One active job per owner/stage_key; queue claim in short transaction |
 | job_dependencies | job_id, prerequisite_job_id | Acyclic stage dependency graph; no hidden chat-only prerequisites |
 | validation_runs | id, project_id/request_id, stage_key, input_hashes_json, check_version, profile_version, status, report_path/hash | `pass`, `fail`, `review_required`; immutable results tied to exact inputs |
@@ -36,13 +36,34 @@ Catalog content remains versioned JSON; projects store stable IDs and resolved s
 
 ## Project manifest fields
 
-`project.json` must include: `schema_version`, `project_id`, `request_id`, optional `batch_id`, UTC timestamps, workspace timezone/creation month, stable category/subcategory/type IDs, slug, milestone, last event sequence, concept revision/hash/seed, selected reference/provenance/verification IDs, template ID/version/hash, scene selection/hash, toolchain versions, render/conversion profiles, artifact inventory and active selections, validation references, approval references, metadata reference, similarity summary, and per-platform record references.
+`project.json` must include: `schema_version`, `project_id`, `request_id`, optional `batch_id`, UTC timestamps, workspace timezone/creation month, stable category/subcategory/type IDs, slug, milestone, last event sequence, concept revision/hash/seed, selected reference/provenance/verification IDs, optional template ID/version/hash (null for a newly constructed scene), scene selection/hash, toolchain versions, render/conversion profiles, artifact inventory and active selections, validation references, approval references, metadata reference, similarity summary, and per-platform record references.
 
 Each artifact descriptor has `kind`, `relative_path`, `sha256`, `bytes`, `revision`, `created_at`, `stage_key`, `source_artifact_ids`, and relevant technical properties. Store workspace-relative paths, never absolute machine paths or secrets. A manifest can express a pending artifact as an absent selection; do not create fake files or fake success values.
 
-`project.json` updates use a new sibling staging file then atomic managed-manifest replacement on the same filesystem. This limited replacement is for mutable system records, never protected media, scenes, or references. Keep previous manifest revisions as uniquely named records when changing selections. Canonical human-readable `validation.json` and `metadata.md` are generated managed summaries; archive their old revision under unique sibling names before updating, and retain the corresponding hashes/events. Metadata remains one active shared file for both HD/4K.
+`project.json` updates use a new sibling staging file then atomic managed-manifest replacement on the same filesystem. This limited replacement is for mutable system records, never protected media, scenes, or references. Keep previous manifest revisions as uniquely named records when changing selections. Validation reports under validation/ are immutable per-run JSON. metadata.md is a generated managed summary; preserve its old revision under a unique sibling name before updating, and retain the corresponding hashes/events. Metadata remains one active shared file for both HD/4K.
 
-The first scene/reference/previews use `scene.blend`, `reference.png`, `preview.jpg`, `preview.mp4`. Never overwrite them. Later selections use `scene-r002.blend`, `reference-r002.png`, `preview-r002.jpg`, `preview-r002.mp4`, etc., and manifest pointers identify current artifacts. A replaced reference invalidates scene/preview/render approvals and results; retain original provenance. Filename collision checks precede creation; no overwrite flags. Original imported media stays intact. A materially different animation/concept is a new project, not just a scene revision.
+File paths follow the functional layout in [architecture](architecture.md): references/reference-v001.png, revisions/r001/scene.blend, previews/<revision>-<shot>-<aspect>.mp4, validation/<run-id>.json and exports/<stem>-<id>-<revision>-<aspect>-<resolution>.mp4. Use a new absent filename for every attempt/revision; never overwrite scenes/references/previews/finals. Manifest and metadata overview replacement are limited managed projections with preserved prior revisions. A materially different animation is a new project linked by collection/source IDs.
+
+## Interview model additions
+
+| Entity / contract | Required identity and behavior |
+| --- | --- |
+| collections / project_lineage | Stable collection IDs, source_project_id, source_revision_id and change rationale; no moving directories when membership changes |
+| production_plans | Immutable version, proposed route, concept/reference, selected dependency versions, techniques, checks, aspects, budgets and material-change diff; user approval bound to exact inputs |
+| revisions | project_id, revision_id, parent_revision_id, scene/settings/script artifact IDs, dependency snapshot and scope hashes |
+| shots | revision_id, shot_id, clip_kind (loop/start_end), duration/FPS; one active shot for MVP |
+| presentations | shot_id, aspect ID, camera/settings identity, preview and approval bindings; MVP 16:9 |
+| output_profiles | presentation_id, resolution, codec/color settings, final artifact ID, measured properties; multiple resolutions per presentation |
+| dependencies / scope_edges | Immutable source library ID/version/hash, copied path/hash, affected scopes; provenance and license records |
+| frame_inventory | revision/shot/presentation/stage key, frame index, checksum/decode validation, attempt artifact; no blind reuse based only on existence |
+| budget_estimates | sample settings/frame evidence, timing/storage estimate and uncertainty, budget thresholds, confirmed scope/profile; changes invalidate affected render authorization |
+| metadata_versions | immutable payload artifact, common scope, aspect/platform overrides, candidate and selected ordered terms, library provenance, user edits, approvals and exact video bindings |
+| keyword_reviews | source/draft/pack versions, per-term completeness, accepted/returned decisions, rationale and approver; library payloads live in versioned JSON, not a second editable DB authority |
+| impact_reports | changed source/scope, affected downstream artifacts/approvals and preserved unaffected evidence, pending decisions and export blocks |
+
+Implement only exercised foundation entities in Phase 1; defer production-specific tables/adapters to their phases. Reserve future bake cache descriptors (input/toolchain hashes, dependencies/status) without claiming simulation support.
+
+Approval scopes include reference, consolidated plan, new-script authorization, artistic exception, preview, render budget, metadata, library promotion/update and keyword Master review. Reused references/metadata never inherit source-project approval. Reference lineage includes source hash/copy, proposed changes, fresh confirmation and major-composition decision.
 
 ## Reference provenance and AI use
 
@@ -54,7 +75,7 @@ Keep distinct AI-use fields: concept assistance, reference generation, code assi
 
 `validation.json`: schema version, run IDs, stage, input hashes, tool/check/profile versions, actual properties, each check's result/measurement/threshold/evidence, human review notes, loop status, unresolved issues, and aggregate result. No boolean pass may hide a `review_required` item.
 
-`metadata.md`: English title and description; relevant ordered English keywords; category/subcategory/type; descriptive basename and actual variant filenames; a technical-properties row per HD/4K output; seamless-loop status/evidence; AI use and platform disclosure decisions; platform-specific notes and policy-version references. Store a normalized metadata representation in the database for validation/export; Markdown is its readable projection. Metadata revision selection/hash binds the final package record.
+`metadata.md`: English title and description; relevant ordered English keywords; category/subcategory/type; descriptive basename and actual variant filenames; a technical-properties row per HD/4K output; seamless-loop status/evidence; AI use and platform disclosure decisions; platform-specific notes and policy-version references. Store the immutable full payload as a metadata version artifact; the database indexes selected versions and approval state. Markdown is a readable projection of the selected payload, not another authoring authority. See [metadata contract](metadata.md). Metadata revision selection/hash binds the final package record.
 
 Platform profile JSON: profile/schema version, platform ID, checked-at date, official source URLs, review owner, technical constraints, keyword minimum/maximum only where actually specified, ordering rules, AI policy/disclosure interpretation, rights/release rules, upload capability, and disabled automatic submission. Unset required limits block target-platform readiness; no invented default limit. Platform records reference project outputs rather than creating extra working copies outside the workspace.
 

@@ -2,7 +2,7 @@
 
 Status: approval proposal. Phase 0 is complete only when its document checks pass. Do not proceed to Phase 1 without user approval. Each subsequent phase must satisfy its dependencies and exit criteria; package installation and external actions retain their own authorization boundaries.
 
-## Phase 0 — specification (current)
+## Phase 0 — specification (completed; interview revision 2026-11-29)
 
 - **Objective:** Establish a consistent, reviewable system design.
 - **Scope:** Read-only inspection and the 11 requested planning documents.
@@ -16,11 +16,13 @@ Status: approval proposal. Phase 0 is complete only when its document checks pas
 
 ## Phase 1 — workspace and durable foundation
 
+The ordered implementation backlog is [Phase 1 steps 1.1–1.8](phase-1.md). It includes the interview contracts for scoped revisions/presentations, versioned libraries and Master Keyword review. No implementation has begun.
+
 - **Objective:** Establish safe deterministic local operations before creative production.
 - **Scope:** Root/path guards, JSON config/catalog contracts, CLI/service entry, SQLite migrations/events/jobs, manifest projection, artifact registration, doctor, backup prototype and Git policy. No Blender production.
-- **Dependencies:** Phase 0 approval; choose Python baseline. Obtain separate approval before installing dependencies/tools.
+- **Dependencies:** Explicit Phase 1 implementation approval; choose Python baseline. Obtain separate approval before installing dependencies/tools.
 - **Required skills:** stock-video-studio contract; existing skill-creator guidance when authoring its minimal implementation.
-- **Deliverables:** Tested Python foundation, initial category/type catalogs, portable defaults, ignored local overrides, entry skill, Git ignore/LFS selection, backup/restore instructions.
+- **Deliverables:** Tested Python foundation, initial independent category/style/technique/motion catalogs, portable defaults, ignored local overrides, entry skill, Git exclusion review; LFS strategy remains pending, backup/restore instructions.
 - **Acceptance criteria:** R01–R04, R09, R16, R19–R22 foundation; empty directories created only as needed; missing tools produce useful capability reports.
 - **Test cases:** T01–T03, queue claim/restart subset of T11, T13, SQLite snapshot/restore subset of T14; relocating fixture workspace preserves paths.
 - **Risks:** Path escapes, Windows naming/case issues, manifest/DB divergence, unintended secret logging.
@@ -41,14 +43,14 @@ Status: approval proposal. Phase 0 is complete only when its document checks pas
 ## Phase 3 — tunnel master and scene construction
 
 - **Objective:** Create a reproducible original Eevee tunnel scene without altering masters.
-- **Scope:** Author/register a new tunnel master under a separately explicit master-authoring task, template manifest/parameter schema, compatibility smoke test, project allocation, copied scene, deterministic periodic animation and dependency packaging.
-- **Dependencies:** Phase 1 foundation, Phase 2 verified reference for actual production, approved Blender installation/setup if needed, compatible hardware.
+- **Scope:** Inspect the user-supplied existing Tunnel .blend read-only before this phase, preserving source layout/rights/dependencies; adapt only an authorized copy and register a new immutable master version, template manifest/parameter schema, compatibility smoke test, project allocation, copied scene, deterministic periodic animation and dependency packaging.
+- **Dependencies:** Phase 1 foundation, Phase 2 verified reference for actual production, approved Blender installation/setup if needed, compatible hardware; user supplies source .blend/textures before this phase, not Phase 1.
 - **Required skills:** stock-video-studio, blender-director.
 - **Deliverables:** Versioned tunnel master, licensed asset inventory, new production scene and manifest, baseline render capability report.
 - **Acceptance criteria:** R08–R10; hash-stable master, no missing external assets, scene copied before editing, exact duration/FPS/loop plan recorded.
 - **Test cases:** T06, scene-periodicity portion of T07; absent template, unsupported engine, scene collision, read-only master, relocated dependency smoke render.
 - **Risks:** Eevee API differences, GPU/headless incompatibility, visually repetitive tunnel, non-periodic lighting/randomness.
-- **Exit criteria:** Actual scene opens and renders test frames; master unchanged; all active materials/motion have a documented periodic strategy.
+- **Exit criteria:** Actual Tunnel scene opens and renders test frames; master unchanged; loop motion has a documented periodic strategy. Also construct small Object Reveal (start–end) and new procedural-scene probes for Phase 4 Preview acceptance; no final deliverables required for these probes.
 
 ## Phase 4 — previews, loop checks, and human approval
 
@@ -60,7 +62,7 @@ Status: approval proposal. Phase 0 is complete only when its document checks pas
 - **Acceptance criteria:** R10–R12; technical failure blocks approval/render; stale approval is invalid; no duplicate endpoint frame in playback.
 - **Test cases:** T07–T08; intentional seam jump, pause caused by duplicate endpoint, nonperiodic light/particle state, stale approval after changed seed/profile.
 - **Risks:** Scalar metrics miss perceived seams; preview resolution hides detail artifacts; temporal rendering history varies.
-- **Exit criteria:** Preview checks pass and operator approves actual scene/profile; no final render until then.
+- **Exit criteria:** Tunnel and both expansion probes have appropriate reviewed Previews. Before Tunnel full render, operator approves actual scene/profile and timing/storage estimate from bounded sample renders; offer alternatives if over budget.
 
 ## Phase 5 — final render, recovery, and HD conversion
 
@@ -76,15 +78,15 @@ Status: approval proposal. Phase 0 is complete only when its document checks pas
 
 ## Phase 6 — metadata, policy, and local stock preparation (MVP exit)
 
-- **Objective:** Finish one complete submission-prepared Cybersecurity Tunnel Loop.
-- **Scope:** Metadata and publisher skills, final-video review, shared metadata.md, chosen platform profile with current verified limits/rules, local readiness record, history finalization. No upload in MVP.
-- **Dependencies:** Phase 5 validated outputs; target-platform choice and reviewed rights/AI interpretation.
+- **Objective:** Finish one complete Cybersecurity Tunnel Loop with approved generic metadata and local preparation.
+- **Scope:** Metadata and publisher skills, final-video review, shared metadata.md, generic metadata approval and local preparation; platform profile/eligibility checks only when a target is selected, local readiness record, history finalization. No upload in MVP.
+- **Dependencies:** Phase 5 validated outputs; generic metadata/rights review; platform selection and platform AI interpretation are dependencies only for platform-ready status.
 - **Required skills:** stock-video-studio, stock-video-metadata, stock-video-publisher, stock-video-validator.
-- **Deliverables:** Accurate English metadata, current platform-profile evidence, final validation.json, local submission records and complete project/history.
+- **Deliverables:** Accurate English metadata, generic review evidence (plus profile evidence if a platform is chosen), versioned final validation report, local submission records and complete project/history.
 - **Acceptance criteria:** R14–R18, R23; all MVP checklist items pass; unknown policy/rights blocks platform readiness; no automatic submission.
 - **Test cases:** T10, local preparation portion of T12; irrelevant/over-limit keywords, stale profile, unsupported codec, mismatched metadata hash, wrong loop claim or AI disclosure.
 - **Risks:** Rules change, unclear classification of AI-reference-only workflow, metadata hallucination, platform ineligibility.
-- **Exit criteria:** All R23 checks pass for the actual video and selected platform; human can review and manually upload/submit. A generic package alone is not target-platform readiness.
+- **Exit criteria:** All generic MVP checks pass for the actual Tunnel video; record generic_prepared. Platform readiness is a separate gated extension requiring chosen-platform checks before manual upload/submission.
 
 ## Phase 7 — batch, library expansion, and recovery hardening
 
@@ -102,7 +104,7 @@ Status: approval proposal. Phase 0 is complete only when its document checks pas
 
 - **Objective:** Upload validated files to a supported draft/staging destination under exact authorization.
 - **Scope:** One platform adapter at a time; account-alias credentials, hash-bound authorization, remote receipt reconciliation and status records. Submission remains human-only.
-- **Dependencies:** Phase 6 readiness and chosen platform's permitted upload method; explicit implementation and per-upload authorization. Phase 7 is optional, not a hard prerequisite.
+- **Dependencies:** Phase 6 plus platform-specific readiness and chosen platform's permitted upload method; explicit implementation and per-upload authorization. Phase 7 is optional, not a hard prerequisite.
 - **Required skills:** stock-video-studio, stock-video-publisher, stock-video-validator.
 - **Deliverables:** Disabled-by-default upload capability, mock/authorized upload evidence, reconciliation procedure and receipts.
 - **Acceptance criteria:** R18, R22; no upload without matching authorization; no submit command/path; ambiguous remote outcome does not trigger blind resend.

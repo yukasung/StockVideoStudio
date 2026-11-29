@@ -52,14 +52,26 @@ Use small synthetic fixtures for guard and failure tests. Do not generate produc
 
 ## First MVP acceptance checklist
 
-- One new project in cybersecurity/month/id-slug layout, original concept and history/similarity evidence.
+- One new project in month/id-slug layout with cybersecurity stored as metadata, original concept and history/similarity evidence.
 - One verified standalone reference with saved prompt, analysis, provenance, rights disposition and human confirmation before Blender production.
 - Exact immutable tunnel master version; copied scene and deterministic periodic animation with no broken dependencies.
 - Still/video previews; calibrated loop/visual checks; human approval bound to current scene/profile.
 - Native 3840×2160 and derived 1920×1080 outputs at the approved profile; no resolution subdirectories; complete decode and final-loop review pass.
 - English title, description, ordered relevant keywords, category/subcategory/type, descriptive filenames, actual technical properties, loop/disclosure status and platform notes in one metadata.md.
-- Current selected platform profile satisfied; rights/AI interpretation resolved; local submission record identifies exact output/metadata hashes.
+- Generic metadata explicitly approved with exact output/text/order bindings; rights review complete. Record generic_prepared while target platform remains undecided. Platform-specific prepared status requires selected current profile and resolved disclosure/eligibility.
 - History contains stage successes/failures and approvals; interruption/resume demonstrated; original/master files untouched; backup/restore drill passed at least once before MVP sign-off.
 - No automatic upload in MVP and no automatic submission in any phase.
 
-A video that merely renders is not MVP completion. Missing human review, unresolved policy, absent HD derivative for the approved 4K MVP, or unrecoverable history fails the exit gate.
+A video that merely renders is not MVP completion. Missing human review, unresolved generic factual/rights issues, absent HD derivative for the approved 4K MVP, or unrecoverable history fails the exit gate.
+
+## Interview acceptance additions
+
+| ID | Scenario and expected result | Requirements |
+| --- | --- | --- |
+| T16 | Rename category/change collection without moving project files. Variant gets a new project/source link. Shared motion change invalidates all dependent presentations; camera-only change only proven affected aspect; text edit never rerenders. Library update requires consent/new revision; source references require fresh variant confirmation. | R25, R26 |
+| T17 | Preserve user keyword source; spelling/synonym changes appear in draft diff; partial approval excludes pending terms. Category+Motion dedup retains provenance. Job-only term approval does not promote to Master. Two titles and primary/supplementary candidates differ from selected export; approved order survives comma export. Common text only covers delivery aspects' intersection; generic status never means platform-ready. Adobe first 10 display Thai rationale without padding. Known false claim blocks metadata export; library edit reports impact without silently rewriting old text. | R27–R29 |
+| T18 | New-script route blocked before user confirmation; no embedded script execution. Over-budget estimate prompts alternatives and confirmation; no silent quality reduction. Technical failure cannot receive artistic waiver. Tunnel reaches full generic MVP; Object Reveal and new procedural route reach reviewed Preview using shared style/components where compatible. Missing Tunnel source blocks Phase 3, not Phase 1. | R26, R30 |
+
+Whole-clip inspection gaps must be explicitly assigned to human review. Approved metadata binds actual video hashes and English text/order; Thai explanation is review material, not exported keywords. Intentional visual exceptions retain reason/scope/approval. Category classification alone never justifies a security/threat keyword.
+
+Phase 1 covers model/state/guard subsets of T16–T18 with synthetic data only. Real visual/engine/frame tests wait for authorized production phases. Cycles, additional aspects, simulation and multi-shot need separate future acceptance evidence; the three initial scenes do not prove universal animation support.
