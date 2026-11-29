@@ -43,7 +43,7 @@ Native 4K evidence includes scene/render settings and frame dimensions, not mere
 | T09 | Interrupt render after some complete frames; resume reuses only verified matching frames. Partial/corrupt frames render to new paths. 4K and HD fully decode with expected timing/resolutions; original checksum unchanged | R13, R16 |
 | T10 | Metadata grounded in actual video; relevant ranked English keywords only, no padding, actual filenames/variant properties, one active metadata.md. Missing/stale platform rules, over-limit keywords, false loop claims, unresolved rights/AI classification block readiness | R14, R15, R17 |
 | T11 | Kill worker before/after artifact and DB commits, expire lease, cancel batch member, alter input key, encounter DB lock. Reconcile without duplicate process, false success, overwritten artifacts, or lost history | R16 |
-| T12 | Preparation makes no upload/submit calls. Wrong account/hash/absent authorization blocks upload. Mock ambiguous remote upload enters unknown state. Successful authorized upload still makes zero submit calls; logs redact secrets | R18, R22 |
+| T12 | Manual preparation/CSV/status makes no upload/submit calls. Retired real transport and account/send CLI routes are blocked. Human-reported outcomes require exact package/evidence bindings; old uncertain receipts remain inspectable without resend | R18, R22 |
 | T13 | Git dry-run inspection includes source/docs/skills/catalogs/prompts/tests and selected LFS binaries; excludes all production projects, runtime DB/WAL/logs, platform records, local config/secrets | R19 |
 | T14 | Restore consistent SQLite snapshot plus selected project/template/config/asset versions in an isolated workspace. Integrity/FK/hash checks pass, paths work, incomplete jobs recover, approval/external uncertainty remains explicit | R20 |
 | T15 | Approved legacy import dry run inventories licenses/hashes/dependencies and collisions; copy-based trial changes no original path/bytes. Missing approval prevents migration entirely | R21 |
@@ -75,3 +75,20 @@ A video that merely renders is not MVP completion. Missing human review, unresol
 Whole-clip inspection gaps must be explicitly assigned to human review. Approved metadata binds actual video hashes and English text/order; Thai explanation is review material, not exported keywords. Intentional visual exceptions retain reason/scope/approval. Category classification alone never justifies a security/threat keyword.
 
 Phase 1 covers model/state/guard subsets of T16–T18 with synthetic data only. Real visual/engine/frame tests wait for authorized production phases. Cycles, additional aspects, simulation and multi-shot need separate future acceptance evidence; the three initial scenes do not prove universal animation support.
+
+## Phase 4 implementation and evidence
+
+The [Preview contract](phase-4-previews.md) implements deterministic sampled RGBA metrics, separate endpoint/wrap checks, labelled calibration controls, full-decode/timestamp verification and explicit whole-clip/native-still/repeat-play human records. It does not prove visual quality with a scalar metric. [Executed fixture evidence and remaining real-tool limitations](phase-4-readiness.md) are separate from the proposed checks above. Known technical failures cannot receive an artistic waiver.
+
+
+## Phase 5 acceptance boundary
+
+T09/T11 now have synthetic render/recovery/conversion tests in tests/test_renders.py and tests/test_renders_cli.py. Failure injection covers frame/encode interruption, corruption, commit gaps, budgets, cancellation and approval bypass. These do not certify real process kill/restart or actual 4K/HD quality. Full real-tool and human comparison acceptance remains required by [Phase 5 readiness](phase-5-readiness.md).
+
+
+## Phase 6–8 system verification
+
+T10/T12/T17 and batch/recovery portions of T04/T11/T14 are exercised in tests/test_completion.py with synthetic media and mocked transport. Tests cover review bypass, exact selected English order, Master alias dedup, factual holds, immutable version bindings, overview recovery, policy/disclosure expiry, fixture isolation, bounded requests, restored uncertainty, secret-free curl arguments and child timeout/stop behavior. Most new-stage cases isolate already-tested Phase 5 through verified fixture attestations; a separate unpatched chain validates integration. Actual MVP/template/remote exit criteria are unchanged and remain listed in [readiness](phase-6-8-readiness.md).
+
+
+Current upload policy (2026-11-29): the user uploads/submits manually in Adobe Contributor Portal. SFTP/programmatic transport and its account/authorization CLI routes are retired. Local metadata/video/CSV preparation and human-reported outcome records remain active; historical code/receipts are retained. See [manual upload contract](phase-8-adobe-upload.md).

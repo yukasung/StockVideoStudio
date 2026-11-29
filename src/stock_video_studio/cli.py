@@ -1,4 +1,4 @@
-"""Operator foundation CLI. Uses guarded services; no production executors."""
+"""Guarded foundation, scene and Preview operator CLI; no automatic submission."""
 import argparse
 import json
 import os
@@ -9,13 +9,21 @@ import sys
 
 from .backup import BackupService
 from .catalogs import Catalog, DIMENSIONS, load_keyword_seed
-from .configuration import ContractError, load_config, require
+from .configuration import ContractError, load_config, require, fields
 from .environment import inspect
 from .git_policy import audit as audit_git
 from .intake import Intake
 from .blender import BlenderRunner, probe, binding
 from .templates import Templates
 from .scenes import ScenePlans, SceneExecutor, readiness
+from .metadata import Metadata, PlatformProfiles
+from .batches import Batches, ExpansionLibrary
+from .uploads import Uploads, ManualUploads
+from .renders import Renders
+from .delivery import DeliveryBackend, DeliveryProfiles
+from .previews import Previews
+from .preview_metrics import PreviewProfiles
+from .preview_media import FFmpegInspector
 from .configuration import decode_json
 from .projects import uid
 from .repository import Repository
@@ -115,6 +123,59 @@ def parser():
         if action=='allocate':command.add_argument('--approval',required=True);command.add_argument('--slug',required=True)
     scene=sub.add_parser('scene').add_subparsers(dest='action',required=True,parser_class=Parser)
     execute=scene.add_parser('build');execute.add_argument('job_id');execute.add_argument('--executable')
+    preview=sub.add_parser('preview').add_subparsers(dest='action',required=True,parser_class=Parser)
+    preview.add_parser('readiness')
+    profiles=preview.add_parser('profile').add_subparsers(dest='profile_action',required=True,parser_class=Parser)
+    proposal=profiles.add_parser('propose');proposal.add_argument('--file',required=True);proposal.add_argument('--cases',required=True)
+    for action in ('binding','approve'):
+        command=profiles.add_parser(action);command.add_argument('proposal')
+        if action=='approve':
+            for name in ('actor','reason','binding'):command.add_argument('--'+name,required=True)
+    request=preview.add_parser('request');request.add_argument('project_id')
+    for name in ('presentation','scene-job','profile'):request.add_argument('--'+name,required=True)
+    request.add_argument('--round',default='v001')
+    for action in ('publish','inspect','status','review','complete'):
+        command=preview.add_parser(action);command.add_argument('job_id')
+        if action=='publish':command.add_argument('--manifest',required=True)
+        if action=='review':command.add_argument('--file',required=True)
+    render=sub.add_parser('render').add_subparsers(dest='action',required=True,parser_class=Parser)
+    render.add_parser('readiness')
+    profile=render.add_parser('profile-create');profile.add_argument('--file',required=True)
+    select=render.add_parser('profile-select');select.add_argument('project_id');select.add_argument('--presentation',required=True);select.add_argument('--profile',required=True)
+    sample=render.add_parser('sample-request');sample.add_argument('preview_job');sample.add_argument('--profile',required=True)
+    request=render.add_parser('request');request.add_argument('sample_job');request.add_argument('--seconds',required=True,type=int);request.add_argument('--bytes',required=True,type=int,dest='bytes_limit')
+    convert=render.add_parser('convert-request');convert.add_argument('render_job')
+    for action in ('run','authorization','authorize','inspect','inventory','review','complete'):
+        command=render.add_parser(action);command.add_argument('job_id')
+        if action in ('authorize','review'):command.add_argument('--file',required=True)
+    metadata=sub.add_parser('metadata').add_subparsers(dest='action',required=True,parser_class=Parser)
+    request=metadata.add_parser('request');request.add_argument('render_job');request.add_argument('--hd-job',required=True);request.add_argument('--file',required=True);request.add_argument('--source-job')
+    profile=metadata.add_parser('profile-create');profile.add_argument('--file',required=True)
+    rebind=metadata.add_parser('rebind');rebind.add_argument('source_job');rebind.add_argument('--render-job',required=True);rebind.add_argument('--hd-job',required=True);rebind.add_argument('--actor',required=True);rebind.add_argument('--reason',required=True)
+    prefs=metadata.add_parser('preferences');prefs.add_argument('project_id')
+    proposal=metadata.add_parser('preference-propose');proposal.add_argument('job_id');proposal.add_argument('--file',required=True)
+    approve=metadata.add_parser('preference-approve');approve.add_argument('artifact_id');approve.add_argument('--actor',required=True);approve.add_argument('--reason',required=True);approve.add_argument('--binding',required=True)
+    impact=metadata.add_parser('impacts');impact.add_argument('pack_path')
+    for action in ('build','inspect','review','complete','overview','prepare','hold'):
+        command=metadata.add_parser(action);command.add_argument('job_id')
+        if action=='review':command.add_argument('--file',required=True)
+        if action=='prepare':command.add_argument('--profile');command.add_argument('--disclosure')
+        if action=='hold':command.add_argument('--actor',required=True);command.add_argument('--reason',required=True)
+    batch=sub.add_parser('batch').add_subparsers(dest='action',required=True,parser_class=Parser)
+    create=batch.add_parser('create');create.add_argument('--file',required=True);create.add_argument('--label',required=True)
+    for action in ('status','step','cancel','resume','retry','next','run-one'):
+        command=batch.add_parser(action);command.add_argument('batch_id')
+        if action in ('cancel','resume','retry'):command.add_argument('--index',required=True,type=int);command.add_argument('--actor',required=True)
+        if action=='cancel':command.add_argument('--reason',required=True)
+    library=sub.add_parser('expansion').add_subparsers(dest='action',required=True,parser_class=Parser)
+    library.add_parser('readiness');propose=library.add_parser('propose');propose.add_argument('--file',required=True)
+    approve=library.add_parser('approve');approve.add_argument('proposal');approve.add_argument('--scene-job',required=True);approve.add_argument('--preview-job',required=True);approve.add_argument('--actor',required=True);approve.add_argument('--reason',required=True);approve.add_argument('--binding',required=True)
+    upload=sub.add_parser('upload').add_subparsers(dest='action',required=True,parser_class=Parser)
+    upload.add_parser('readiness')
+    package=upload.add_parser('prepare');package.add_argument('preparation_id');package.add_argument('--variant',choices=('native','hd'),required=True)
+    for action in ('inspect','status','csv','record-status','legacy-status','legacy-reconcile'):
+        command=upload.add_parser(action);command.add_argument('request_id')
+        if action in ('record-status','legacy-reconcile'):command.add_argument('--file',required=True)
     return p
 
 
@@ -178,6 +239,122 @@ def dispatch(args):
                     'source_only':manifest['source_only'],'database':manifest['database']},0
         path=service.restore(args.snapshot,destination=args.destination)
         return {'destination':path,'review_required':True,'jobs_resumed':False},0
+    if args.command in ('metadata','batch','expansion','upload'):
+        load=lambda path:decode_json(ws.read_bytes(path))
+        if args.command=='expansion':
+            if args.action=='propose':return {'proposal':ExpansionLibrary(ws).propose(load(args.file))},0
+            if not Repository.database_path(ws,args.database).is_file():
+                require(args.action=='readiness','Expansion acceptance needs an existing repository.')
+                return ExpansionLibrary(ws).readiness(),0
+            with Repository(ws,args.database,read_only=True) as repo:
+                library=ExpansionLibrary(ws,repo)
+                if args.action=='readiness':return library.readiness(),0
+                return {'accepted':library.approve(args.proposal,scene_job=args.scene_job,preview_job=args.preview_job,actor=args.actor,reason=args.reason,confirmed_binding=args.binding)},0
+        if args.command=='metadata' and args.action=='profile-create':return {'profile':PlatformProfiles(ws).create(load(args.file))},0
+        if args.command=='upload' and args.action=='readiness':
+            return {'platform':'adobe-stock','mode':'manual-only','network_used':False,'automatic_upload':False,'sftp_required':False,'submission':'human_only'},0
+        with Repository(ws,args.database,read_only=args.action in ('inspect','status','impacts','next','preferences','legacy-status')) as repo:
+            if args.command=='metadata':
+                service=Metadata(repo)
+                if args.action=='preferences':return service.preferences(args.project_id),0
+                if args.action=='preference-propose':
+                    value=load(args.file);fields(value,('dimension','scope_id','rule_th','reason_th'))
+                    return service.preference_proposal(args.job_id,**value),0
+                if args.action=='preference-approve':return service.preference_approve(args.artifact_id,actor=args.actor,reason=args.reason,confirmed_binding=args.binding),0
+                if args.action=='rebind':return {'job_id':service.rebind(args.source_job,args.render_job,args.hd_job,actor=args.actor,reason=args.reason)},0
+                if args.action=='request':return {'job_id':service.request(args.render_job,args.hd_job,load(args.file),source_job=args.source_job)},0
+                if args.action=='build':return service.build(args.job_id),0
+                if args.action=='inspect':return service.packet(args.job_id),0
+                if args.action=='impacts':return service.impacts(args.pack_path),0
+                if args.action=='complete':return {'state':service.complete(args.job_id)},0
+                if args.action=='overview':return {'overview':service.overview(args.job_id)},0
+                if args.action=='hold':return service.hold(args.job_id,actor=args.actor,reason=args.reason),0
+                if args.action=='prepare':return service.prepare(args.job_id,profile_path=args.profile,disclosure=load(args.disclosure) if args.disclosure else None),0
+                value=load(args.file);fields(value,('actor','decision','reason','binding','checklist'))
+                return service.review(args.job_id,actor=value['actor'],decision=value['decision'],reason=value['reason'],confirmed_binding=value['binding'],checklist=value['checklist']),0
+            if args.command=='batch':
+                service=Batches(repo)
+                if args.action=='create':return {'batch_id':service.create(load(args.file),label=args.label)},0
+                if args.action=='status':return service.status(args.batch_id),0
+                if args.action=='step':return service.step(args.batch_id),0
+                if args.action=='next':return service.eligible(args.batch_id),0
+                if args.action=='run-one':
+                    tools=load_config(ws).values['executables']
+                    def delivery(job_id):return Renders(repo,DeliveryBackend(ws,blender=tools.get('blender','blender'),ffmpeg=tools.get('ffmpeg','ffmpeg'),ffprobe=tools.get('ffprobe','ffprobe'))).run(job_id)
+                    return service.run_one(args.batch_id,{'sample':delivery,'render':delivery,'convert':delivery,'metadata':Metadata(repo).build,
+                        'scene':lambda job_id:SceneExecutor(repo,BlenderRunner(ws,tools.get('blender','blender'))).execute(job_id)}),0
+                if args.action=='cancel':return service.cancel(args.batch_id,args.index,actor=args.actor,reason=args.reason),0
+                if args.action=='resume':return service.resume_member(args.batch_id,args.index,actor=args.actor),0
+                return service.retry(args.batch_id,args.index,actor=args.actor),0
+            if args.action=='legacy-status':return Uploads(repo).status(args.request_id),0
+            if args.action=='legacy-reconcile':
+                value=load(args.file);fields(value,('actor','reason','binding','outcome','evidence'))
+                return Uploads(repo).reconcile(args.request_id,actor=value['actor'],reason=value['reason'],confirmed_binding=value['binding'],outcome=value['outcome'],evidence=value['evidence']),0
+            service=ManualUploads(repo)
+            if args.action=='prepare':return {'request_id':service.request(args.preparation_id,variant=args.variant),'mode':'manual-only'},0
+            if args.action=='inspect':return service.packet(args.request_id),0
+            if args.action=='status':return service.status(args.request_id),0
+            if args.action=='csv':return service.csv(args.request_id),0
+            value=load(args.file);fields(value,('actor','reason','binding','status','evidence'))
+            return service.record(args.request_id,actor=value['actor'],reason=value['reason'],confirmed_binding=value['binding'],status=value['status'],evidence=value['evidence']),0
+    if args.command=='render':
+        load=lambda relative:decode_json(ws.read_bytes(relative))
+        tools=load_config(ws).values['executables']
+        if args.action=='readiness':
+            def found(name):
+                value=tools.get(name,name);candidate=Path(value).expanduser()
+                return candidate.is_file() if candidate.is_absolute() else bool(shutil.which(value) or ws.path(value).is_file())
+            return {'tools':{name:found(name) for name in ('blender','ffmpeg','ffprobe')},
+                    'database_initialized':Repository.database_path(ws,args.database).is_file(),
+                    'actual_outputs_accepted':False,'required':'Actual Scene, human-approved Preview, selected delivery profile, benchmark and explicit resource authorization.'},0
+        if args.action=='profile-create':return {'profile':DeliveryProfiles(ws).create(load(args.file))},0
+        with Repository(ws,args.database,read_only=args.action in ('authorization','inspect','inventory')) as repo:
+            service=Renders(repo)
+            if args.action=='profile-select':return {'revision':service.select_profile(args.project_id,args.presentation,args.profile)},0
+            if args.action in ('sample-request','run'):
+                service.backend=DeliveryBackend(ws,blender=tools.get('blender','blender'),ffmpeg=tools.get('ffmpeg','ffmpeg'),ffprobe=tools.get('ffprobe','ffprobe'))
+            if args.action=='sample-request':return {'job_id':service.sample_request(args.preview_job,args.profile)},0
+            if args.action=='request':return {'job_id':service.render_request(args.sample_job,seconds=args.seconds,bytes_limit=args.bytes_limit)},0
+            if args.action=='convert-request':return {'job_id':service.convert_request(args.render_job)},0
+            if args.action=='run':return service.run(args.job_id),0
+            if args.action=='authorization':return service.authorization(args.job_id),0
+            if args.action=='inspect':return service.packet(args.job_id),0
+            if args.action=='inventory':return service.inventory(args.job_id),0
+            if args.action=='complete':return {'job_id':args.job_id,'state':service.complete(args.job_id)},0
+            value=load(args.file)
+            if args.action=='authorize':
+                fields(value,('actor','reason','binding'))
+                return service.authorize(args.job_id,actor=value['actor'],reason=value['reason'],confirmed_binding=value['binding']),0
+            fields(value,('actor','reason','binding','decision','checklist'))
+            return service.review(args.job_id,actor=value['actor'],reason=value['reason'],confirmed_binding=value['binding'],decision=value['decision'],checklist=value['checklist']),0
+    if args.command=='preview':
+        load=lambda relative:decode_json(ws.read_bytes(relative))
+        if args.action=='readiness':
+            tools=load_config(ws).values['executables']
+            def found(name):
+                value=tools.get(name,name);path=Path(value).expanduser()
+                return path.is_file() if path.is_absolute() else bool(shutil.which(value) or ws.path(value).is_file())
+            return {'ffmpeg_available':found('ffmpeg'),'ffprobe_available':found('ffprobe'),
+                    'database_initialized':Repository.database_path(ws,args.database).is_file(),
+                    'actual_preview_accepted':False,'scene_prerequisite':'Phase 3 actual Scene remains required; generation is a handoff.'},0
+        if args.action=='profile':
+            profiles=PreviewProfiles(ws)
+            if args.profile_action=='propose':return {'proposal':profiles.propose(load(args.file),load(args.cases)),'approved':False},0
+            if args.profile_action=='binding':return {'binding':profiles.binding(args.proposal)},0
+            return {'profile':profiles.approve(args.proposal,actor=args.actor,reason=args.reason,confirmed_binding=args.binding)},0
+        with Repository(ws,args.database,read_only=args.action in ('inspect','status')) as repo:
+            previews=Previews(repo)
+            if args.action=='request':return {'job_id':previews.request(args.project_id,args.presentation,args.scene_job,args.profile,round_version=args.round),'awaiting':'Preview producer handoff'},0
+            if args.action=='publish':
+                tools=load_config(ws).values['executables']
+                previews.inspector=FFmpegInspector(ws,ffmpeg=tools.get('ffmpeg','ffmpeg'),ffprobe=tools.get('ffprobe','ffprobe'))
+                return previews.publish(args.job_id,load(args.manifest)),0
+            if args.action=='inspect':return previews.packet(args.job_id),0
+            if args.action=='status':return previews.status(args.job_id),0
+            if args.action=='complete':return {'job_id':args.job_id,'state':previews.complete(args.job_id)},0
+            value=load(args.file);fields(value,('actor','decision','reason','binding','checklist','exceptions'))
+            return previews.review(args.job_id,actor=value['actor'],decision=value['decision'],reason=value['reason'],
+                  confirmed_binding=value['binding'],checklist=value['checklist'],exceptions=value['exceptions']),0
     if args.command in ('blender','template','scene-plan','scene'):
         load=lambda relative:decode_json(ws.read_bytes(relative))
         if args.command=='blender' and args.action=='readiness':

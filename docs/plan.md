@@ -1,6 +1,6 @@
 # Implementation plan
 
-Status: approval proposal. Phase 0 is complete only when its document checks pass. Do not proceed to Phase 1 without user approval. Each subsequent phase must satisfy its dependencies and exit criteria; package installation and external actions retain their own authorization boundaries.
+Status: system implementation is explicitly authorized through Phase 8 (2026-11-29), with Adobe Stock as the first upload target. Actual production exit criteria remain pending where noted in the phase readiness reports. Dependency installation, deferred Blender production and real external actions retain their separate authorization/evidence boundaries.
 
 ## Phase 0 — specification (completed; interview revision 2026-11-29)
 
@@ -44,7 +44,7 @@ Implemented under explicit authorization; the user selected capability-only acce
 
 ## Phase 3 — tunnel master and scene construction
 
-Implementation/readiness was explicitly requested. [Template/Scene services](phase-3-templates-scenes.md) and protocol tests are implemented; [actual acceptance remains blocked](phase-3-readiness.md) because Blender, actual confirmed Reference and supplied source assets are unavailable. Do not mark the real-render exit criteria below complete or start Phase 4.
+Implementation/readiness was explicitly requested. [Template/Scene services](phase-3-templates-scenes.md) and protocol tests are implemented; [actual acceptance remains blocked](phase-3-readiness.md) because Blender, actual confirmed Reference and supplied source assets are unavailable. Do not mark the real-render exit criteria below complete. Later system/fixture phases were separately authorized while actual Blender work remains deferred.
 
 - **Objective:** Create a reproducible original Eevee tunnel scene without altering masters.
 - **Scope:** Inspect the user-supplied existing Tunnel .blend read-only before this phase, preserving source layout/rights/dependencies; adapt only an authorized copy and register a new immutable master version, template manifest/parameter schema, compatibility smoke test, project allocation, copied scene, deterministic periodic animation and dependency packaging.
@@ -58,6 +58,8 @@ Implementation/readiness was explicitly requested. [Template/Scene services](pha
 
 ## Phase 4 — previews, loop checks, and human approval
 
+The user explicitly authorized [system/fixture implementation](phase-4-previews.md) before resuming deferred Phase 3 Blender work. [Actual Preview acceptance remains pending](phase-4-readiness.md); Scene/tool/reference dependencies below remain required. Phase 5 was separately authorized for system/fixture implementation; actual production dependencies remain.
+
 - **Objective:** Prove the intended visual result and periodic motion before final render expense.
 - **Scope:** Still/video previews, periodic endpoint/temporal measurements, validator skill, subjective review and mandatory approval binding. Decide any measurement-library dependency before installation.
 - **Dependencies:** Phase 3 scene and FFmpeg/FFprobe capability; approved measurement thresholds and review process.
@@ -69,6 +71,8 @@ Implementation/readiness was explicitly requested. [Template/Scene services](pha
 - **Exit criteria:** Tunnel and both expansion probes have appropriate reviewed Previews. Before Tunnel full render, operator approves actual scene/profile and timing/storage estimate from bounded sample renders; offer alternatives if over budget.
 
 ## Phase 5 — final render, recovery, and HD conversion
+
+System/fixture implementation is authorized and implemented in [delivery contracts](phase-5-render-delivery.md). [Actual native/HD acceptance](phase-5-readiness.md) remains pending while Blender work is postponed. Phases 6–8 were subsequently explicitly authorized for system/fixture implementation; actual exit gates remain required.
 
 - **Objective:** Produce validated 4K and matching HD without loss of completed work.
 - **Scope:** One local render worker, per-frame inventory, immutable attempt outputs, encode/full-decode validation, original-preserving HD downscale, converter skill, controlled interruption/resume.
@@ -82,6 +86,8 @@ Implementation/readiness was explicitly requested. [Template/Scene services](pha
 
 ## Phase 6 — metadata, policy, and local stock preparation (MVP exit)
 
+[Metadata/preparation services](phase-6-metadata-preparation.md) are implemented. Actual MVP exit is pending; generic_prepared alone is not full checklist acceptance.
+
 - **Objective:** Finish one complete Cybersecurity Tunnel Loop with approved generic metadata and local preparation.
 - **Scope:** Metadata and publisher skills, final-video review, shared metadata.md, generic metadata approval and local preparation; platform profile/eligibility checks only when a target is selected, local readiness record, history finalization. No upload in MVP.
 - **Dependencies:** Phase 5 validated outputs; generic metadata/rights review; platform selection and platform AI interpretation are dependencies only for platform-ready status.
@@ -94,6 +100,8 @@ Implementation/readiness was explicitly requested. [Template/Scene services](pha
 
 ## Phase 7 — batch, library expansion, and recovery hardening
 
+[Batch/expansion/recovery systems](phase-7-batches-expansion.md) are implemented. Additional real masters remain unenabled until their own evidence passes; unrequested providers/migration remain unconfigured.
+
 - **Objective:** Scale safely after one complete MVP is proven.
 - **Scope:** Bounded batch requests, diversity/reservations, one-worker scheduling, remaining nine template types incrementally, concrete API/ComfyUI adapters as needed, restore drills, optional copy-based legacy migration.
 - **Dependencies:** Phase 6 MVP exit; per-template feasibility/licenses; approved provider costs, dependencies, and separately approved migration inventory if applicable.
@@ -104,17 +112,17 @@ Implementation/readiness was explicitly requested. [Template/Scene services](pha
 - **Risks:** Near-duplicate spam, resource exhaustion, simulation baking complexity, license conflicts.
 - **Exit criteria:** Bounded batches recover correctly; every enabled template/provider has its own acceptance evidence; restore drill passes.
 
-## Phase 8 — controlled upload assistance (optional)
+## Phase 8 — manual upload preparation and outcome records
 
-- **Objective:** Upload validated files to a supported draft/staging destination under exact authorization.
-- **Scope:** One platform adapter at a time; account-alias credentials, hash-bound authorization, remote receipt reconciliation and status records. Submission remains human-only.
-- **Dependencies:** Phase 6 plus platform-specific readiness and chosen platform's permitted upload method; explicit implementation and per-upload authorization. Phase 7 is optional, not a hard prerequisite.
-- **Required skills:** stock-video-studio, stock-video-publisher, stock-video-validator.
-- **Deliverables:** Disabled-by-default upload capability, mock/authorized upload evidence, reconciliation procedure and receipts.
-- **Acceptance criteria:** R18, R22; no upload without matching authorization; no submit command/path; ambiguous remote outcome does not trigger blind resend.
-- **Test cases:** T12; changed hashes/account, expired approval, auth failure with redacted logs, remote timeout after acceptance, upload success with no submit call.
-- **Risks:** Upload API may not exist or may publish implicitly; such targets remain manual-only.
-- **Exit criteria:** Authorized upload is reviewable and recoverable; final submission still performed by the human.
+Latest user decision (2026-11-29): upload manually in Adobe Contributor Portal; retire SFTP/programmatic upload. [Manual preparation](phase-8-adobe-upload.md) retains local file/CSV packages and human-reported status records. No account/credential/client setup or automated upload/submission remains in scope.
+
+- **Objective:** Give the user reviewed files/metadata for personal Portal upload and submission.
+- **Scope:** Verified local copies, short descriptive CSV-compatible filenames, approved Title/Keywords export, exact package bindings and human-reported outcomes. Preserve originals and historical records.
+- **Dependencies:** Phase 6 actual metadata/media/rights/policy readiness. The user handles the Portal account and external actions independently.
+- **Deliverables:** Local manual upload package, UTF-8 CSV, inspectable file hashes and optional recorded Portal evidence.
+- **Acceptance:** No network/client/account action during prepare/export/status; real transport execution is blocked; original bytes unchanged; reported submission never inferred automatically.
+- **Tests:** Local package/CSV/status flow; retired CLI commands rejected; direct real/SFTP transports blocked before credential or process access; historical uncertainty remains readable.
+- **Exit criteria:** Reviewable local package ready for the user's manual process; actual upload/submission recorded only when reported with evidence.
 
 ## Change control
 

@@ -21,7 +21,7 @@ Status: updated with accepted interview decisions on 2026-11-29. “Must” iden
 | R15 | Include category, subcategory, animation type, descriptive filename, technical properties, loop status, AI disclosure, platform notes | 6 | T10 required-field and platform-profile checks |
 | R16 | Durable history, duplicate detection, bounded batch queues, idempotent stages, retries, and resumable jobs | 1–7 | T04, T09, T11 crash/restart checks |
 | R17 | Configurable platform-specific keyword limits, technical rules, rights and AI eligibility; rules tied to current official sources | 6 | T10 missing/stale/over-limit/unknown-policy cases |
-| R18 | Prepare locally; controlled upload only with specific authorization; never automatically submit | 6, 8 | T12 no network by default; upload never implies submission |
+| R18 | Prepare locally for the user to upload manually; no programmatic upload or automatic submission (latest user decision) | 6, 8 | T12 no network by default; upload never implies submission |
 | R19 | Track source/skills/docs/config/catalogs/prompts/scripts/tests in Git; selective LFS; exclude production media/runtime/secrets | 1 | T13 ignore rules and LFS selection |
 | R20 | Separate production backup and recoverable SQLite snapshots; test restore and relocation | 1, 7 | T14 integrity, artifact hash and restore rehearsal |
 | R21 | Inspect/migrate legacy assets only under approved scope; copy rather than alter source; no migration in Phase 0 | 7 optional | T15 source hashes and dry-run plan |

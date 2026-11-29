@@ -1,6 +1,6 @@
 # Data model and artifact contracts
 
-Status: logical persistence design; Phase 1.4 now implements pure hierarchy/impact contracts described in [implementation report](phase-1-4-projects.md). Phase 1.5 now implements the foundation SQLite/artifact repository and a committed project.json projection; see [repository report](phase-1-5-repository.md). Phase 1.6 adds an explicit backed-up workflow schema-2 migration, bound decisions/checks and job leases/impacts; see [workflow report](phase-1-6-workflow.md). Phase 1.7 CLI and Phase 1.8 local backup/restore are implemented. Phase 2 adds explicitly migrated schema-3 pre-project intake; see [Concept/Reference contracts](phase-2-concepts-references.md). Production execution remains deferred. Phase 0 created no production data.
+Status: logical persistence design; Phase 1.4 now implements pure hierarchy/impact contracts described in [implementation report](phase-1-4-projects.md). Phase 1.5 now implements the foundation SQLite/artifact repository and a committed project.json projection; see [repository report](phase-1-5-repository.md). Phase 1.6 adds an explicit backed-up workflow schema-2 migration, bound decisions/checks and job leases/impacts; see [workflow report](phase-1-6-workflow.md). Phase 1.7 CLI and Phase 1.8 local backup/restore are implemented. Phase 2 adds explicitly migrated schema-3 pre-project intake; see [Concept/Reference contracts](phase-2-concepts-references.md). Phase 3–5 guarded production services are implemented; actual media execution/acceptance remains pending while Blender work is deferred. Phase 0 created no production data.
 
 ## Sources of truth
 
@@ -94,3 +94,20 @@ Schema 3 reuses foundation requests, and adds concepts/signature reservations, c
 ## Phase 3 scene plans and assembly
 
 No schema 4 is introduced. Immutable scene plans/combined approvals use schema-3 intake_files/intake_events; template versions use concrete immutable execution manifests. Allocation registers the existing Project/Revision/Shot/Presentation/planned Output hierarchy only after current Reference/plan confirmation. Variants freeze source revision/collection linkage. A technical scene job records known output copies through existing artifact intents, checks and results; its explicit phase-3-technical-v001 report can retain visual=review_required for later Preview validation. Other jobs do not inherit that exemption. See [contracts](phase-3-templates-scenes.md).
+
+## Phase 4 Preview packages and review records
+
+Schema 3 is reused without a new migration. Preview jobs bind Scene/presentation/round/profile. Registered video/still/frame/diagnostic artifacts, validation reports and preview.json form one immutable package. Human review is a separate immutable artifact bound to package hash and current scope; latest review can reject a previously approved package. Completion and future render Preview-gate bindings check it. Profile proposals/evidence and absent-only approved ID/version records live under runtime/intake and are covered by existing backup policy. Metadata-only scope reuse does not reconstruct or fabricate approvals.
+
+
+## Phase 5 frame and delivery records
+
+Existing schema-3 artifact intents/registered artifacts and workflow_frames store render inventory with frame-index roles and bound validation reports. Immutable sample/estimate, delivery-report, video and human-review artifacts carry profile/tool/input identities; no duplicate authority or schema migration is introduced. Frame intent reconciliation only accepts known verified intents. Delivery profiles under runtime/intake are included in existing backup inventory. See [Phase 5 contracts](phase-5-render-delivery.md).
+
+
+## Phase 6–8 concrete persistence
+
+Schema 3 is unchanged. Metadata packages/reports/reviews/holds/overview intents/preference proposals and approvals, local preparations, upload copies/requests/events/CSV mappings use existing guarded artifacts/selections. Historical English approval is separate from current technical file binding. Batch definitions/member events use the intake file registry under a batch request. Platform/account/expansion definitions are immutable versioned workspace files covered by backup inventory. Credentials remain external. No secret material is stored in manifests or event payloads. Current state is derived from verified artifacts and latest decisions, preserving old approvals and remote uncertainty.
+
+
+Current upload policy (2026-11-29): the user uploads/submits manually in Adobe Contributor Portal. SFTP/programmatic transport and its account/authorization CLI routes are retired. Local metadata/video/CSV preparation and human-reported outcome records remain active; historical code/receipts are retained. See [manual upload contract](phase-8-adobe-upload.md).

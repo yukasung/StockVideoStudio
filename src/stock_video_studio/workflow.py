@@ -147,6 +147,8 @@ class Workflow:
         presentation_id = scope_id
         if STAGES[stage][0] == 'output':
             presentation_id = next(o.presentation_id for o in snapshot.outputs if o.id == scope_id)
+        if stage=='metadata' and dep['stage']=='convert' and dep['scope_kind']=='output':
+            return any(o.id==dep['scope_id'] and o.presentation_id==presentation_id for o in snapshot.outputs)
         if dep['scope_kind'] == 'presentation': return dep['scope_id'] == presentation_id
         return dep['scope_id'] == scope_id
 
@@ -226,6 +228,12 @@ class Workflow:
                 result={'gate':gate,'project_id':job['project_id'],
                         'scope':self._scope_signature(snapshot,'metadata',scope_id),
                         'metadata':spec['inputs']['metadata']}
+        if gate=='preview':
+            for dependency in spec['dependencies']:
+                preview=self.job(dependency)
+                if preview['stage']=='preview' and decode_json(preview['specification'])['parameters'].get('preview_contract')=='phase-4-reviewed-preview-v001':
+                    from .previews import Previews
+                    result['preview_human_review']=Previews(self.repo).approved(preview['id'])['review']
         if gate == 'artistic-exception':
             check = self._latest_check(job['id'])
             require(check is not None and check['technical_pass'] == 1, 'Technical failures cannot be waived.')
@@ -288,11 +296,39 @@ class Workflow:
         require(check is not None and check['technical_pass'] == 1 and check['input_key'] == job['input_key']
                 and decode_json(check['outputs']) == outputs, 'Completion evidence mismatch.')
         self._artifact(check['report_artifact'], job)
-        require(check['visual'] == 'pass' or self._technical_scene_complete(job,check) or self._approved(job, 'artistic-exception',historical=historical), 'Visual review unresolved.')
+        require(check['visual'] == 'pass' or (self._technical_scene_complete(job,check) or self._technical_sample_complete(job,check)) or self._approved(job, 'artistic-exception',historical=historical), 'Visual review unresolved.')
         for gate in STAGES[job['stage']][2]:
             if gate != 'budget':
                 require(self._approved(job, gate,historical=historical), 'Required decision no longer approved.')
+        if job['stage']=='preview' and decode_json(job['specification'])['parameters'].get('preview_contract')=='phase-4-reviewed-preview-v001':
+            from .previews import Previews
+            Previews(self.repo).approved(job['id'])
+        if job['stage'] in ('render','convert') and decode_json(job['specification'])['parameters'].get('delivery_contract')=='phase-5-delivery-v001':
+            from .renders import Renders
+            Renders(self.repo).approved(job['id'])
+        if job['stage']=='metadata' and decode_json(job['specification'])['parameters'].get('metadata_contract')=='phase-6-metadata-v001':
+            from .metadata import Metadata
+            Metadata(self.repo).approved(job['id'])
         return outputs
+
+    def _technical_sample_complete(self,job,check):
+        if job['stage']!='sample' or check['visual']!='review_required':return False
+        spec=decode_json(job['specification'])
+        if spec['parameters'].get('delivery_contract')!='phase-5-delivery-v001':return False
+        report=self._artifact(check['report_artifact'],job)
+        value=decode_json(self.repo.workspace.read_bytes(report['path']))
+        fields(value,('kind','contract','input_key','estimate','visual'))
+        outputs=decode_json(check['outputs']);estimate=self._artifact(outputs['estimate'],job)
+        require(value['kind']=='delivery-sample-technical' and value['contract']=='phase-5-delivery-v001'
+                and value['input_key']==job['input_key'] and value['visual']=='review_required'
+                and value['estimate']['artifact_id']==outputs['estimate'] and value['estimate']['sha256']==estimate['expected_sha256'],
+                'Sample check differs from technical estimate.')
+        estimate_value=decode_json(self.repo.workspace.read_bytes(estimate['path']))
+        from .blender import verify
+        for sample in estimate_value['samples']:
+            member=sample['frame'];self._artifact(member['artifact_id'],job)
+            verify(self.repo.workspace,{k:member[k] for k in ('path','sha256','bytes')})
+        return True
 
     def _technical_scene_complete(self,job,check):
         if job['stage']!='scene' or check['visual']!='review_required':return False
@@ -451,7 +487,16 @@ class Workflow:
                     'Technical checks must pass; exceptions cannot bypass them.')
             self._artifact(check['report_artifact'],job)
             outputs=decode_json(check['outputs']);self._outputs(job,outputs)
-            require(check['visual']=='pass' or self._technical_scene_complete(job,check) or self._approved(job,'artistic-exception'), 'Human visual review required.')
+            require(check['visual']=='pass' or (self._technical_scene_complete(job,check) or self._technical_sample_complete(job,check)) or self._approved(job,'artistic-exception'), 'Human visual review required.')
+            if job['stage']=='preview' and decode_json(job['specification'])['parameters'].get('preview_contract')=='phase-4-reviewed-preview-v001':
+                from .previews import Previews
+                Previews(self.repo).approved(job_id)
+            if job['stage'] in ('render','convert') and decode_json(job['specification'])['parameters'].get('delivery_contract')=='phase-5-delivery-v001':
+                from .renders import Renders
+                Renders(self.repo).approved(job_id)
+            if job['stage']=='metadata' and decode_json(job['specification'])['parameters'].get('metadata_contract')=='phase-6-metadata-v001':
+                from .metadata import Metadata
+                Metadata(self.repo).approved(job_id)
             self.db.execute('''INSERT INTO workflow_results VALUES(?,?,?) ON CONFLICT(job_id)
                             DO UPDATE SET outputs=excluded.outputs,check_id=excluded.check_id''',
                             (job_id,encode_json(outputs),check['id']))

@@ -1,6 +1,6 @@
 # Architecture
 
-Status: modular monolith design. Foundation modules, CLI, entry Skill and backup/Git policy are implemented through Phase 1.8, with Phase 2 concept/reference intake and Phase 3 Template/Scene services added; production components below remain planned. See [acceptance](phase-1-acceptance.md).
+Status: modular monolith design. Foundation modules, CLI, entry Skill and backup/Git policy are implemented through Phase 1.8, with Phase 2 intake, Phase 3 Template/Scene services and Phase 4 Preview package/review services added; production components below remain planned. See [acceptance](phase-1-acceptance.md).
 
 ## Execution model
 
@@ -42,7 +42,7 @@ All modules will live within `src/stock_video_studio/`; use functions/classes in
 
 ## Skill contracts
 
-Locations are `.agents/skills/<name>/SKILL.md`; the entry, director and reference-designer Skills are implemented, with blender-director added for Phase 3 and five later production specialists still planned. Keep project-only behavior here; reuse installed capabilities instead of copying provider code. Skill routing does not bypass file guards, reference gates, or approval requirements.
+Locations are `.agents/skills/<name>/SKILL.md`; the entry, director and reference-designer Skills are implemented, with blender-director added for Phase 3 and renderer/validator Skills added for Phase 4, converter added in Phase 5, and metadata/publisher added in Phase 6–8. Keep project-only behavior here; reuse installed capabilities instead of copying provider code. Skill routing does not bypass file guards, reference gates, or approval requirements.
 
 | Skill | Trigger / responsibility | Inputs → outputs | Boundary |
 | --- | --- | --- | --- |
@@ -139,8 +139,25 @@ No Tunnel .blend/texture path has been supplied to this checkout. Phase 3 now au
 
 ## Implemented foundation operator surface
 
-Phase 1.7 provides the [CLI and stock-video-studio Skill](phase-1-7-cli.md). Only foundation inspection and explicit maintenance/job-cancel/resume/projection operations are available. Earlier command names in the architecture are the target production design; they are not all implemented. No render/upload dummy commands were added. The shared service layer retains all guards, and the new Skill does not bypass them. Phase 1.8 remains unstarted.
+Phase 1.7 provides the [CLI and stock-video-studio Skill](phase-1-7-cli.md). The operator surface now includes foundation inspection/maintenance, Phase 1.8 backup, Phase 2 intake, Phase 3 scene assembly, Phase 4 Preview review and Phase 5 guarded delivery. Earlier design commands are available only where their concrete phase contracts document implementation. Phase 6–8 extend this with metadata, batch dispatch and disabled-by-default authorized Adobe uploads. Automated submission remains absent. All entry routes retain the shared service guards.
 
 ## Phase 3 concrete execution contracts
 
 Template sources retain original relative names under assets/intake/<attempt>/source/. Approved immutable versions live under templates/blender/<id>/<version>/source/<entrypoint> with a manifest written last; ordinary production Workspace writes remain forbidden in that tree. Scene outputs/dependencies use unique revision staging and scenes/<attempt>/ bundles, preserving relative dependencies through copy/reopen. Phase 3 has no arbitrary script runner, Preview/video/final-render/upload executor or real compatibility evidence on this host. See its readiness report.
+
+## Phase 4 implementation boundary
+
+preview_metrics owns the versioned grid metric and frozen calibration profiles; preview_media owns existing-tool full decoding/timestamp evidence; previews owns package publication, human decisions and workflow integration. Actual Preview generation is a handoff, not a dummy executor. Phase 3 real Blender work is deferred; no actual Scene/reference/tool dependency is waived by fixture development. See [contracts](phase-4-previews.md).
+
+
+## Phase 5 delivery services
+
+`delivery.py` defines immutable SDR profiles and existing-tool adapters; `renders.py` coordinates sample/budget/render/recovery/conversion and human release using the existing Workflow/Repository/Workspace guards. No new queue or database schema. The converter project Skill is now available; metadata and publisher remain planned. Actual tooling/output acceptance remains pending. See [Phase 5 contracts](phase-5-render-delivery.md).
+
+
+## Phase 6–8 implemented services
+
+`metadata.py` owns grounded packages, exact English review, historical text rebind, approved reusable preferences, managed overview and local preparation. `batches.py` coordinates bounded intake/existing executor dispatch and per-type acceptance. `uploads.py` owns disabled account/request authorization, an existing-curl pinned SFTP adapter, immutable event receipts/uncertainty, local CSV mapping and human-observed status records. All nine core Skills exist. No new database schema, distributed worker, provider installation or submit executor is introduced. Actual production/template/live-account acceptance remains pending; see [readiness](phase-6-8-readiness.md).
+
+
+Current upload policy (2026-11-29): the user uploads/submits manually in Adobe Contributor Portal. SFTP/programmatic transport and its account/authorization CLI routes are retired. Local metadata/video/CSV preparation and human-reported outcome records remain active; historical code/receipts are retained. See [manual upload contract](phase-8-adobe-upload.md).

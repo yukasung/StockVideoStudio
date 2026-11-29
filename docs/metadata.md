@@ -1,6 +1,6 @@
 # Metadata and Master Keyword contracts
 
-Accepted planning decisions, 2026-11-29. Phase 1.3 now provides configuration/catalog/keyword-review code and unapproved JSON seeds; see [implementation contract](phase-1-3-catalogs.md). No approved production Master or video metadata exists yet. See [interview decisions](interview-decisions.md) for the complete interview and [data model](data-model.md) for persistence.
+Accepted planning decisions, 2026-11-29. Phase 1.3 now provides configuration/catalog/keyword-review code and unapproved JSON seeds; see [implementation contract](phase-1-3-catalogs.md). Phase 6 now implements grounded metadata, exact review, overview and preparation services; see [implementation](phase-6-metadata-preparation.md). No approved actual production Master or video metadata exists yet. See [interview decisions](interview-decisions.md) for the complete interview and [data model](data-model.md) for persistence.
 
 ## Library layout and ownership
 
@@ -62,7 +62,7 @@ Overview includes copy-ready English comma-separated selected keywords without T
 
 Adobe explicitly states that the first 10 keywords have the greatest influence on search ranking. Source checked during this planning conversation: [Adobe titles and keywords guidance](https://helpx.adobe.com/stock/contributor/content-policies-guidelines/metadata/tips-effective-titles-keywords.html). Record checked date 2026-11-29 in the future profile and recheck at platform activation/preparation.
 
-For the Adobe profile select the most important relevant terms from Category/Motion and actual visible details, without a fixed quota per pack. Show top 10 separately with Thai reasons; preserve the approved order on export. Never pad or insert spelling duplicates to fill positions. This is a platform rule, not a claim that fixed category terms should lead every clip or that particular terms have measured search volume. No target platform has been selected for MVP; Adobe policy knowledge does not change that decision. Current limits/formats/eligibility still require verification before Adobe readiness.
+For the Adobe profile select the most important relevant terms from Category/Motion and actual visible details, without a fixed quota per pack. Show top 10 separately with Thai reasons; preserve the approved order on export. Never pad or insert spelling duplicates to fill positions. This is a platform rule, not a claim that fixed category terms should lead every clip or that particular terms have measured search volume. Adobe Stock was subsequently selected as the first Phase 8 upload target; generic MVP preparation remains independent of platform readiness. Current limits/formats/eligibility still require verification before Adobe readiness.
 
 ## Supplied Gemini material
 

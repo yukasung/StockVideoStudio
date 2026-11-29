@@ -12,7 +12,7 @@ MAX_BYTES=32*1024*1024
 MAX_DIMENSION=4096
 
 
-def inspect_png(raw):
+def decode_png(raw, *, include_pixels=False):
     require(len(raw)<=MAX_BYTES and raw.startswith(b'\x89PNG\r\n\x1a\n'),'Expected bounded PNG input.')
     offset=8;header=None;compressed=bytearray();ended=False;idat_closed=False;seen_idat=False
     while offset<len(raw):
@@ -53,26 +53,37 @@ def inspect_png(raw):
         raise ContractError('PNG decompression failed.') from None
     require(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail and len(pixels)==expected,
             'PNG decoded size/stream mismatch.')
+    decoded=bytearray() if include_pixels else None
     previous=bytearray(stride);h=hashlib.sha256(struct.pack('>II',width,height))
     for y in range(height):
         start=y*(stride+1);mode=pixels[start];require(mode<=4,'Invalid PNG row filter.')
         row=bytearray(pixels[start+1:start+1+stride])
-        for x in range(stride):
-            left=row[x-channels] if x>=channels else 0;up=previous[x]
-            upper_left=previous[x-channels] if x>=channels else 0
-            if mode==1:predict=left
-            elif mode==2:predict=up
-            elif mode==3:predict=(left+up)//2
-            elif mode==4:
-                p=left+up-upper_left;a=abs(p-left);b=abs(p-up);c=abs(p-upper_left)
-                predict=left if a<=b and a<=c else up if b<=c else upper_left
-            else:predict=0
-            row[x]=(row[x]+predict)&255
-        if channels==4:h.update(row)
+        if mode:
+            for x in range(stride):
+                left=row[x-channels] if x>=channels else 0;up=previous[x]
+                upper_left=previous[x-channels] if x>=channels else 0
+                if mode==1:predict=left
+                elif mode==2:predict=up
+                elif mode==3:predict=(left+up)//2
+                elif mode==4:
+                    p=left+up-upper_left;a=abs(p-left);b=abs(p-up);c=abs(p-upper_left)
+                    predict=left if a<=b and a<=c else up if b<=c else upper_left
+                else:predict=0
+                row[x]=(row[x]+predict)&255
+        if channels==4:
+            h.update(row)
+            if decoded is not None:decoded.extend(row)
         else:
             rgba=bytearray(width*4)
-            for x in range(width):rgba[x*4:x*4+4]=row[x*3:x*3+3]+b'\xff'
+            rgba[0::4]=row[0::3];rgba[1::4]=row[1::3];rgba[2::4]=row[2::3];rgba[3::4]=b'\xff'*width
             h.update(rgba)
+            if decoded is not None:decoded.extend(rgba)
         previous=row
-    return {'format':'png','width':width,'height':height,'pixel_sha256':h.hexdigest(),
+    info={'format':'png','width':width,'height':height,'pixel_sha256':h.hexdigest(),
             'decoder':'png-rgb8-v1','technical_valid':True}
+
+    return (info,bytes(decoded)) if include_pixels else info
+
+
+def inspect_png(raw):
+    return decode_png(raw)

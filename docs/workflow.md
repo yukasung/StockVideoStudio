@@ -96,3 +96,20 @@ Generic metadata has its own human approval gate as specified in [metadata](meta
 ## Phase 3 technical assembly boundary
 
 [Phase 3 services](phase-3-templates-scenes.md) add combined-plan confirmation, immutable master publication and one explicitly targeted scene-job claim. Only the bound phase-3-technical-v001 scene assembly contract can complete mandatory technical checks with visual=review_required. It does not create a human visual approval or waive Preview/render gates; all other stages retain their existing rules. Actual Blender/Tunnel acceptance remains blocked; no Phase 4 starts automatically.
+
+## Phase 4 package/review implementation
+
+[Phase 4 services](phase-4-previews.md) validate supplied Preview media with existing FFprobe/FFmpeg, register immutable packages/reports, pause for exact human review and bind completion/downstream Preview gates to that record. Calibration is versioned with frozen evidence; fixture profiles cannot validate production media through the public inspector. Later rejection/hash/scope changes invalidate reuse; budget approval remains separate. Actual Blender work is postponed and generation/real Preview acceptance remains waiting.
+
+
+## Phase 5 render/recovery/review
+
+The typed Phase 5 sample contract may complete with visual review unresolved solely for resource estimation. Render requires current Phase 4 human Preview approval plus exact Preview/budget gate decisions. Render and convert pause after technical checks; both finish/cache reuse require the latest matching human delivery review. Known frame intents can be reconciled; invalid frames and encode attempts receive new paths. Generic stages receive no new approval exemption. See [delivery contracts](phase-5-render-delivery.md).
+
+
+## Phase 6–8 evidence and external boundary
+
+Metadata jobs require approved native/HD bindings and exact human English/order review; Workflow finish/cache checks enforce the bound review. Generic/platform preparation is an immutable local-preparation artifact with its own status, not a fabricated generic prepare-job success. Approved preference proposals are distinct from job edits. Batches only dispatch existing services; each claims its exact job and retains all gates. Upload state is a hash-registered immutable event ledger: authorized → sending → transferred_pending_portal/unknown → human reconciliation. A recovered sending record is unknown and cannot be resent. Submission can only be recorded as an externally human-observed status; there is no automated submission path. See [contracts](phase-8-adobe-upload.md).
+
+
+Current upload policy (2026-11-29): the user uploads/submits manually in Adobe Contributor Portal. SFTP/programmatic transport and its account/authorization CLI routes are retired. Local metadata/video/CSV preparation and human-reported outcome records remain active; historical code/receipts are retained. See [manual upload contract](phase-8-adobe-upload.md).

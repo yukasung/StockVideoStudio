@@ -63,3 +63,7 @@ File/hash guards coordinate trusted local service writers, not a hostile-process
 To finish actual Phase 3: supply/install Blender under separately authorized setup, propose/import and confirm the real Concept/Reference, supply the Tunnel .blend with licensed textures/libraries, inspect/adapt a copy and approve an immutable version/whole plan, then build/reopen/render actual Tunnel diagnostic frames and the two expansion probes. Keep originals unchanged and record the tested toolchain. Do not mark Phase 3 exit criteria complete until that evidence exists.
 
 No dependency/tool installation, live production initialization, asset migration, original/master edits, actual media generation, Git commit/push or Phase 4 work occurred in this delivery. Stop here with actual production blocked and the missing prerequisites recorded.
+
+## Later user direction
+
+The user postponed actual Phase 3 Blender work, then authorized [Phase 4 system/tests first](phase-4-readiness.md). This report remains the historical Phase 3 evidence: its actual acceptance is still blocked and was not completed by the Phase 4 fixture work.

@@ -69,6 +69,7 @@ def motions(value,clip_kind):
 
 
 class BlenderRunner:
+    worker_path=WORKER
     def __init__(self,ws,executable):
         self.ws=ws;text(executable)
         require(not any(c in executable for c in ('\x00','\r','\n')),'Invalid Blender executable.')
@@ -82,7 +83,7 @@ class BlenderRunner:
         hasher=hashlib.sha256()
         with self.executable.open('rb') as incoming:
             for block in iter(lambda:incoming.read(1024*1024),b''):hasher.update(block)
-        return {'executable_sha256':hasher.hexdigest(),'worker':binding(self.ws,WORKER),'math':binding(self.ws,MATH)}
+        return {'executable_sha256':hasher.hexdigest(),'worker':binding(self.ws,self.worker_path),'math':binding(self.ws,MATH)}
 
     def run(self,request,*,timeout=30,tick=None):
         require(type(timeout) in (int,float) and 0<timeout<=60,'Invalid process time budget.')
@@ -95,7 +96,7 @@ class BlenderRunner:
         self.ws._create(request_relative,encode_json(request))
         log=self.ws._create(prefix+'/process-'+run_id+'.log',b'')
         command=[str(self.executable),'--background','--factory-startup','--disable-autoexec',
-                 '--python-exit-code','70','--python',str(self.ws.path(WORKER)),'--',str(self.ws.path(request_relative))]
+                 '--python-exit-code','70','--python',str(self.ws.path(self.worker_path)),'--',str(self.ws.path(request_relative))]
         process=None;started=time.monotonic()
         with log.open('ab') as output:
             try:
@@ -119,7 +120,7 @@ class BlenderRunner:
                         process.wait(timeout=5)
         require(self.identity()==identity,'Tool/script changed during process.')
         result=decode_json(self.ws.read_bytes(report_relative))
-        fields(result,('schema_version','action','ok','build'),('inventory','scene','configured','smoke'))
+        fields(result,('schema_version','action','ok','build'),('inventory','scene','configured','smoke','frame'))
         require(type(result['schema_version']) is int and result.get('schema_version')==1 and result.get('ok') is True and result.get('action')==request['action'],
                 'Blender report missing/invalid.')
         check_build(result['build'])
