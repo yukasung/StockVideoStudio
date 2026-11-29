@@ -11,6 +11,8 @@ StockVideoStudio will turn short natural-language requests into original, review
 | Document | Purpose |
 | --- | --- |
 | [Interview decisions](docs/interview-decisions.md) | Complete accepted interview summary and deferred choices |
+| [PC setup](docs/setup-pc.md) | Windows handoff, Python pin, local environment and separate asset backup |
+| [Phase 1.1 environment](docs/phase-1-1-environment.md) | Observed Mac capabilities, selected Python and proposed Blender |
 | [Phase 1 steps](docs/phase-1.md) | Ordered 1.1–1.8 foundation backlog and acceptance gates |
 | [Metadata and Master Keywords](docs/metadata.md) | Authoring, approval, provenance and Adobe ordering contract |
 | [AGENTS.md](AGENTS.md) | Instructions and file-protection boundaries for future work |

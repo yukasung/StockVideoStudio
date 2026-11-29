@@ -7,7 +7,7 @@ Status: proposed; no dependencies installed. Environment findings are in [missio
 | Technology | Role | Proposed decision |
 | --- | --- | --- |
 | Codex and project Skills | Natural-language direction, concepts, review, metadata | Nine skills routed through stock-video-studio; persistent state outside chat |
-| Host Python | Deterministic CLI, filesystem guards, process control, SQLite | Target Python 3.11+; select and pin an exact supported version in Phase 1 after authorization |
+| Host Python | Deterministic CLI, filesystem guards, process control, SQLite | User selected existing CPython 3.12.15 arm64 on 2026-11-29; no upgrade/install authorized |
 | Blender Python / CLI | Eevee scene building and rendering | Select a supported stable/LTS build after checking target GPU/OS; record exact build, bundled Python, engine ID, and template compatibility |
 | FFmpeg | Preview/final encoding and HD conversion | Pin tested binary/build and required encoders; inspect capabilities rather than assuming codecs exist |
 | FFprobe | Machine-readable output properties | Parse JSON; verify stream, frame count/timing, dimensions, color tags, and audio presence |
@@ -38,7 +38,7 @@ FFmpeg supports frame-sequence input and encoding; wrappers must use an explicit
 
 Before first production, `doctor` must inspect: selected tool paths/versions; required Blender engine; GPU/headless render feasibility; host versus bundled Python; FFmpeg encoders/pixel formats; disk capacity; write access; SQLite version and backup capability; reference-provider availability/containment; and platform profile freshness. Missing capabilities produce a plan and blocked stage, never an automatic install.
 
-Record a compatibility matrix per tested OS/toolchain/template. Phase 1 can run unit tests without Blender; Phase 3 requires a real Blender smoke scene. Claim only the combinations actually tested. Current Python 3.9.6 does not meet the proposed 3.11+ target; adopting an alternative baseline is a documented decision rather than a silent downgrade.
+Record a compatibility matrix per tested OS/toolchain/template. Phase 1 can run unit tests without Blender; Phase 3 requires a real Blender smoke scene. Claim only the combinations actually tested. Bare python3 resolves to 3.9.6; the user selected existing uv-managed 3.12.15 explicitly. Use the selected executable for future work. See [Phase 1.1 inventory](phase-1-1-environment.md) for evidence and the proposed Blender 5.2.4 LTS Apple Silicon candidate.
 
 ## Policy sources and update policy
 
