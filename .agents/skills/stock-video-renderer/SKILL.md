@@ -5,6 +5,9 @@ description: Coordinate StockVideoStudio Preview requests, producer handoff and 
 
 # Stock video renderer
 
+**Current Blender transport: MCP required.** Read [Blender MCP decision](../../../docs/blender-mcp.md). The adapter is not implemented and no Blender MCP tool/server is selected or connected. Existing CLI production recipes below are historical; do not run their Blender processes or bypass service guards by calling MCP mutations independently. Missing MCP blocks Blender work with no CLI/UI fallback. This decision authorizes no installation, connection, Blender launch or production; Manual Upload remains unchanged.
+
+
 Read AGENTS.md and [Phase 4 contracts](../../../docs/phase-4-previews.md). Return requests/evidence through stock-video-studio; do not independently claim work, approve results, install tools or start final rendering.
 
 Phase 3 Blender production is deferred by the user. Preview generation therefore remains a producer handoff: no actual Scene means wait, without fabricating a Scene, image or video. Existing-media packaging still requires a registered successful scene dependency and the current presentation. Fixture jobs/profiles are never actual Blender/stock-quality evidence.

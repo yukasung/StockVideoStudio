@@ -13,7 +13,8 @@ flowchart TD
   C --> D[(SQLite state and queue)]
   C --> W[Workspace manifests and immutable artifacts]
   C --> I[Reference provider adapters]
-  C --> B[Blender CLI and approved Blender Python]
+  C --> A[Planned guarded Blender MCP adapter]
+  A --> B[Selected MCP integration and Blender session]
   C --> F[FFmpeg / FFprobe]
   C --> P[Local platform package]
   P --> H[Human upload and submission in MVP]
@@ -31,7 +32,7 @@ All modules will live within `src/stock_video_studio/`; use functions/classes in
 | workspace / config | Root resolution, containment, unique allocation, validated config/catalog loading | Asset deletion or silent fallbacks |
 | projects / repository | Manifests, artifacts, SQLite transactions, events, approvals, history queries | Rendering decisions |
 | intake / reference_image | Concept reservations/similarity, recipe handoff, bounded PNG decode, provenance and human reference review | Provider network calls, automatic approval or rendering unverified references |
-| templates / blender | Template compatibility, immutable copy, scene parameters, Blender subprocesses | Modifying a master or accepting embedded scripts blindly |
+| templates / blender | Template compatibility, immutable copy, scene parameters; future Blender execution through the guarded MCP adapter | Modifying a master or accepting embedded scripts blindly |
 | validation | Deterministic measurements and structured human judgments | Approving its own subjective failures |
 | media | Encoding, probing, full decode, HD conversion, filenames | Replacing source videos |
 | metadata / platforms | Render-grounded metadata, profile validation, local records; later upload adapter | Automatic submission |
@@ -161,3 +162,8 @@ preview_metrics owns the versioned grid metric and frozen calibration profiles; 
 
 
 Current upload policy (2026-11-29): the user uploads/submits manually in Adobe Contributor Portal. SFTP/programmatic transport and its account/authorization CLI routes are retired. Local metadata/video/CSV preparation and human-reported outcome records remain active; historical code/receipts are retained. See [manual upload contract](phase-8-adobe-upload.md).
+
+
+## Required Blender MCP boundary
+
+The user selected [MCP communication](blender-mcp.md) on 2026-11-29. It supersedes the direct Blender CLI transport proposal. Existing services still enforce filesystem/approval/state guards; specialists do not mutate Blender independently. The MCP adapter is not implemented and no server/add-on is selected/connected. Missing MCP blocks operations without automatic CLI/UI fallback. Existing subprocess code/tests are retained as historical implementation, not active permission or MCP acceptance. FFmpeg/FFprobe and Manual Upload remain unchanged.

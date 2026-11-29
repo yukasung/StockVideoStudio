@@ -5,6 +5,9 @@ description: Propose and coordinate guarded StockVideoStudio template intake, co
 
 # Blender director
 
+**Current Blender transport: MCP required.** Read [Blender MCP decision](../../../docs/blender-mcp.md). The adapter is not implemented and no Blender MCP tool/server is selected or connected. Existing CLI production recipes below are historical; do not run their Blender processes or bypass service guards by calling MCP mutations independently. Missing MCP blocks Blender work with no CLI/UI fallback. This decision authorizes no installation, connection, Blender launch or production; Manual Upload remains unchanged.
+
+
 Read workspace AGENTS.md and [Phase 3 contracts](../../../docs/phase-3-templates-scenes.md). Route operations through stock-video-studio and the guarded CLI. Start with blender readiness. Missing Blender, actual confirmed Reference or supplied Tunnel source/assets blocks actual production; fixture reports are never real compatibility evidence. Do not install tools, fabricate a .blend/reference or replace the requested template route with a procedural scene to bypass a missing master.
 
 Use template import only for explicitly supplied paths and a complete selected-file/hash/rights inventory. External roots need explicit read scope. Preserve source layout, original files and failed attempts. Use template inventory to discover object/camera names before defining controls. Inspect copied files with automatic embedded script execution disabled. A Blender process is not an OS sandbox; reject unsupported scripts/drivers/simulation or dependencies outside the copied inventory. Report inspection limits rather than marking unresolved assets ready.

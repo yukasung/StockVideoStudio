@@ -44,3 +44,6 @@ See [Phase 6](phase-6-metadata-preparation.md), [Phase 7](phase-7-batches-expans
 ## Manual-only policy verification
 
 After the user retired SFTP, the updated Phase 6–8 suite passed **31 tests in 114.949 seconds**, including local manual package/CSV/outcome records without an account or transport, retired CLI rejection and direct real/SFTP execution blocked before credential/process access. Existing historical mock transport tests remain isolated; they do not enable real transfer. Readiness reports manual-only without probing curl or using the network. Syntax, Skill links and Git whitespace checks passed.
+
+
+Blender transport update (2026-11-29): the user requires [MCP communication](blender-mcp.md). Server/add-on selection, guarded adapter migration and MCP acceptance are additional pending prerequisites. Earlier direct CLI/subprocess results do not prove MCP readiness; do not use them as a fallback. No installation, connection or actual Blender operation is authorized by this decision. Manual Upload remains unchanged.

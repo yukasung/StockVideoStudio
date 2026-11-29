@@ -8,7 +8,7 @@ Status: proposed; no dependencies installed. Environment findings are in [missio
 | --- | --- | --- |
 | Codex and project Skills | Natural-language direction, concepts, review, metadata | Nine skills routed through stock-video-studio; persistent state outside chat |
 | Host Python | Deterministic CLI, filesystem guards, process control, SQLite | User selected existing CPython 3.12.15 arm64 on 2026-11-29; no upgrade/install authorized |
-| Blender Python / CLI | Eevee scene building and rendering | Select a supported stable/LTS build after checking target GPU/OS; record exact build, bundled Python, engine ID, and template compatibility |
+| Blender through MCP | Eevee scene inspection/building/rendering via a guarded adapter | User-selected transport; server/add-on selection, adapter migration and real compatibility evidence pending. No direct CLI fallback; see [MCP contract](blender-mcp.md) |
 | FFmpeg | Preview/final encoding and HD conversion | Pin tested binary/build and required encoders; inspect capabilities rather than assuming codecs exist |
 | FFprobe | Machine-readable output properties | Parse JSON; verify stream, frame count/timing, dimensions, color tags, and audio presence |
 | SQLite | State, jobs, approvals, history, submission records | Python standard-library sqlite3; one local writer/worker; foreign keys, transactions, busy timeout, explicit migrations |
@@ -53,3 +53,6 @@ Use consistent SQLite snapshots rather than copying a live main database file al
 ## Interview compatibility boundary
 
 Eevee is the first production engine; record engine-specific template/material/style compatibility so Cycles can be added later. Initial clips include loop and start–end, one shot, 16:9, no simulation bake. Target platform remains undecided; Adobe top-10 ordering is a known profile rule in [metadata](metadata.md), not a selected destination. No new library/runtime dependency is implied by the interview. Actual Tunnel .blend/texture inspection is deferred until before Phase 3.
+
+
+Current Blender transport requirement: MCP only through existing service guards. Direct Blender CLI/process details above describe the previous implementation. No MCP tools are exposed in this session; no server/add-on or adapter is configured/verified. Do not execute the previous Blender routes as a fallback. Existing subprocess use for non-Blender tools is unaffected. See [decision](blender-mcp.md).

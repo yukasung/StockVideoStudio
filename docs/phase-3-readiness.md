@@ -67,3 +67,6 @@ No dependency/tool installation, live production initialization, asset migration
 ## Later user direction
 
 The user postponed actual Phase 3 Blender work, then authorized [Phase 4 system/tests first](phase-4-readiness.md). This report remains the historical Phase 3 evidence: its actual acceptance is still blocked and was not completed by the Phase 4 fixture work.
+
+
+Blender transport update (2026-11-29): the user requires [MCP communication](blender-mcp.md). Server/add-on selection, guarded adapter migration and MCP acceptance are additional pending prerequisites. Earlier direct CLI/subprocess results do not prove MCP readiness; do not use them as a fallback. No installation, connection or actual Blender operation is authorized by this decision. Manual Upload remains unchanged.

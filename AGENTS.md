@@ -6,6 +6,10 @@ This repository has completed Phase 0 and the accepted interview specification u
 
 The single workspace is this repository. Never create an external production workspace. Resolve production paths relative to the detected workspace root; do not hardcode the current macOS location or the Windows path in the brief. Do not install packages without authorization.
 
+## Blender transport decision
+
+The user requires Blender communication through MCP; see docs/blender-mcp.md. Route all future Blender inspection/edit/Preview/render operations through a reviewed MCP adapter behind the existing service guards. Do not fall back to direct Blender CLI/subprocess or UI automation when MCP is unavailable. No Blender MCP server/add-on is selected/configured or exposed in this session, and the MCP adapter is not implemented yet; earlier CLI adapters/tests are historical and do not prove MCP readiness. Do not invoke their actual Blender routes until migration and acceptance are authorized/completed. Read-only environment/path checks remain allowed. This decision does not authorize installation, connection, Blender launch, scene mutation/rendering or global/plugin configuration changes. Manual Upload remains mandatory.
+
 ## File protection
 
 - Never delete existing files, overwrite existing Blender projects, modify master templates, alter original videos, or overwrite existing reference images.

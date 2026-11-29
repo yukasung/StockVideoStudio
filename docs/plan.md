@@ -127,3 +127,6 @@ Latest user decision (2026-11-29): upload manually in Adobe Contributor Portal; 
 ## Change control
 
 Keep changes small enough to test against one phase objective. A failed exit gate is not permission to bypass it. Revise specifications and decision records when approved scope changes. Do not predict fixed delivery dates until dependency setup and the first actual render benchmark are known.
+
+
+Blender transport update (2026-11-29): the user requires [MCP communication](blender-mcp.md). Server/add-on selection, guarded adapter migration and MCP acceptance are additional pending prerequisites. Earlier direct CLI/subprocess results do not prove MCP readiness; do not use them as a fallback. No installation, connection or actual Blender operation is authorized by this decision. Manual Upload remains unchanged.

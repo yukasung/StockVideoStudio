@@ -6,10 +6,13 @@ StockVideoStudio will turn short natural-language requests into original, review
 
 **Status:** the full production pipeline is not yet verified. A standalone portable environment setup helper is implemented and tested on macOS; Windows/Linux await verification. Phase 1.2 workspace/file-protection services are implemented and tested on macOS; Phase 1.3 configuration/catalog/Keyword review services are implemented; Phase 1.4 pure project hierarchy/impact contracts are implemented; Phase 1.5 SQLite/artifact/manifest repository is implemented; Phase 1.6 stage gates and recoverable job services are implemented; Phase 1.7 foundation CLI and project entry Skill are implemented; Phase 1.8 local backup/restore and Git audit are implemented; foundation acceptance on this Mac is reported below. Phase 2 Concept/Reference intake is implemented with user-selected capability-only acceptance; actual production Reference remains waiting. Phase 3 Template/Scene services and tests are implemented; actual acceptance is blocked by missing Blender, actual confirmed Reference and Tunnel source assets. Actual Phase 3 Blender work is postponed by the user. Phase 4 Preview package/metrics/human-review services are implemented with fixtures; actual Preview acceptance remains pending. Phase 5 render/resume, delivery profiles and reviewed HD conversion are implemented with synthetic tests; actual native/HD acceptance remains pending. Phase 6 metadata/local preparation, Phase 7 batch/expansion/recovery services and Phase 8 manual Adobe Stock file/CSV preparation are implemented with fixtures; actual MVP and additional template acceptance remain pending; the user uploads/submits manually. No packages, skills, templates, images, videos, runtime databases, or production projects were created in Phase 0.
 
+Current Blender integration decision: **use MCP for Blender communication**. The MCP adapter/server selection and acceptance are pending; existing direct CLI adapters do not establish MCP readiness. See [MCP boundary](docs/blender-mcp.md). Actual Blender work remains deferred; Manual Upload is unchanged.
+
 ## Read the specification
 
 | Document | Purpose |
 | --- | --- |
+| [Blender MCP decision](docs/blender-mcp.md) | Required transport, preserved guards and pending adapter/connection acceptance |
 | [Phase 6–8 readiness](docs/phase-6-8-readiness.md) | System completion, tests and outstanding actual-production gates |
 | [Phase 6 metadata](docs/phase-6-metadata-preparation.md) | Exact English metadata review and generic/Adobe local preparation |
 | [Phase 7 batches](docs/phase-7-batches-expansion.md) | Bounded requests, one-job scheduling and per-template acceptance |

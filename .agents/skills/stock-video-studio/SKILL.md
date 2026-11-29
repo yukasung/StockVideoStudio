@@ -5,6 +5,9 @@ description: Coordinate StockVideoStudio through guarded services for concept/re
 
 # StockVideoStudio
 
+**Current Blender transport: MCP required.** Read [Blender MCP decision](../../../docs/blender-mcp.md). The adapter is not implemented and no Blender MCP tool/server is selected or connected. Existing CLI production recipes below are historical; do not run their Blender processes or bypass service guards by calling MCP mutations independently. Missing MCP blocks Blender work with no CLI/UI fallback. This decision authorizes no installation, connection, Blender launch or production; Manual Upload remains unchanged.
+
+
 Read workspace AGENTS.md and [current CLI contract](../../../docs/phase-1-7-cli.md) and [backup/recovery contract](../../../docs/phase-1-8-backup.md) before operating. Locate the actual checkout; never assume a Mac path or D: drive. Use the pinned Python from .python-version. If missing, report the requirement; do not install or trigger interpreter/package downloads without authorization.
 
 Invoke `python -B scripts/studio.py` with the selected interpreter. From another directory use an absolute launcher path and explicit `--workspace <root>`. With an already installed uv and interpreter, the offline equivalent is:
