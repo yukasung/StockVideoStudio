@@ -134,3 +134,7 @@ Blender transport update (2026-11-29): the user requires [MCP communication](ble
 ## Next approved planning target — Template batches and unattended execution
 
 The [Template-batch plan](batch-template-production.md) defines the operator-requested extension across Phases 2–7. Implement in this order only after implementation authorization: guarded MCP adapter/fixtures; frozen image intake and Template/still approval; pass-limited persistent local scheduling and selected render authorization; encoded-4K-only HD lineage, sequential metadata review and Title-based delivery copies; fixture acceptance then separately authorized real single-item and ten-item endurance/recovery acceptance. Preserve human final-delivery reviews. Existing Phase 7 fixtures do not certify leaving the computer running for real Blender batches. B01–B10 are planned acceptance cases, not executed tests. No installation or actual Blender work is authorized here.
+
+## First-step MCP research result
+
+See [server evaluation and ordered adapter/tests plan](blender-mcp-evaluation.md). Preferred development candidate: pinned djeada/blender-mcp-server local bridge, conditional on capability gaps. Next implementation proposal is backend/transport contracts and offline fixtures, then read-only adapter parsing/readiness; real transport and installation remain separate. M01–M14 are proposed tests, not results. Preserve native-render uncertainty and compositing safety gates before unattended queues.

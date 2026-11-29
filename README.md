@@ -14,6 +14,8 @@ The project also includes [28 auxiliary Blender Skills](docs/blender-skills-inte
 
 Latest planned operator workflow: [Template-based batch construction and continuous rendering](docs/batch-template-production.md). Build from selected images in passes, review stills before animation, approve the render subset, derive HD only from validated 4K video, and review metadata one animation at a time. The persistent unattended runner and MCP integration remain unimplemented/unaccepted; this is not production readiness.
 
+Blender MCP research: [conditional server recommendation and adapter/test plan](docs/blender-mcp-evaluation.md). No deployment or actual connection has been accepted.
+
 ## Read the specification
 
 | Document | Purpose |

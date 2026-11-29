@@ -43,3 +43,7 @@ No credentials/endpoints are written into tracked defaults by this decision. Mac
 ## Template-batch unattended requirements (planned)
 
 The adapter must support the [batch contract](batch-template-production.md): copy-bound scene identity, still generation before animation, saved scene/motion Preview evidence, selected sequential renders, cancellation and durable reconciliation after disconnect/restart. A timeout with uncertain side effects pauses the shared queue; never replace MCP with CLI/UI or reissue the operation blindly. Persistent worker/session ownership must remain valid when chat is inactive. These capabilities are requirements to verify, not claims about an unselected server.
+
+## Server evaluation proposal
+
+The [2026-11-29 server evaluation and adapter/test plan](blender-mcp-evaluation.md) conditionally recommends djeada/blender-mcp-server at reviewed source bdab41ed9571e23a83771fcd1dd674039ec9e51c for development. It is not selected/configured for deployment. Native-render cancellation, compositing restrictions, safe saves and host compatibility remain blocking acceptance questions. No server was installed, started or connected.

@@ -116,3 +116,7 @@ doctor ตรวจ path/configuration เท่านั้น ไม่ใช�
 - ผู้ใช้ตรวจ Title/Description/Keywords ทีละ animation; HD/4K เนื้อหาเดียวกันตรวจร่วมกัน หลังอนุมัติจึงสร้างสำเนาส่งออกตาม Title พร้อม mapping metadata/CSV ไม่เปลี่ยนชื่อหรือเขียนทับต้นฉบับ
 - การแก้ `.blend` เองทำให้ต้องตรวจ hash/ผลกระทบและยืนยันเฉพาะส่วนที่เปลี่ยน; เก็บงานเสีย/บางส่วนและ resume อย่างปลอดภัย
 - B01–B10 เป็นรายการตรวจรับที่ยังไม่ได้รัน คง Manual Upload ไม่ติดตั้ง ไม่เปิด Blender ไม่เชื่อม MCP และไม่เริ่ม production ด้วยคำขออัปเดตเอกสารนี้
+
+## ผลตรวจตัวเลือก MCP (ยังไม่ติดตั้ง/เชื่อมต่อ)
+
+อ่าน [รายงานเปรียบเทียบ server และแผน adapter/tests](blender-mcp-evaluation.md) ตัวเลือกที่เสนอสำหรับพัฒนาแบบมีเงื่อนไขคือ djeada/blender-mcp-server commit bdab41ed9571e23a83771fcd1dd674039ec9e51c ยังไม่เลือกใช้จริง จุดค้างสำคัญคือ native render แบบ synchronous/cancel, compositing ที่ถูกปิดใน restricted policy, save ที่อาจเขียนทับ active path และ compatibility บนเครื่องจริง ขั้นถัดไปที่เสนอคือ contracts/fixtures และ read-only adapter ด้วย fake transport เท่านั้นหลังได้รับคำสั่งพัฒนา M01–M14 ยังไม่รันทดสอบ ไม่มีการติดตั้ง เปิด Blender หรือเชื่อม MCP
