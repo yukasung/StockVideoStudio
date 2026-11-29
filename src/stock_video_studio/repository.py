@@ -67,6 +67,7 @@ def now():
 class Repository:
     def __init__(self, workspace, relative='runtime/studio.sqlite3', *, create=False, catalog=None):
         self.workspace = workspace
+        self.relative = relative
         self.catalog = catalog if catalog is not None else Catalog.load(workspace)
         require(relative.startswith('runtime/') and relative.endswith('.sqlite3'),
                 'Database must be a workspace runtime/*.sqlite3 path.')
@@ -102,10 +103,14 @@ class Repository:
         self.close()
 
     def _validate_schema(self):
-        require(self.db.execute('PRAGMA user_version').fetchone()[0] == 1,
-                'Unsupported database schema; no automatic migration.')
+        schema_version = self.db.execute('PRAGMA user_version').fetchone()[0]
+        require(schema_version in (1, 2), 'Unsupported database schema; no automatic migration.')
+        expected = [(1, SCHEMA_HASH)]
+        if schema_version == 2:
+            from .workflow_schema import WORKFLOW_HASH
+            expected.append((2, WORKFLOW_HASH))
         rows = self.db.execute('SELECT version,checksum FROM schema_migrations ORDER BY version').fetchall()
-        require([(r[0], r[1]) for r in rows] == [(1, SCHEMA_HASH)], 'Migration checksum/history mismatch.')
+        require([(r[0], r[1]) for r in rows] == expected, 'Migration checksum/history mismatch.')
         require(self.db.execute('PRAGMA foreign_key_check').fetchall() == [], 'Database foreign-key failure.')
 
     @contextmanager
@@ -208,6 +213,8 @@ class Repository:
         return ProjectSnapshot.from_dict(decode_json(row['snapshot']))
 
     def add_revision(self, snapshot):
+        require(self.db.execute('PRAGMA user_version').fetchone()[0] == 1,
+                'Use Workflow.apply_revision after workflow installation.')
         require(isinstance(snapshot, ProjectSnapshot), 'Validated snapshot required.')
         snapshot.validate_catalog(self.catalog)
         with self.transaction():
@@ -320,6 +327,13 @@ class Repository:
                       'creation_plan_approval_id': project['plan_approval'],
                       'artifacts': [{**dict(row), 'file_status': self.artifact_status(row['id'])} for row in rows], 'selections': [dict(row) for row in selections],
                       'production_validation': 'not_performed'}
+            if self.db.execute('PRAGMA user_version').fetchone()[0] == 2:
+                jobs=self.db.execute('''SELECT id,origin_revision,effective_revision,stage,scope_kind,scope_id,
+                                    input_key,status,cancel_requested,wait_reason,attempt,lease_until
+                                    FROM workflow_jobs WHERE project_id=? ORDER BY created_at,id''',
+                                    (project_id,)).fetchall()
+                result['workflow_jobs']=[dict(row) for row in jobs]
+                result['workflow_note']='Job checks/confirmations are not certification of a production render.'
             self.db.commit()
         except BaseException:
             self.db.rollback(); raise

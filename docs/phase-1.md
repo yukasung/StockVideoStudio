@@ -76,6 +76,8 @@ Implemented under user authorization; see [Phase 1.5 report](phase-1-5-repositor
 
 ## 1.6 — Stage gates and scoped invalidation
 
+Implemented under explicit authorization; see [Phase 1.6 report](phase-1-6-workflow.md). Explicit backed-up schema-2 migration, bound decisions, atomic job claims and scoped revision reconciliation. Suite: 135 discovered, 134 passed, 1 Windows junction test skipped. Phase 1.7 remains unstarted.
+
 - **Objective:** Stage gates and scoped invalidation.
 - **Scope:** Consolidated-plan, reference, script, preview, budget and metadata gate contracts; job claims/waits/cancellation/recovery and hash-based stage keys.
 - **Dependencies:** 1.5

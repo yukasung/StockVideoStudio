@@ -1,6 +1,6 @@
 # Production workflow and resumability
 
-Status: proposed. State vocabulary is authoritative here; entity fields are in [data model](data-model.md), checks in [validation](validation.md).
+Status: production workflow specification; Phase 1.6 now implements foundation job/gate services (see [implementation report](phase-1-6-workflow.md)). No production executors exist. State vocabulary is authoritative here; entity fields are in [data model](data-model.md), checks in [validation](validation.md).
 
 ## Complete workflow
 
