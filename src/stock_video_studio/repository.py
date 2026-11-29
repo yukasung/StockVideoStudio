@@ -65,19 +65,17 @@ def now():
 
 
 class Repository:
-    def __init__(self, workspace, relative='runtime/studio.sqlite3', *, create=False, catalog=None):
+    def __init__(self, workspace, relative='runtime/studio.sqlite3', *, create=False, catalog=None, read_only=False):
+        require(not (create and read_only), 'Cannot create a read-only database.')
         self.workspace = workspace
         self.relative = relative
         self.catalog = catalog if catalog is not None else Catalog.load(workspace)
-        require(relative.startswith('runtime/') and relative.endswith('.sqlite3'),
-                'Database must be a workspace runtime/*.sqlite3 path.')
-        path = workspace.path(relative)
-        for suffix in ('-journal', '-wal', '-shm'):
-            workspace.path(relative + suffix)
+        path = self.database_path(workspace,relative)
         if create:
             workspace.create_bytes(relative, b'')  # exclusive reservation, never truncate
         require(path.is_file(), 'Database missing; explicit create=True is required.')
-        self.db = sqlite3.connect(path.as_uri() + '?mode=rw', uri=True, isolation_level=None, timeout=2)
+        mode = 'ro' if read_only else 'rw'
+        self.db = sqlite3.connect(path.as_uri() + '?mode=' + mode, uri=True, isolation_level=None, timeout=2)
         self.db.row_factory = sqlite3.Row
         try:
             self.db.execute('PRAGMA foreign_keys=ON')
@@ -92,6 +90,15 @@ class Repository:
         except Exception:
             self.db.close()
             raise
+
+    @staticmethod
+    def database_path(workspace,relative):
+        require(isinstance(relative,str) and relative.startswith('runtime/') and relative.endswith('.sqlite3'),
+                'Database must be a workspace runtime/*.sqlite3 path.')
+        path=workspace.path(relative)
+        for suffix in ('-journal','-wal','-shm'):
+            workspace.path(relative+suffix)
+        return path
 
     def close(self):
         self.db.close()
@@ -372,6 +379,31 @@ class Repository:
         receipt = self.db.execute('SELECT sha256 FROM manifest_publications WHERE project_id=? ORDER BY id DESC LIMIT 1',
                                   (project_id,)).fetchone()
         return 'stale' if receipt and actual == receipt[0] else 'unrecognized'
+
+    def summary(self, project_id=None):
+        value={'database':self.relative,'initialized':True,
+               'schema_version':self.db.execute('PRAGMA user_version').fetchone()[0],
+               'production_ready':False}
+        if project_id is not None:
+            uid(project_id)
+            value['snapshot']=self.snapshot(project_id).to_dict()
+            value['manifest_status']=self.manifest_status(project_id)
+        else:
+            value['project_count']=self.db.execute('SELECT COUNT(*) FROM projects').fetchone()[0]
+            value['request_count']=self.db.execute('SELECT COUNT(*) FROM requests').fetchone()[0]
+        return value
+
+    def history(self, project_id=None, *, limit=20):
+        require(type(limit) is int and 1<=limit<=100,'History limit must be between 1 and 100.')
+        if project_id is not None:
+            uid(project_id)
+            require(self.db.execute('SELECT 1 FROM projects WHERE id=?',(project_id,)).fetchone() is not None,
+                    'Unknown project.')
+        rows=self.db.execute("""SELECT id,project_id,type,created_at FROM events
+                                WHERE (? IS NULL OR project_id=?) ORDER BY id DESC LIMIT ?""",
+                                (project_id,project_id,limit)).fetchall()
+        # Audit payloads can contain worker claim capabilities or caller-supplied text.
+        return [dict(row) for row in rows]
 
     def integrity_check(self):
         require(self.db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok', 'SQLite integrity failure.')

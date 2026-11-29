@@ -9,8 +9,8 @@
 ## สิ่งที่พร้อมและขอบเขต
 
 - `.python-version` ระบุ **3.12.15** เป็นรุ่นเริ่มต้นที่ผู้ใช้เลือก ใช้เวอร์ชันเดียวกันบน Mac/PC แต่ใช้ binary ตามสถาปัตยกรรมของแต่ละเครื่อง
-- โปรเจกต์ยังอยู่ขั้น specification ไม่มี application package, CLI, dependencies ภายนอก หรือคำสั่ง render/doctor ที่พร้อมเรียกใช้งาน ไม่ต้องรัน `uv init`, `uv sync` หรือ `pip install -e .` ตอนนี้
-- แผน package ยังคง src/stock_video_studio; เพิ่ม pyproject/build backend เมื่อเริ่ม implementation ที่เกี่ยวข้อง ไม่สร้าง package เปล่าเพื่อ setup
+- โปรเจกต์มี source package และ foundation CLI แล้วตาม [คู่มือ CLI](phase-1-7-cli.md) แต่ยังไม่มี production render executor หรือ dependencies ภายนอก ไม่ต้องรัน `uv init`, `uv sync` หรือ `pip install -e .` ตอนนี้
+- package อยู่ที่ src/stock_video_studio และใช้ scripts/studio.py เรียกได้โดยไม่ติดตั้ง; เพิ่ม pyproject/build backend เมื่อจำเป็นจริง ไม่สร้าง package เปล่าเพื่อ setup
 - เอกสาร/ข้อมูล portable ใช้ workspace-relative paths ห้ามคัดลอก absolute executable paths ของ Mac มาใช้บน Windows
 - การเตรียมไฟล์ครั้งนี้ไม่ได้ทดสอบ Windows จริง และไม่ได้อนุมัติ production, asset migration หรือการติดตั้งเครื่องมือ
 

@@ -42,6 +42,10 @@ class Catalog:
         require(not approved or entry['status'] == 'approved', 'Catalog entry is not approved.')
         return deepcopy(entry)
 
+    def entries(self, dimension):
+        require(dimension in DIMENSIONS, 'Unknown catalog dimension.')
+        return [self.get(dimension,entry_id) for entry_id in sorted(self._entries[dimension])]
+
 
 def validate_library(value, catalog):
     """Definition only: compatibility does not certify an installed .blend/asset."""

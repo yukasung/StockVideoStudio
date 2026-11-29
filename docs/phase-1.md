@@ -90,6 +90,8 @@ Implemented under explicit authorization; see [Phase 1.6 report](phase-1-6-workf
 
 ## 1.7 — Operator CLI and entry Skill
 
+Implemented under explicit authorization; see [CLI/Skill report](phase-1-7-cli.md). Source launcher and guarded read-only/maintenance commands; no production executors. Suite: 149 discovered, 148 passed, 1 Windows junction test skipped. Bundled Skill validation requires unavailable PyYAML; restricted standard-library validation and route review completed without installing it. Phase 1.8 remains unstarted.
+
 - **Objective:** Operator CLI and entry Skill.
 - **Scope:** Implement only foundation commands such as doctor, config validation, status/history and controlled foundation initialization; stock-video-studio routes through the same guards.
 - **Dependencies:** 1.6

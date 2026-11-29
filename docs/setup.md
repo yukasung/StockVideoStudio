@@ -54,3 +54,7 @@ This user-authorized portable setup task adds only the environment helper and it
 On macOS arm64 with CPython 3.12.15: six unittest cases passed: read-only behavior, wrong-version rejection, occupied directory preservation, occupied file preservation, failed-attempt preservation and actual local venv creation/version check. Isolated fixtures/venvs were created under ignored runtime/setup-tests/ and retained. No pip or third-party packages were installed. Project-root .venv was not created during verification.
 
 Official background: [uv Python management](https://docs.astral.sh/uv/guides/install-python/), [uv environments](https://docs.astral.sh/uv/pip/environments/), [Python venv](https://docs.python.org/3.12/library/venv.html). Installed uv help was checked for offline/no-download options. Revalidate on destination machines before claiming OS support.
+
+## Foundation CLI added in Phase 1.7
+
+Use `python -B scripts/studio.py --help` with the pinned interpreter, or the existing offline uv invocation above substituting scripts/studio.py doctor. No package install is needed. Read-only doctor/config/catalog/status commands and explicit init/migration/job-cancel/resume/manifest operations are documented in [CLI contract](phase-1-7-cli.md). Read-only queries use SQLite mode=ro and never create a missing DB. The full production application is still unavailable; Phase 1.8 is unstarted.

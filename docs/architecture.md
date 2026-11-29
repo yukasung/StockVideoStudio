@@ -135,3 +135,7 @@ Template manifest: stable ID, immutable semantic version, file SHA-256, supporte
 ## Deferred Tunnel inspection
 
 The user has an existing Tunnel .blend; no path/file has been supplied. Read-only inspection of the file, textures, linked libraries, license and Blender compatibility is deferred until before Phase 3. Proposed intake is assets/intake/tunnel-source-001/, preserving source layout. Phase 1 defines the template manifest only. No master is currently certified ready; a new master from scratch is not the selected default.
+
+## Implemented foundation operator surface
+
+Phase 1.7 provides the [CLI and stock-video-studio Skill](phase-1-7-cli.md). Only foundation inspection and explicit maintenance/job-cancel/resume/projection operations are available. Earlier command names in the architecture are the target production design; they are not all implemented. No render/upload dummy commands were added. The shared service layer retains all guards, and the new Skill does not bypass them. Phase 1.8 remains unstarted.

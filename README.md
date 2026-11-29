@@ -4,13 +4,14 @@ Planning and specification. Phase 0 prepared 2026-11-28; accepted interview upda
 
 StockVideoStudio will turn short natural-language requests into original, reviewed stock animation projects using Codex Skills, deterministic Python automation, Blender Eevee, FFmpeg/FFprobe, and SQLite. All working production assets stay inside one portable workspace. There is no web application in the initial MVP.
 
-**Status:** production system remains specification-only. A standalone portable environment setup helper is implemented and tested on macOS; Windows/Linux await verification. Phase 1.2 workspace/file-protection services are implemented and tested on macOS; Phase 1.3 configuration/catalog/Keyword review services are implemented; Phase 1.4 pure project hierarchy/impact contracts are implemented; Phase 1.5 SQLite/artifact/manifest repository is implemented; Phase 1.6 stage gates and recoverable job services are implemented; Phase 1.7 remains unstarted. No packages, skills, templates, images, videos, runtime databases, or production projects were created in Phase 0.
+**Status:** production system remains specification-only. A standalone portable environment setup helper is implemented and tested on macOS; Windows/Linux await verification. Phase 1.2 workspace/file-protection services are implemented and tested on macOS; Phase 1.3 configuration/catalog/Keyword review services are implemented; Phase 1.4 pure project hierarchy/impact contracts are implemented; Phase 1.5 SQLite/artifact/manifest repository is implemented; Phase 1.6 stage gates and recoverable job services are implemented; Phase 1.7 foundation CLI and project entry Skill are implemented; Phase 1.8 remains unstarted. No packages, skills, templates, images, videos, runtime databases, or production projects were created in Phase 0.
 
 ## Read the specification
 
 | Document | Purpose |
 | --- | --- |
 | [Interview decisions](docs/interview-decisions.md) | Complete accepted interview summary and deferred choices |
+| [Phase 1.7 CLI / Skill](docs/phase-1-7-cli.md) | Guarded foundation operator commands and project entry Skill |
 | [Phase 1.6 workflow](docs/phase-1-6-workflow.md) | Scoped decisions, pipeline gates, migration and recoverable single-worker claims |
 | [Phase 1.5 persistence](docs/phase-1-5-repository.md) | SQLite snapshots, immutable artifacts, recovery and manifest projections |
 | [Phase 1.4 models](docs/phase-1-4-projects.md) | Immutable project hierarchy, native output limits and scoped impact rules |
@@ -69,3 +70,14 @@ The current workspace is `/Users/chainarongjaykeaw/Projects/StockVideoStudio`; `
 Approve Phase 1 to implement the local foundation, configuration, manifest/state contracts, and protection checks. This does not approve package installation, paid generation, migration, upload, or production rendering. Decisions and risks are listed in [roadmap](docs/roadmap.md).
 
 Tunnel source inspection is deferred until before Phase 3. The user has an existing .blend but has not supplied its path/dependencies. It is not a prerequisite for Phase 1. Template/new-scene routes, copied versioned libraries, scoped revisions and Category/Motion Master Keywords are detailed in the linked interview documents.
+
+## Foundation operator commands
+
+Use existing Python 3.12.15 (no dependency installation required):
+
+```text
+uv run --no-project --no-python-downloads --offline --python 3.12.15 python -B scripts/studio.py doctor
+uv run --no-project --no-python-downloads --offline --python 3.12.15 python -B scripts/studio.py status
+```
+
+The project [stock-video-studio Skill](.agents/skills/stock-video-studio/SKILL.md) routes these foundation operations. Production render/upload executors are not available yet. See the CLI contract above before running mutating init/migrate commands.

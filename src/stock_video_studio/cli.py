@@ -1,0 +1,161 @@
+"""Operator foundation CLI. Uses guarded services; no production executors."""
+import argparse
+import json
+import os
+from pathlib import Path
+import sqlite3
+import shutil
+import sys
+
+from .catalogs import Catalog, DIMENSIONS, load_keyword_seed
+from .configuration import ContractError, load_config, require
+from .environment import inspect
+from .projects import uid
+from .repository import Repository
+from .workflow import Workflow
+from .workspace import Workspace, WorkspaceError
+
+
+class UsageError(ValueError):
+    pass
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        # argparse normally echoes user arguments, which may include accidental secrets.
+        raise UsageError('Invalid command or arguments. Use --help.')
+
+
+def parser():
+    p=Parser(description=__doc__)
+    p.add_argument('--workspace', help='Explicit StockVideoStudio workspace root.')
+    p.add_argument('--database', default='runtime/studio.sqlite3', help='Workspace-relative database path.')
+    sub=p.add_subparsers(dest='command', required=True, parser_class=Parser)
+    doctor=sub.add_parser('doctor', help='Read-only environment/config/catalog capability check.')
+    doctor.add_argument('--settings');doctor.add_argument('--local')
+    config=sub.add_parser('config').add_subparsers(dest='action',required=True,parser_class=Parser)
+    validate=config.add_parser('validate')
+    validate.add_argument('--settings');validate.add_argument('--local')
+    catalog=sub.add_parser('catalog').add_subparsers(dest='action',required=True,parser_class=Parser)
+    listing=catalog.add_parser('list')
+    listing.add_argument('--dimension',choices=DIMENSIONS)
+    listing.add_argument('--catalog',default='catalog/catalog-v001.json')
+    status=sub.add_parser('status');status.add_argument('--project')
+    history=sub.add_parser('history');history.add_argument('--project');history.add_argument('--limit',type=int,default=20)
+    init=sub.add_parser('init',help='Explicitly create an absent foundation database.')
+    init.add_argument('--workflow',action='store_true')
+    init.add_argument('--quiesced',action='store_true')
+    migration=sub.add_parser('workflow').add_subparsers(dest='action',required=True,parser_class=Parser)
+    migrate=migration.add_parser('migrate');migrate.add_argument('--quiesced',action='store_true')
+    jobs=sub.add_parser('jobs').add_subparsers(dest='action',required=True,parser_class=Parser)
+    show=jobs.add_parser('show');show.add_argument('job_id')
+    for action in ('cancel','resume'):
+        command=jobs.add_parser(action);command.add_argument('job_id');command.add_argument('--actor',required=True)
+        if action=='cancel':command.add_argument('--reason',required=True)
+    manifest=sub.add_parser('manifest').add_subparsers(dest='action',required=True,parser_class=Parser)
+    for action in ('status','publish'):
+        command=manifest.add_parser(action);command.add_argument('project_id')
+    return p
+
+
+def _doctor(ws,settings=None,local=None):
+    report=inspect(ws.root)
+    try:
+        config=load_config(ws,settings=settings,local=local)
+        for name,value in config.values['executables'].items():
+            candidate=Path(value).expanduser()
+            if candidate.is_absolute():
+                found=str(candidate) if candidate.is_file() else None
+            else:
+                found=shutil.which(value)
+                if found is None:
+                    try:
+                        candidate=ws.path(value)
+                        found=str(candidate) if candidate.is_file() else None
+                    except WorkspaceError:
+                        found=None
+            report['tool_paths'][name]=found
+        catalog=Catalog.load(ws)
+        load_keyword_seed(ws,catalog)
+        report['contracts_valid']=True
+    except (ValueError,OSError):
+        report['contracts_valid']=False
+    report['workspace_writable']=os.access(ws.root,os.W_OK)
+    report['foundation_ready']=(report['python_matches'] and report['sqlite_backup_available']
+                                and report['contracts_valid'] and report['workspace_writable'])
+    report['later_stage_missing']=[name for name in ('blender','ffmpeg','ffprobe') if not report['tool_paths'][name]]
+    report['tool_check']='PATH/configured-file discovery only; versions/GPU/render not executed.'
+    return report,0 if report['foundation_ready'] else 1
+
+
+def dispatch(args):
+    ws=Workspace(args.workspace) if args.workspace else Workspace.discover(Path(__file__).resolve())
+    if args.command=='doctor':return _doctor(ws,args.settings,args.local)
+    required=(ws.root/'.python-version').read_text(encoding='utf-8').strip()
+    require(inspect(ws.root)['actual_python']==required,'Run the exact pinned Python interpreter.')
+    if args.command=='config':
+        result=load_config(ws,settings=args.settings,local=args.local)
+        # Do not print machine-local values, arbitrary config payloads or credentials.
+        return {'valid':True,'source_hashes':[{'path':path,'sha256':sha} for path,sha in result.sources],
+                'python_version':result.values['python_version'],'render':result.values['render']},0
+    if args.command=='catalog':
+        catalog=Catalog.load(ws,args.catalog)
+        dimensions=(args.dimension,) if args.dimension else DIMENSIONS
+        # Public, validated entries; no arbitrary document forwarding.
+        return {'catalog':args.catalog,'dimensions':{name:catalog.entries(name) for name in dimensions}},0
+    if args.command=='init':
+        require(not args.workflow or args.quiesced,'--workflow requires explicit --quiesced maintenance confirmation.')
+        with Repository(ws,args.database,create=True) as repo:
+            backup=Workflow.install(repo,quiesced=True) if args.workflow else None
+            return {'database':args.database,'schema_version':repo.db.execute('PRAGMA user_version').fetchone()[0],
+                    'migration_backup':backup,'production_ready':False},0
+    if args.command=='workflow':
+        require(args.quiesced,'Migration requires explicit --quiesced maintenance confirmation.')
+        with Repository(ws,args.database) as repo:
+            backup=Workflow.install(repo,quiesced=True)
+            return {'schema_version':2,'migration_backup':backup},0
+    readonly=(args.command in ('status','history') or
+              (args.command=='jobs' and args.action=='show') or
+              (args.command=='manifest' and args.action=='status'))
+    if args.command=='status' and not os.path.lexists(Repository.database_path(ws,args.database)):
+        if args.project:uid(args.project)
+        return {'database':args.database,'initialized':False,'production_ready':False},0
+    with Repository(ws,args.database,read_only=readonly) as repo:
+        if args.command=='status':
+            return repo.summary(args.project),0
+        if args.command=='history':
+            return {'events':repo.history(args.project,limit=args.limit)},0
+        if args.command=='manifest':
+            uid(args.project_id)
+            if args.action=='status':return {'status':repo.manifest_status(args.project_id)},0
+            return {'path':repo.publish_manifest(args.project_id)},0
+        if args.command=='jobs':
+            uid(args.job_id)
+            flow=Workflow(repo)
+            if args.action=='show':
+                job=flow.job(args.job_id)
+                public=('id','project_id','origin_revision','effective_revision','stage','scope_kind','scope_id',
+                        'input_key','status','cancel_requested','wait_reason','attempt','lease_until')
+                return {key:job[key] for key in public},0
+            if args.action=='cancel':
+                flow.cancel(args.job_id,actor=args.actor,reason=args.reason)
+                return {'job_id':args.job_id,'status':flow.job(args.job_id)['status'],
+                        'cancel_requested':True},0
+            return {'job_id':args.job_id,'status':flow.resume(args.job_id,actor=args.actor)},0
+    raise UsageError('Unsupported foundation operation.')
+
+
+def main(argv=None):
+    try:
+        args=parser().parse_args(argv)
+        value,code=dispatch(args)
+        print(json.dumps({'ok':code==0,'result':value},ensure_ascii=False,indent=2))
+        return code
+    except UsageError:
+        error={'code':'usage','message':'Invalid command or arguments. Use --help.'};code=2
+    except (ContractError,WorkspaceError):
+        error={'code':'contract','message':'Input or workspace contract rejected; check paths, IDs, prerequisites and current state.'};code=1
+    except (OSError,sqlite3.Error):
+        error={'code':'operation','message':'Operation failed; preserve existing files and inspect tool/database state.'};code=1
+    print(json.dumps({'ok':False,'error':error},ensure_ascii=False),file=sys.stderr)
+    return code
