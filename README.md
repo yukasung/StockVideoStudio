@@ -4,13 +4,14 @@ Planning and specification. Phase 0 prepared 2026-11-28; accepted interview upda
 
 StockVideoStudio will turn short natural-language requests into original, reviewed stock animation projects using Codex Skills, deterministic Python automation, Blender Eevee, FFmpeg/FFprobe, and SQLite. All working production assets stay inside one portable workspace. There is no web application in the initial MVP.
 
-**Status:** specification only; nothing is implemented or production-ready. Phase 1 requires user approval. No packages, skills, templates, images, videos, runtime databases, or production projects were created in Phase 0.
+**Status:** production system remains specification-only. A standalone portable environment setup helper is implemented and tested on macOS; Windows/Linux await verification. Application Phase 1.2 remains unstarted. No packages, skills, templates, images, videos, runtime databases, or production projects were created in Phase 0.
 
 ## Read the specification
 
 | Document | Purpose |
 | --- | --- |
 | [Interview decisions](docs/interview-decisions.md) | Complete accepted interview summary and deferred choices |
+| [Portable setup](docs/setup.md) | Shared offline environment checker/setup for Windows, macOS and Linux; macOS verified so far |
 | [PC setup](docs/setup-pc.md) | Windows handoff, Python pin, local environment and separate asset backup |
 | [Phase 1.1 environment](docs/phase-1-1-environment.md) | Observed Mac capabilities, selected Python and proposed Blender |
 | [Phase 1 steps](docs/phase-1.md) | Ordered 1.1–1.8 foundation backlog and acceptance gates |

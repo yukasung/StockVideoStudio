@@ -2,7 +2,7 @@
 
 ## Current scope
 
-This repository has completed Phase 0 and the accepted interview specification update (2026-11-29); implementation has not begun. Read README.md and the relevant documents in docs/ before work. Stop after the requested planning work; wait for explicit approval before implementing Phase 1 or starting production. A later explicit user instruction can authorize that next scope.
+This repository has completed Phase 0 and the accepted interview specification update (2026-11-29); production implementation has not begun. A separately authorized portable environment helper and focused tests exist in scripts/setup_environment.py and tests/test_setup_environment.py; see docs/setup.md. Read README.md and the relevant documents in docs/ before work. Stop after the requested planning work; wait for explicit approval before implementing Phase 1 or starting production. A later explicit user instruction can authorize that next scope.
 
 The single workspace is this repository. Never create an external production workspace. Resolve production paths relative to the detected workspace root; do not hardcode the current macOS location or the Windows path in the brief. Do not install packages without authorization.
 

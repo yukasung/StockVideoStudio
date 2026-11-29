@@ -2,6 +2,10 @@
 
 วันที่ 2026-11-29 — เตรียม repository สำหรับอีกเครื่อง โดยยังไม่ติดตั้งเครื่องมือหรือเริ่ม Phase 1.2 บนเครื่องปัจจุบัน เป้าหมายตั้งต้นคือ Windows PC ตาม path ที่ผู้ใช้เคยระบุ; รุ่น Windows/CPU/GPU/RAM ของเครื่องปลายทางยังรอยืนยัน คำสั่ง PowerShell ด้านล่างเป็นคู่มือให้ทำบน PC ภายหลัง ไม่ใช่คำสั่งที่ได้รันแล้ว
 
+## เครื่องมือ setup ที่เพิ่มภายหลัง
+
+มี [คู่มือข้ามแพลตฟอร์ม](setup.md) และ scripts/setup_environment.py สำหรับตรวจเครื่องหรือสร้าง environment เมื่อสั่ง --create-venv โดยไม่ดาวน์โหลด/ติดตั้งแพ็กเกจ แอป production และ Phase 1.2 ยังไม่เริ่ม ขั้นตอนด้านล่างเป็นทางเลือกแบบ manual ไม่ต้องทำซ้ำหากใช้ helper แล้ว
+
 ## สิ่งที่พร้อมและขอบเขต
 
 - `.python-version` ระบุ **3.12.15** เป็นรุ่นเริ่มต้นที่ผู้ใช้เลือก ใช้เวอร์ชันเดียวกันบน Mac/PC แต่ใช้ binary ตามสถาปัตยกรรมของแต่ละเครื่อง
@@ -110,6 +114,6 @@ FFmpeg/FFprobe และ Git LFS ยังเป็นขั้นภายห�
 - Both machines have the intended repository commit and clean tracked content.
 - PC's exact Python 3.12.15 and local environment pass the checks above after authorized setup.
 - Machine-local paths/secrets are untracked; no production binaries staged unintentionally.
-- Explicitly approve Phase 1.2 before implementing path/file guards; no application test suite exists to claim passed today.
+- Explicitly approve Phase 1.2 before implementing path/file guards; only environment-helper tests currently exist; production acceptance tests are not complete.
 
 References: [uv Python management](https://docs.astral.sh/uv/guides/install-python/), [uv environments](https://docs.astral.sh/uv/pip/environments/). Commands/options checked against installed uv 0.13.5 help on Mac; Windows execution is untested.
