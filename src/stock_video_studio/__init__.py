@@ -1,0 +1,1 @@
+"""Deterministic StockVideoStudio foundation services."""

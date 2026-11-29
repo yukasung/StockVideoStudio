@@ -20,6 +20,8 @@ Sequence: 1.1 → 1.2 → 1.3 → 1.4 → 1.5 → 1.6 → 1.7 → 1.8. Each step
 
 ## 1.2 — Workspace and file protection
 
+Implemented on macOS under user authorization; see [workspace implementation report](phase-1-2-workspace.md). 24 tests discovered, 23 passed, Windows junction test skipped. Phase 1.3 remains unstarted.
+
 - **Objective:** Workspace and file protection.
 - **Scope:** Root resolution, portable relative paths, no-clobber writes, immutable artifacts and safe managed projections.
 - **Dependencies:** 1.1

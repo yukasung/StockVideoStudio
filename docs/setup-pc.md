@@ -4,7 +4,7 @@
 
 ## เครื่องมือ setup ที่เพิ่มภายหลัง
 
-มี [คู่มือข้ามแพลตฟอร์ม](setup.md) และ scripts/setup_environment.py สำหรับตรวจเครื่องหรือสร้าง environment เมื่อสั่ง --create-venv โดยไม่ดาวน์โหลด/ติดตั้งแพ็กเกจ แอป production และ Phase 1.2 ยังไม่เริ่ม ขั้นตอนด้านล่างเป็นทางเลือกแบบ manual ไม่ต้องทำซ้ำหากใช้ helper แล้ว
+มี [คู่มือข้ามแพลตฟอร์ม](setup.md) และ scripts/setup_environment.py สำหรับตรวจเครื่องหรือสร้าง environment เมื่อสั่ง --create-venv โดยไม่ดาวน์โหลด/ติดตั้งแพ็กเกจ มี workspace service ของ Phase 1.2 เพิ่มแล้วตาม [รายงาน](phase-1-2-workspace.md); แอป production และ Phase 1.3 ยังไม่เริ่ม ขั้นตอนด้านล่างเป็นทางเลือกแบบ manual ไม่ต้องทำซ้ำหากใช้ helper แล้ว
 
 ## สิ่งที่พร้อมและขอบเขต
 
@@ -114,6 +114,6 @@ FFmpeg/FFprobe และ Git LFS ยังเป็นขั้นภายห�
 - Both machines have the intended repository commit and clean tracked content.
 - PC's exact Python 3.12.15 and local environment pass the checks above after authorized setup.
 - Machine-local paths/secrets are untracked; no production binaries staged unintentionally.
-- Explicitly approve Phase 1.2 before implementing path/file guards; only environment-helper tests currently exist; production acceptance tests are not complete.
+- Phase 1.2 path/file guards are implemented under authorization; run tests on this destination before claiming support; environment-helper and Phase 1.2 workspace tests exist; production acceptance tests are not complete.
 
 References: [uv Python management](https://docs.astral.sh/uv/guides/install-python/), [uv environments](https://docs.astral.sh/uv/pip/environments/). Commands/options checked against installed uv 0.13.5 help on Mac; Windows execution is untested.

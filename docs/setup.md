@@ -41,13 +41,13 @@ Invoke the generated interpreter directly; shell activation and execution-policy
 | Windows | `.\.venv\Scripts\python.exe` |
 | macOS / Linux | `./.venv/bin/python` |
 
-Append `--version` to inspect it. Do not copy .venv across machines or operating systems. Tests use `-B -m unittest discover -s tests -v`; currently these test the setup helper only, not the planned production system.
+Append `--version` to inspect it. Do not copy .venv across machines or operating systems. Tests use `-B -m unittest discover -s tests -v`; these cover the setup helper and Phase 1.2 workspace service, not a complete production application.
 
 ## Blender and development scope
 
 Choose an OS/CPU-specific Blender build only after confirming GPU/driver/RAM and source compatibility. Mac recommendation is documented in [environment report](phase-1-1-environment.md); it is not a Windows/Linux binary choice or certification. Match validated Blender/toolchain versions when moving jobs; recheck frame/cache reuse compatibility. Templates/production cannot be restored via Git alone while binaries remain ignored pending LFS strategy.
 
-This user-authorized portable setup task adds only the environment helper and its tests. Phase 1.2 production workspace/path service, application CLI, job/database system, dependency installation and rendering remain unstarted. The helper's exclusive .venv allocation is setup protection, not completion of the Phase 1.2 acceptance gate. No commit/push occurs unless requested.
+This user-authorized portable setup task adds only the environment helper and its tests. The separately authorized Phase 1.2 workspace/path service is now implemented; see [workspace report](phase-1-2-workspace.md). Application CLI, job/database system, dependency installation, rendering and Phase 1.3 remain unstarted. The helper's exclusive .venv allocation is setup protection, not completion of the Phase 1.2 acceptance gate. No commit/push occurs unless requested.
 
 ## Verification record
 
