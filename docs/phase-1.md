@@ -1,6 +1,6 @@
-# Phase 1 — executable work plan (specification only)
+# Phase 1 — executable work plan and implementation status
 
-Updated 2026-11-29 from the accepted [interview](interview-decisions.md). No implementation is authorized by this documentation update. Start only after explicit user approval; dependency installation retains its separate approval rule.
+Updated 2026-11-29 from the accepted [interview](interview-decisions.md). Steps 1.1–1.8 were subsequently implemented under explicit per-step user authorization; see the [acceptance report](phase-1-acceptance.md). This plan does not authorize Phase 2 or dependency installation.
 
 Objective: a safe local foundation capable of representing extensible Blender work and recovering state, before actual scene production. No Blender file inspection is needed to finish this phase. Do not create every proposed directory or database table as a placeholder.
 
@@ -90,7 +90,7 @@ Implemented under explicit authorization; see [Phase 1.6 report](phase-1-6-workf
 
 ## 1.7 — Operator CLI and entry Skill
 
-Implemented under explicit authorization; see [CLI/Skill report](phase-1-7-cli.md). Source launcher and guarded read-only/maintenance commands; no production executors. Suite: 149 discovered, 148 passed, 1 Windows junction test skipped. Bundled Skill validation requires unavailable PyYAML; restricted standard-library validation and route review completed without installing it. Phase 1.8 remains unstarted.
+Implemented under explicit authorization; see [CLI/Skill report](phase-1-7-cli.md). Source launcher and guarded read-only/maintenance commands; no production executors. Suite: 149 discovered, 148 passed, 1 Windows junction test skipped. Bundled Skill validation requires unavailable PyYAML; restricted standard-library validation and route review completed without installing it. Phase 1.8 has now been implemented; see the final acceptance report.
 
 - **Objective:** Operator CLI and entry Skill.
 - **Scope:** Implement only foundation commands such as doctor, config validation, status/history and controlled foundation initialization; stock-video-studio routes through the same guards.
@@ -104,12 +104,14 @@ Implemented under explicit authorization; see [CLI/Skill report](phase-1-7-cli.m
 
 ## 1.8 — Backup, Git exclusions and acceptance
 
+Implemented under explicit authorization; see [backup/restore](phase-1-8-backup.md) and [acceptance](phase-1-acceptance.md). Full snapshot/restore tests use synthetic projects, artifacts and approval evidence. The actual checkout has no live production DB; its rehearsal uses explicit source-only mode. No Phase 2 work.
+
 - **Objective:** Backup, Git exclusions and acceptance.
 - **Scope:** Consistent SQLite snapshot, synthetic artifact manifest and restore rehearsal inside isolated workspace test area; review Git exclusions and future intake/binary handling.
 - **Dependencies:** 1.7
 - **Required skills:** stock-video-studio contract; skill-creator guidance when authoring its Skill in 1.7.
 - **Deliverables:** Recovery evidence, Phase 1 acceptance report and updated documentation.
-- **Acceptance criteria:** Restore matches hashes/history, no original overwritten, runtime/projects/credentials excluded, LFS remains unconfigured until approved.
+- **Acceptance criteria:** Restore matches hashes/history, no original overwritten, runtime/projects/credentials excluded from Git; recoverable project/runtime evidence included in backup with secrets omitted, LFS remains unconfigured until approved.
 - **Test cases:** T13, T14 foundation subset; interrupted jobs and metadata approval evidence survive restore.
 - **Risks:** Project caches and DB must be backed up coherently; workspace-only snapshots are not offsite protection.
 - **Exit criteria:** All Phase 1 tests pass; no production media or deferred features presented as complete.

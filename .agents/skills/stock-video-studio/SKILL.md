@@ -5,7 +5,7 @@ description: Coordinate StockVideoStudio requests through its guarded foundation
 
 # StockVideoStudio
 
-Read workspace AGENTS.md and [current CLI contract](../../../docs/phase-1-7-cli.md) before operating. Locate the actual checkout; never assume a Mac path or D: drive. Use the pinned Python from .python-version. If missing, report the requirement; do not install or trigger interpreter/package downloads without authorization.
+Read workspace AGENTS.md and [current CLI contract](../../../docs/phase-1-7-cli.md) and [backup/recovery contract](../../../docs/phase-1-8-backup.md) before operating. Locate the actual checkout; never assume a Mac path or D: drive. Use the pinned Python from .python-version. If missing, report the requirement; do not install or trigger interpreter/package downloads without authorization.
 
 Invoke `python -B scripts/studio.py` with the selected interpreter. From another directory use an absolute launcher path and explicit `--workspace <root>`. With an already installed uv and interpreter, the offline equivalent is:
 
@@ -28,6 +28,10 @@ The current capability is foundation operations only:
 | Explicitly create absent DB | `init` |
 | Explicitly create DB + workflow schema | `init --workflow --quiesced` |
 | Explicit maintenance upgrade | `workflow migrate --quiesced` |
+| Inspect Git tracking/exclusions | `git-audit` |
+| Explicit local snapshot | `backup create --quiesced` (only use `--source-only` when DB omission is intended) |
+| Verify snapshot | `backup verify runtime/backups/<id>` |
+| Rehearse isolated recovery | `backup restore runtime/backups/<id> --destination runtime/restores/<new-id>` |
 
 Global `--workspace` and `--database` options precede the command. JSON success/error and exit status are authoritative; do not infer success from a filename. Use read-only operations freely within the request. For mutating operations, act only within the user's authorized scope; existing authorization persists, so do not ask again unnecessarily. `--quiesced` asserts writers actually stopped, not a shortcut to silence an error.
 
@@ -37,4 +41,4 @@ For requests to generate images/scenes, preview/render/convert videos, produce f
 
 Use [metadata/Master rules](../../../docs/metadata.md) when reviewing vocabulary: seeds and Gemini input are unapproved, candidates require actual-video relevance, Title/Description/Keywords require human review of exact English text/order. No automatic stock submission. Reference/source .blend inspection remains deferred before Phase 3; foundation work does not authorize it.
 
-Report the observed outcome, blocked prerequisite and next permitted action in the user's language. Never echo secrets, claim tokens or raw audit payloads. No global/plugin Skill changes, production cleanup, package installation, Git commit/push or Phase 1.8 backup work is implied by using this Skill.
+Report the observed outcome, blocked prerequisite and next permitted action in the user's language. Never echo secrets, claim tokens or raw audit payloads. Backup requires stopped external writers, even with --quiesced. Full mode requires an existing DB; never substitute source-only silently. Restore only to a fresh ignored recovery workspace, preserve partial attempts, report the recovery-review record and never automatically resume jobs. Local snapshots are not offsite protection. No global/plugin Skill changes, production cleanup, package installation, Git commit/push, unattended resume or Phase 2 work is implied by using this Skill.

@@ -1,6 +1,6 @@
 # Architecture
 
-Status: proposed modular monolith. No modules, skills, or directories below are implemented in Phase 0.
+Status: modular monolith design. Foundation modules, CLI, entry Skill and backup/Git policy are implemented through Phase 1.8; production components below remain planned. See [acceptance](phase-1-acceptance.md).
 
 ## Execution model
 
@@ -35,9 +35,10 @@ All modules will live within `src/stock_video_studio/`; use functions/classes in
 | validation | Deterministic measurements and structured human judgments | Approving its own subjective failures |
 | media | Encoding, probing, full decode, HD conversion, filenames | Replacing source videos |
 | metadata / platforms | Render-grounded metadata, profile validation, local records; later upload adapter | Automatic submission |
+| backup / git_policy | Coherent local snapshots, isolated recovery, index/exclusion inspection | Offsite transfer, deletion, auto-resume, staging or Git LFS configuration |
 | jobs | Claims, retries, cancellation, reconciliation, resume | Separate implementation of stage rules |
 
-`src/.../blender_scripts/` contains scripts executed using Blender's bundled Python. The host Python process does not import `bpy`. `scripts/` is limited to thin operator/maintenance wrappers; reusable logic stays in the package. CLI commands proposed for implementation include `doctor`, `plan`, `reference import`, `preview`, `approve`, `render`, `resume`, `convert`, `metadata`, `prepare`, `history`, and later `batch`/`upload`. They do not exist yet. Each production command uses the same entry-point orchestration and service prerequisites.
+`src/.../blender_scripts/` contains scripts executed using Blender's bundled Python. The host Python process does not import `bpy`. `scripts/` is limited to thin operator/maintenance wrappers; reusable logic stays in the package. CLI commands proposed for implementation include `doctor`, `plan`, `reference import`, `preview`, `approve`, `render`, `resume`, `convert`, `metadata`, `prepare`, `history`, and later `batch`/`upload`. The foundation doctor/history routes are available; production commands remain planned. Each production command uses the same entry-point orchestration and service prerequisites.
 
 ## Skill contracts
 

@@ -7,9 +7,11 @@ import sqlite3
 import shutil
 import sys
 
+from .backup import BackupService
 from .catalogs import Catalog, DIMENSIONS, load_keyword_seed
 from .configuration import ContractError, load_config, require
 from .environment import inspect
+from .git_policy import audit as audit_git
 from .projects import uid
 from .repository import Repository
 from .workflow import Workflow
@@ -55,6 +57,12 @@ def parser():
     manifest=sub.add_parser('manifest').add_subparsers(dest='action',required=True,parser_class=Parser)
     for action in ('status','publish'):
         command=manifest.add_parser(action);command.add_argument('project_id')
+    sub.add_parser('git-audit',help='Read-only tracking/exclusion policy audit.')
+    backup=sub.add_parser('backup').add_subparsers(dest='action',required=True,parser_class=Parser)
+    create=backup.add_parser('create');create.add_argument('--quiesced',action='store_true')
+    create.add_argument('--source-only',action='store_true');create.add_argument('--id',dest='backup_id')
+    verify=backup.add_parser('verify');verify.add_argument('snapshot')
+    restore=backup.add_parser('restore');restore.add_argument('snapshot');restore.add_argument('--destination',required=True)
     return p
 
 
@@ -103,6 +111,21 @@ def dispatch(args):
         dimensions=(args.dimension,) if args.dimension else DIMENSIONS
         # Public, validated entries; no arbitrary document forwarding.
         return {'catalog':args.catalog,'dimensions':{name:catalog.entries(name) for name in dimensions}},0
+    if args.command=='git-audit':
+        result=audit_git(ws)
+        return result,0 if result['passed'] else 1
+    if args.command=='backup':
+        service=BackupService(ws)
+        if args.action=='create':
+            path=service.create(quiesced=args.quiesced,source_only=args.source_only,
+                                database=args.database,backup_id=args.backup_id)
+            return {'snapshot':path,'source_only':args.source_only},0
+        if args.action=='verify':
+            manifest=service.verify(args.snapshot)
+            return {'verified':True,'id':manifest['id'],'files':len(manifest['files']),
+                    'source_only':manifest['source_only'],'database':manifest['database']},0
+        path=service.restore(args.snapshot,destination=args.destination)
+        return {'destination':path,'review_required':True,'jobs_resumed':False},0
     if args.command=='init':
         require(not args.workflow or args.quiesced,'--workflow requires explicit --quiesced maintenance confirmation.')
         with Repository(ws,args.database,create=True) as repo:

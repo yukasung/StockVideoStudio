@@ -4,12 +4,14 @@ Planning and specification. Phase 0 prepared 2026-11-28; accepted interview upda
 
 StockVideoStudio will turn short natural-language requests into original, reviewed stock animation projects using Codex Skills, deterministic Python automation, Blender Eevee, FFmpeg/FFprobe, and SQLite. All working production assets stay inside one portable workspace. There is no web application in the initial MVP.
 
-**Status:** production system remains specification-only. A standalone portable environment setup helper is implemented and tested on macOS; Windows/Linux await verification. Phase 1.2 workspace/file-protection services are implemented and tested on macOS; Phase 1.3 configuration/catalog/Keyword review services are implemented; Phase 1.4 pure project hierarchy/impact contracts are implemented; Phase 1.5 SQLite/artifact/manifest repository is implemented; Phase 1.6 stage gates and recoverable job services are implemented; Phase 1.7 foundation CLI and project entry Skill are implemented; Phase 1.8 remains unstarted. No packages, skills, templates, images, videos, runtime databases, or production projects were created in Phase 0.
+**Status:** production system remains specification-only. A standalone portable environment setup helper is implemented and tested on macOS; Windows/Linux await verification. Phase 1.2 workspace/file-protection services are implemented and tested on macOS; Phase 1.3 configuration/catalog/Keyword review services are implemented; Phase 1.4 pure project hierarchy/impact contracts are implemented; Phase 1.5 SQLite/artifact/manifest repository is implemented; Phase 1.6 stage gates and recoverable job services are implemented; Phase 1.7 foundation CLI and project entry Skill are implemented; Phase 1.8 local backup/restore and Git audit are implemented; foundation acceptance on this Mac is reported below. Phase 2 remains unstarted. No packages, skills, templates, images, videos, runtime databases, or production projects were created in Phase 0.
 
 ## Read the specification
 
 | Document | Purpose |
 | --- | --- |
+| [Phase 1 acceptance](docs/phase-1-acceptance.md) | Executed foundation checks, recovery evidence and portability limits |
+| [Phase 1.8 backup / restore](docs/phase-1-8-backup.md) | Consistent local snapshots, isolated recovery and Git exclusions |
 | [Interview decisions](docs/interview-decisions.md) | Complete accepted interview summary and deferred choices |
 | [Phase 1.7 CLI / Skill](docs/phase-1-7-cli.md) | Guarded foundation operator commands and project entry Skill |
 | [Phase 1.6 workflow](docs/phase-1-6-workflow.md) | Scoped decisions, pipeline gates, migration and recoverable single-worker claims |
@@ -67,7 +69,7 @@ The MVP prepares a package for human upload and submission. Later controlled upl
 
 The current workspace is `/Users/chainarongjaykeaw/Projects/StockVideoStudio`; `D:\Projects\StockVideoStudio` is a portability target from the brief, not an accessible source directory. The workspace was empty at initial inspection; Git main was subsequently initialized and pushed with commit b594e73. Python 3.9.6 and Git 2.54.0 were observed; Blender, FFmpeg, FFprobe, and Git LFS were absent from PATH. No reusable production assets were found in the bounded inspection. See [mission](docs/mission.md) for limits.
 
-Approve Phase 1 to implement the local foundation, configuration, manifest/state contracts, and protection checks. This does not approve package installation, paid generation, migration, upload, or production rendering. Decisions and risks are listed in [roadmap](docs/roadmap.md).
+Phase 1 foundation implementation is complete for current-host review. Phase 2 requires a separate explicit instruction. This does not approve package installation, paid generation, migration, upload, or production rendering. Decisions and risks are listed in [roadmap](docs/roadmap.md).
 
 Tunnel source inspection is deferred until before Phase 3. The user has an existing .blend but has not supplied its path/dependencies. It is not a prerequisite for Phase 1. Template/new-scene routes, copied versioned libraries, scoped revisions and Category/Motion Master Keywords are detailed in the linked interview documents.
 

@@ -71,3 +71,7 @@ Pinned Python 3.12.15 on macOS arm64: **149 discovered, 148 passed, 1 Windows ju
 On the actual checkout: doctor reported foundation_ready=true/production_ready=false, config validate passed, status reported initialized=false; runtime/studio.sqlite3 remains absent. Windows/Linux actual execution remains pending. Existing tests retain isolated DB/venv/artifact fixtures under ignored runtime/; no actual media engine or dependency installer ran.
 
 Phase 1.7 is ready for review. Stop before Phase 1.8 general backup/restore and final acceptance work. Per-migration backups above are reused existing safeguards, not implementation of that next phase.
+
+## Subsequent Phase 1.8 extension
+
+The historical results above describe the Phase 1.7 delivery. Explicitly authorized [Phase 1.8](phase-1-8-backup.md) adds backup create/verify/restore and git-audit through the same service boundary; see the current [acceptance report](phase-1-acceptance.md). Phase 2 remains unstarted.

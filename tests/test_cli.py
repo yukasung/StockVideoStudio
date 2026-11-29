@@ -46,6 +46,28 @@ class CliTests(unittest.TestCase):
             return flow,job,flow.claim('worker',process_identity='private-process-identity')
         return flow,job,None
 
+    def test_backup_create_verify_restore_routes_no_automatic_resume(self):
+        code,value,_=self.run_cli('backup','create','--quiesced','--id','cli-test')
+        self.assertEqual(code,0,value)
+        path=value['result']['snapshot']
+        code,value,_=self.run_cli('backup','verify',path)
+        self.assertEqual(code,0,value);self.assertTrue(value['result']['verified'])
+        code,value,_=self.run_cli('backup','restore',path,'--destination','runtime/restores/cli-test')
+        self.assertEqual(code,0,value);self.assertFalse(value['result']['jobs_resumed'])
+        code,value,_=self.run_cli('backup','restore',path,'--destination','runtime/restores/cli-test')
+        self.assertEqual(code,1)
+
+    def test_backup_explicit_quiescence_and_source_only_routes(self):
+        code,value,_=self.run_cli('backup','create')
+        self.assertEqual(code,1)
+        code,value,_=self.run_cli('--database','runtime/absent.sqlite3','backup','create','--quiesced','--source-only')
+        self.assertEqual(code,0,value);self.assertTrue(value['result']['source_only'])
+        self.assertFalse((self.root/'runtime/absent.sqlite3').exists())
+
+    def test_backup_errors_do_not_expose_input_data(self):
+        code,value,raw=self.run_cli('backup','verify','runtime/backups/private-secret')
+        self.assertEqual(code,1);self.assertNotIn('private-secret',raw)
+
     def test_doctor_readonly_and_missing_media_tools_do_not_block_foundation(self):
         before=set(self.root.rglob('*'))
         with patch('stock_video_studio.environment.shutil.which',return_value=None):
