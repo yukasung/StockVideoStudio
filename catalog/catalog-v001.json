@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "version": "v001",
+  "dimensions": {
+    "categories": [
+      {
+        "id": "digital-technology",
+        "label": "Digital Technology",
+        "status": "draft"
+      },
+      {
+        "id": "artificial-intelligence",
+        "label": "Artificial Intelligence",
+        "status": "draft"
+      },
+      {
+        "id": "cybersecurity",
+        "label": "Cybersecurity",
+        "status": "draft"
+      },
+      {
+        "id": "sci-fi",
+        "label": "Sci-Fi",
+        "status": "draft"
+      },
+      {
+        "id": "abstract-geometry",
+        "label": "Abstract Geometry",
+        "status": "draft"
+      },
+      {
+        "id": "waves-and-flow",
+        "label": "Waves and Flow",
+        "status": "draft"
+      },
+      {
+        "id": "smoke-and-fire",
+        "label": "Smoke and Fire",
+        "status": "draft"
+      },
+      {
+        "id": "particles-and-bokeh",
+        "label": "Particles and Bokeh",
+        "status": "draft"
+      },
+      {
+        "id": "liquid-and-fluid",
+        "label": "Liquid and Fluid",
+        "status": "draft"
+      },
+      {
+        "id": "luxury",
+        "label": "Luxury",
+        "status": "draft"
+      },
+      {
+        "id": "light-and-energy",
+        "label": "Light and Energy",
+        "status": "draft"
+      },
+      {
+        "id": "corporate",
+        "label": "Corporate",
+        "status": "draft"
+      },
+      {
+        "id": "space",
+        "label": "Space",
+        "status": "draft"
+      },
+      {
+        "id": "science-and-medical",
+        "label": "Science and Medical",
+        "status": "draft"
+      },
+      {
+        "id": "sustainability",
+        "label": "Sustainability",
+        "status": "draft"
+      },
+      {
+        "id": "finance",
+        "label": "Finance",
+        "status": "draft"
+      },
+      {
+        "id": "entertainment",
+        "label": "Entertainment",
+        "status": "draft"
+      },
+      {
+        "id": "seasonal",
+        "label": "Seasonal",
+        "status": "draft"
+      },
+      {
+        "id": "flags",
+        "label": "Flags",
+        "status": "draft"
+      }
+    ],
+    "subcategories": [],
+    "styles": [
+      {
+        "id": "abstract",
+        "label": "Abstract",
+        "status": "draft"
+      }
+    ],
+    "techniques": [
+      {
+        "id": "keyframes",
+        "label": "Keyframes",
+        "status": "draft"
+      },
+      {
+        "id": "geometry-nodes",
+        "label": "Geometry Nodes",
+        "status": "draft"
+      }
+    ],
+    "motions": [
+      {
+        "id": "tunnel-loop",
+        "label": "Tunnel Loop",
+        "status": "draft"
+      },
+      {
+        "id": "wave-loop",
+        "label": "Wave Loop",
+        "status": "draft"
+      },
+      {
+        "id": "particle-flow",
+        "label": "Particle Flow",
+        "status": "draft"
+      },
+      {
+        "id": "floating-objects",
+        "label": "Floating Objects",
+        "status": "draft"
+      },
+      {
+        "id": "radial-rotation",
+        "label": "Radial Rotation",
+        "status": "draft"
+      },
+      {
+        "id": "morphing",
+        "label": "Morphing",
+        "status": "draft"
+      },
+      {
+        "id": "pattern-loop",
+        "label": "Pattern Loop",
+        "status": "draft"
+      },
+      {
+        "id": "smoke-and-energy",
+        "label": "Smoke And Energy",
+        "status": "draft"
+      },
+      {
+        "id": "audio-waveform",
+        "label": "Audio Waveform",
+        "status": "draft"
+      },
+      {
+        "id": "transition-effects",
+        "label": "Transition Effects",
+        "status": "draft"
+      }
+    ]
+  }
+}

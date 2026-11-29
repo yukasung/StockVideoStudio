@@ -34,6 +34,8 @@ Implemented on macOS under user authorization; see [workspace implementation rep
 
 ## 1.3 — Configuration, catalogs and library contracts
 
+Implemented under user authorization; see [Phase 1.3 report](phase-1-3-catalogs.md). Configuration and independent catalogs load through strict validators. Keyword sources/review revisions/approved packs are immutable; no real Master has been approved. Current suite: 48 discovered, 47 passed, 1 Windows junction test skipped. Phase 1.4 remains unstarted.
+
 - **Objective:** Configuration, catalogs and library contracts.
 - **Scope:** Independent category/subcategory/style/technique/motion IDs; versioned template/style/asset/keyword contracts, compatibility and draft/approved states. No actual Blender masters required.
 - **Dependencies:** 1.2

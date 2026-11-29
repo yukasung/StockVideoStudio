@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "version": "v001",
+  "status": "draft",
+  "source": "System-proposed initial candidates; not user-approved Masters or search-volume data. Full term definitions and review required before use.",
+  "categories": {
+    "digital-technology": [
+      "digital",
+      "technology"
+    ],
+    "artificial-intelligence": [
+      "artificial intelligence",
+      "machine learning"
+    ],
+    "cybersecurity": [
+      "cybersecurity",
+      "data protection",
+      "network security"
+    ],
+    "sci-fi": [
+      "science fiction",
+      "futuristic"
+    ],
+    "abstract-geometry": [
+      "abstract",
+      "geometry"
+    ],
+    "waves-and-flow": [
+      "wave",
+      "flow"
+    ],
+    "smoke-and-fire": [
+      "smoke",
+      "fire"
+    ],
+    "particles-and-bokeh": [
+      "particles",
+      "bokeh"
+    ],
+    "liquid-and-fluid": [
+      "liquid",
+      "fluid"
+    ],
+    "luxury": [
+      "luxury",
+      "elegant"
+    ],
+    "light-and-energy": [
+      "light",
+      "energy"
+    ],
+    "corporate": [
+      "corporate",
+      "business"
+    ],
+    "space": [
+      "space",
+      "stars"
+    ],
+    "science-and-medical": [
+      "science",
+      "medical"
+    ],
+    "sustainability": [
+      "sustainability",
+      "environment"
+    ],
+    "finance": [
+      "finance",
+      "economy"
+    ],
+    "entertainment": [
+      "entertainment",
+      "celebration"
+    ],
+    "seasonal": [
+      "seasonal",
+      "holiday"
+    ],
+    "flags": [
+      "flag",
+      "banner"
+    ]
+  },
+  "motions": {
+    "tunnel-loop": [
+      "tunnel",
+      "forward motion"
+    ],
+    "wave-loop": [
+      "wave",
+      "oscillation"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Metadata and Master Keyword contracts
 
-Accepted planning decisions, 2026-11-29. No library JSON, application code or approved production metadata exists yet. See [interview decisions](interview-decisions.md) for the complete interview and [data model](data-model.md) for persistence.
+Accepted planning decisions, 2026-11-29. Phase 1.3 now provides configuration/catalog/keyword-review code and unapproved JSON seeds; see [implementation contract](phase-1-3-catalogs.md). No approved production Master or video metadata exists yet. See [interview decisions](interview-decisions.md) for the complete interview and [data model](data-model.md) for persistence.
 
 ## Library layout and ownership
 
@@ -9,7 +9,7 @@ Proposed paths (create only when actually used):
 ```text
 catalog/keywords/
   sources/<source-id>/original.txt
-  drafts/<draft-id>.json
+  drafts/<draft-id>/v001.json
   categories/cybersecurity/v001.json
   subcategories/<id>/v001.json
   motions/tunnel/v001.json

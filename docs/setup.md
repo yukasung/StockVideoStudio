@@ -47,7 +47,7 @@ Append `--version` to inspect it. Do not copy .venv across machines or operating
 
 Choose an OS/CPU-specific Blender build only after confirming GPU/driver/RAM and source compatibility. Mac recommendation is documented in [environment report](phase-1-1-environment.md); it is not a Windows/Linux binary choice or certification. Match validated Blender/toolchain versions when moving jobs; recheck frame/cache reuse compatibility. Templates/production cannot be restored via Git alone while binaries remain ignored pending LFS strategy.
 
-This user-authorized portable setup task adds only the environment helper and its tests. The separately authorized Phase 1.2 workspace/path service is now implemented; see [workspace report](phase-1-2-workspace.md). Application CLI, job/database system, dependency installation, rendering and Phase 1.3 remain unstarted. The helper's exclusive .venv allocation is setup protection, not completion of the Phase 1.2 acceptance gate. No commit/push occurs unless requested.
+This user-authorized portable setup task adds only the environment helper and its tests. The separately authorized Phase 1.2 workspace/path service is now implemented; see [workspace report](phase-1-2-workspace.md). Application CLI, job/database system, dependency installation, rendering and Phase 1.4 remain unstarted; configuration/catalog/keyword-review services now exist (see [Phase 1.3](phase-1-3-catalogs.md)). The helper's exclusive .venv allocation is setup protection, not completion of the Phase 1.2 acceptance gate. No commit/push occurs unless requested.
 
 ## Verification record
 

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "python_version": "3.12.15",
+  "timezone": "Asia/Bangkok",
+  "render": {"engine": "eevee", "workers": 1, "aspect": "16:9", "simulation": false},
+  "executables": {}
+}
