@@ -16,6 +16,8 @@ Latest planned operator workflow: [Template-based batch construction and continu
 
 Blender MCP research: [conditional server recommendation and adapter/test plan](docs/blender-mcp-evaluation.md). No deployment or actual connection has been accepted.
 
+MCP step 1: [offline contracts and test-only fake transport](docs/blender-mcp-contracts.md) are implemented. Actual SDK transport, read-only adapter validation, production integration and unattended execution remain pending; no real connection or installation was performed.
+
 ## Read the specification
 
 | Document | Purpose |

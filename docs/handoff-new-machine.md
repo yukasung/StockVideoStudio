@@ -120,3 +120,7 @@ doctor ตรวจ path/configuration เท่านั้น ไม่ใช�
 ## ผลตรวจตัวเลือก MCP (ยังไม่ติดตั้ง/เชื่อมต่อ)
 
 อ่าน [รายงานเปรียบเทียบ server และแผน adapter/tests](blender-mcp-evaluation.md) ตัวเลือกที่เสนอสำหรับพัฒนาแบบมีเงื่อนไขคือ djeada/blender-mcp-server commit bdab41ed9571e23a83771fcd1dd674039ec9e51c ยังไม่เลือกใช้จริง จุดค้างสำคัญคือ native render แบบ synchronous/cancel, compositing ที่ถูกปิดใน restricted policy, save ที่อาจเขียนทับ active path และ compatibility บนเครื่องจริง ขั้นถัดไปที่เสนอคือ contracts/fixtures และ read-only adapter ด้วย fake transport เท่านั้นหลังได้รับคำสั่งพัฒนา M01–M14 ยังไม่รันทดสอบ ไม่มีการติดตั้ง เปิด Blender หรือเชื่อม MCP
+
+## MCP ขั้นแรกที่พัฒนาแล้ว
+
+[Contracts และ fake transport](blender-mcp-contracts.md) พัฒนาแล้วตามคำสั่งแยกของผู้ใช้: immutable JSON/tool/backend interfaces, failure/cancel contracts และ fake แบบตรวจคำขอตามลำดับ ใช้ fixtures จำลองที่อ้างอิง source/version/license และ pin hash ผ่าน 19 tests โดยไม่ติดตั้ง dependency หรือเชื่อม/เปิด Blender ยังไม่มี runtime adapter, SDK transport, CLI readiness ใหม่ หรือการเชื่อมกับ production services ขั้นถัดไปคือ read-only adapter parsing/capability checks ด้วย fake เท่านั้นหลังได้รับคำสั่งเพิ่มเติม คง MCP-only, HD จาก 4K, ตรวจ metadata ทีละงาน และ Manual Upload

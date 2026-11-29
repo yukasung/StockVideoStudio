@@ -94,4 +94,6 @@ Proposed fixture files: tests/test_mcp_transport.py, tests/test_blender_mcp.py a
 
 ## Decision status and next action
 
-Conditional server recommendation is ready for review. Installation, connection, package selection/locking, actual schema discovery, Blender version/GPU compatibility and unattended operation remain unapproved/unverified. The next bounded implementation scope can be steps 1–2 with fake transport only and no dependency installation. Do not infer approval to implement from this research report. No Git commit/push is included in the research request.
+Implementation update: step 1 is now delivered as [offline contracts, pinned synthetic fixtures and a test-only fake](blender-mcp-contracts.md), with 19 passing contract tests. The research-era M01–M14 table above remains the broader acceptance plan; it is not certified complete. Actual response/schema/policy validation (step 2), SDK transport, production backends, installation and connections remain pending.
+
+Conditional server recommendation is ready for review. Installation, connection, package selection/locking, actual schema discovery, Blender version/GPU compatibility and unattended operation remain unapproved/unverified. Following the separately authorized step 1 delivery, the next bounded implementation scope can be step 2 with fake transport only and no dependency installation. Do not infer approval to implement that next step from this research report. No Git commit/push is included in the implementation request.

@@ -12,6 +12,8 @@ The current Python production adapters still contain the earlier direct BlenderR
 
 ## Target integration boundary
 
+Implementation update: [step 1 contracts and fake transport](blender-mcp-contracts.md) now exist under explicit authorization. They are offline value interfaces/test support only; no runtime MCP adapter, SDK transport, production integration or connection is implemented by this step.
+
 ```mermaid
 flowchart LR
   S[stock-video-studio / blender-director] --> G[Existing guarded services]

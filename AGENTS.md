@@ -10,6 +10,8 @@ The single workspace is this repository. Never create an external production wor
 
 ## Blender transport decision
 
+Explicitly authorized MCP step 1 now provides offline contracts and a test-only fake transport; read docs/blender-mcp-contracts.md. No runtime SDK transport/read-only adapter/production integration is implemented. Do not treat fixture discovery or a binding hash as production readiness, an approval or permission to connect. Later adapter steps remain separately scoped.
+
 The user requires Blender communication through MCP; see docs/blender-mcp.md. Route all future Blender inspection/edit/Preview/render operations through a reviewed MCP adapter behind the existing service guards. Do not fall back to direct Blender CLI/subprocess or UI automation when MCP is unavailable. No Blender MCP server/add-on is selected/configured or exposed in this session, and the MCP adapter is not implemented yet; earlier CLI adapters/tests are historical and do not prove MCP readiness. Do not invoke their actual Blender routes until migration and acceptance are authorized/completed. Read-only environment/path checks remain allowed. This decision does not authorize installation, connection, Blender launch, scene mutation/rendering or global/plugin configuration changes. Manual Upload remains mandatory.
 
 ## Auxiliary Blender Skills

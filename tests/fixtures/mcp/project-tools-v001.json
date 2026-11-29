@@ -1,0 +1,46 @@
+{
+  "fixture_version": "v001",
+  "evidence_kind": "fixture-only",
+  "schema_origin": "manually-authored-restricted-contract-subset-not-SDK-discovery",
+  "provenance": {
+    "source_revision": "bdab41ed9571e23a83771fcd1dd674039ec9e51c",
+    "source_url": "https://github.com/djeada/blender-mcp-server/blob/bdab41ed9571e23a83771fcd1dd674039ec9e51c/src/blender_mcp_server/tools/project.py",
+    "upstream_license": "MIT",
+    "license_url": "https://github.com/djeada/blender-mcp-server/blob/bdab41ed9571e23a83771fcd1dd674039ec9e51c/LICENSE",
+    "authorship": "StockVideoStudio-authored synthetic schemas and responses; no upstream source code or descriptions copied. Not an exact advertised MCP schema."
+  },
+  "tools": [
+    {
+      "name": "blender_project_get_info",
+      "input_schema": {
+        "type": "object",
+        "properties": {"transport": {"const": "bridge"}},
+        "required": ["transport"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "blender_project_open",
+      "input_schema": {
+        "type": "object",
+        "properties": {"filepath": {"type": "string"}, "discard_changes": {"const": false}},
+        "required": ["filepath", "discard_changes"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "blender_project_save",
+      "input_schema": {
+        "type": "object",
+        "properties": {"filepath": {"type": "string"}, "overwrite": {"const": false}, "transport": {"const": "bridge"}},
+        "required": ["filepath", "overwrite", "transport"],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "response_examples": {
+    "text": {"content": [{"type": "text", "text": "{\"result\":{\"filepath\":null,\"dirty\":false}}"}], "isError": false},
+    "structured": {"structuredContent": {"result": {"filepath": null, "dirty": false}}, "isError": false},
+    "error": {"structuredContent": {"error": {"code": "execution_timeout", "details": {"started": true}}}, "isError": true}
+  }
+}
