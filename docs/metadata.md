@@ -44,7 +44,7 @@ One animation per project, with collection/source-project links. Variant metadat
 
 Common metadata covers what is present across all presentations currently included in the delivery scope. Explicit scope IDs prevent ambiguity when only 16:9 exists. Adding 9:16 or 1:1 rechecks that common content and triggers approval only for affected metadata. Aspect/platform overrides describe actual differences. Same-composition HD/4K share text but have separate technical properties. Resolution/codec-only changes update properties/compatibility; retain text approval if content is unchanged, but revalidate the new file binding/package.
 
-Keep a stable descriptive filename stem separate from selected title: `<stem>-<short-id>-r003-16x9-4k.mp4`. Changing platform title does not rename existing files. Store file IDs/hashes rather than relying on names alone.
+Keep stable internal artifact IDs and scene/render names. The latest accepted workflow creates new delivery copies named from the approved Title, with stable short ID/revision/resolution suffixes; preserve originals and old packages. A Title change creates new delivery copies and exact metadata/CSV mappings, without rendering or renaming existing files. Review Title/Description/Keywords one animation at a time before packaging; same-content HD/4K share that review. See [batch production contract](batch-template-production.md) for collision handling and pending implementation status.
 
 ## Project storage and export
 

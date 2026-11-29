@@ -92,3 +92,7 @@ T10/T12/T17 and batch/recovery portions of T04/T11/T14 are exercised in tests/te
 
 
 Current upload policy (2026-11-29): the user uploads/submits manually in Adobe Contributor Portal. SFTP/programmatic transport and its account/authorization CLI routes are retired. Local metadata/video/CSV preparation and human-reported outcome records remain active; historical code/receipts are retained. See [manual upload contract](phase-8-adobe-upload.md).
+
+## Planned Template-batch acceptance
+
+Use [B01–B10](batch-template-production.md#planned-acceptance-cases-not-executed) for ten-image Template intake, still/motion review barriers, exact render subsets, one-worker scheduling, finite retries, shared-failure pauses, crash/session reconciliation, HD derived exclusively from encoded validated 4K, sequential metadata approval and safe Title-based delivery copies. Cases remain unexecuted; existing fixture tests do not establish persistent unattended Blender readiness. Actual endurance acceptance also needs authorized power/sleep/session checks, resource measurements and a real media recovery drill.

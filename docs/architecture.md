@@ -102,7 +102,7 @@ projects/<YYYYMM>/<project-id>-<name>/
   metadata.md                 # single managed current overview
 ```
 
-The old flat project layout is superseded. Frame caches belong to the project; runtime holds queue/DB/logs/intake and transient scratch, not a second authoritative frame inventory. No resolution-specific export folders. Use stable UUIDs, fixed creation month in configured timezone, UTC events, and descriptive immutable filenames independent of titles. Names contain revision/shot/aspect/resolution where needed; manifest references select current artifacts.
+The old flat project layout is superseded. Frame caches belong to the project; runtime holds queue/DB/logs/intake and transient scratch, not a second authoritative frame inventory. No resolution-specific export folders. Use stable UUIDs, fixed creation month in configured timezone, UTC events, and descriptive immutable internal filenames. Approved Titles determine new delivery-copy names under the [batch production contract](batch-template-production.md), preserving existing scene/render sources. Names contain revision/shot/aspect/resolution where needed; manifest references select current artifacts.
 
 Hierarchy: project → reviewable revision → shot → presentation (aspect/camera) → output profile/resolution. MVP has one shot and 16:9; schema admits later multi-shot and 9:16/1:1 without claiming these features are implemented. Loop and start–end clips have different check sets. Simulation is deferred; cache descriptors reserve bake input/toolchain keys and status, not fake successful bakes.
 

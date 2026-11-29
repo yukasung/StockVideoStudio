@@ -68,3 +68,7 @@ At generic MVP completion, the project contains project.json and concept.md; sel
 ## Nonfunctional targets
 
 Paths and manifest data are portable across Windows/macOS; local production correctness is tested before claiming OS support. One worker bounds GPU contention. Every expensive stage checks tool capabilities, free space, and cancel/resume behavior. No render-speed or storage estimate is promised before benchmarking. Errors identify stage, reason, preserved artifacts, and the action needed to continue. Credentials never enter project manifests. See roadmap.md for proposed recovery targets and unresolved capacity decisions.
+
+## Accepted Template-batch requirements (planned)
+
+The [Template-batch contract](batch-template-production.md) extends R09/R12/R14–R16/R20 with frozen selected-image intake, immutable Template copies per animation, still approval before animation, motion approval before a selected render run, a local persistent one-worker queue with bounded authorization and safe recovery, HD exclusively from validated encoded 4K, sequential per-animation English metadata approval and new Title-based delivery copies. B01–B10 trace acceptance. These additions require future implementation/real acceptance; no autonomous approval, upload, installation or Blender launch is implied.

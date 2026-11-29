@@ -12,6 +12,8 @@ The project also includes [28 auxiliary Blender Skills](docs/blender-skills-inte
 
 ย้ายเครื่อง/เริ่มแชตใหม่: อ่าน [โน้ตส่งต่องานและรายการงานค้าง](docs/handoff-new-machine.md) ก่อน setup หรือเริ่ม Blender/MCP บนเครื่องใหม่
 
+Latest planned operator workflow: [Template-based batch construction and continuous rendering](docs/batch-template-production.md). Build from selected images in passes, review stills before animation, approve the render subset, derive HD only from validated 4K video, and review metadata one animation at a time. The persistent unattended runner and MCP integration remain unimplemented/unaccepted; this is not production readiness.
+
 ## Read the specification
 
 | Document | Purpose |

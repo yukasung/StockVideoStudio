@@ -130,3 +130,7 @@ Keep changes small enough to test against one phase objective. A failed exit gat
 
 
 Blender transport update (2026-11-29): the user requires [MCP communication](blender-mcp.md). Server/add-on selection, guarded adapter migration and MCP acceptance are additional pending prerequisites. Earlier direct CLI/subprocess results do not prove MCP readiness; do not use them as a fallback. No installation, connection or actual Blender operation is authorized by this decision. Manual Upload remains unchanged.
+
+## Next approved planning target — Template batches and unattended execution
+
+The [Template-batch plan](batch-template-production.md) defines the operator-requested extension across Phases 2–7. Implement in this order only after implementation authorization: guarded MCP adapter/fixtures; frozen image intake and Template/still approval; pass-limited persistent local scheduling and selected render authorization; encoded-4K-only HD lineage, sequential metadata review and Title-based delivery copies; fixture acceptance then separately authorized real single-item and ten-item endurance/recovery acceptance. Preserve human final-delivery reviews. Existing Phase 7 fixtures do not certify leaving the computer running for real Blender batches. B01–B10 are planned acceptance cases, not executed tests. No installation or actual Blender work is authorized here.

@@ -106,3 +106,13 @@ doctor ตรวจ path/configuration เท่านั้น ไม่ใช�
 ## ข้อความสำหรับเริ่มแชตใหม่
 
 > อ่าน AGENTS.md, README.md และ docs/handoff-new-machine.md ใน StockVideoStudio แล้วทบทวนสถานะล่าสุด ช่วยตรวจเครื่องใหม่นี้แบบอ่านอย่างเดียว และเสนอการเลือก Blender MCP กับสัญญา adapter ก่อน โดยคง MCP-only และ Manual Upload ยังไม่ติดตั้ง packages/Blender/MCP/add-on ไม่เชื่อมต่อหรือเปิด Blender ไม่เริ่ม Scene/render และไม่แก้ไฟล์ต้นฉบับ
+
+## อัปเดตล่าสุด: งานเป็นชุดจาก Template (2026-11-29)
+
+อ่าน [แผน Template batch และคิวต่อเนื่อง](batch-template-production.md) เพิ่มก่อนเริ่มงาน ผู้ใช้ต้องการเลือกรูปหลายรูป (เช่น 10 รูป) แล้วสร้างสำเนา Blender จาก Template ทีละงานให้ครบเป็นช่วง: สร้างฉาก/ภาพนิ่ง → ผู้ใช้ตรวจภาพนิ่ง → ทำ animation/วิดีโอ Preview → ผู้ใช้ตรวจไฟล์และอนุมัติรายการ render → render 4K ต่อเนื่องตามรายการและงบที่ยืนยัน เปิดเครื่องทิ้งไว้ได้เมื่อ persistent runner/MCP ผ่านตรวจรับแล้วเท่านั้น
+
+- MCP adapter และ persistent runner สำหรับกระบวนการนี้ยังรอพัฒนา/ตรวจรับ; `batch run-one` ไม่ใช่หลักฐาน unattended readiness
+- รักษา gate ตรวจวิดีโอสุดท้าย; HD สร้างจากวิดีโอ 4K ที่ตรวจผ่านเท่านั้น ห้าม render HD ใหม่ และไม่ใช้ frame cache แทนต้นทางวิดีโอ 4K
+- ผู้ใช้ตรวจ Title/Description/Keywords ทีละ animation; HD/4K เนื้อหาเดียวกันตรวจร่วมกัน หลังอนุมัติจึงสร้างสำเนาส่งออกตาม Title พร้อม mapping metadata/CSV ไม่เปลี่ยนชื่อหรือเขียนทับต้นฉบับ
+- การแก้ `.blend` เองทำให้ต้องตรวจ hash/ผลกระทบและยืนยันเฉพาะส่วนที่เปลี่ยน; เก็บงานเสีย/บางส่วนและ resume อย่างปลอดภัย
+- B01–B10 เป็นรายการตรวจรับที่ยังไม่ได้รัน คง Manual Upload ไม่ติดตั้ง ไม่เปิด Blender ไม่เชื่อม MCP และไม่เริ่ม production ด้วยคำขออัปเดตเอกสารนี้

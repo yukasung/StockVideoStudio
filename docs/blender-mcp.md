@@ -39,3 +39,7 @@ If MCP is absent, disconnected or lacks a required operation, leave that operati
 Server capabilities such as opening files, saving to guarded paths, dependency inspection, safe script handling, deterministic rendering and cancellation are requirements to verify, not features claimed for an unidentified MCP implementation. Pipeline migration and real production remain pending until this work and the existing actual-media gates pass.
 
 No credentials/endpoints are written into tracked defaults by this decision. Machine-specific settings and any secrets require separately reviewed configuration; no global Codex/plugin configuration is changed. Manual Upload requires no SFTP/client credentials and is unaffected.
+
+## Template-batch unattended requirements (planned)
+
+The adapter must support the [batch contract](batch-template-production.md): copy-bound scene identity, still generation before animation, saved scene/motion Preview evidence, selected sequential renders, cancellation and durable reconciliation after disconnect/restart. A timeout with uncertain side effects pauses the shared queue; never replace MCP with CLI/UI or reissue the operation blindly. Persistent worker/session ownership must remain valid when chat is inactive. These capabilities are requirements to verify, not claims about an unselected server.

@@ -111,3 +111,7 @@ Schema 3 is unchanged. Metadata packages/reports/reviews/holds/overview intents/
 
 
 Current upload policy (2026-11-29): the user uploads/submits manually in Adobe Contributor Portal. SFTP/programmatic transport and its account/authorization CLI routes are retired. Local metadata/video/CSV preparation and human-reported outcome records remain active; historical code/receipts are retained. See [manual upload contract](phase-8-adobe-upload.md).
+
+## Proposed Template-batch evidence extension
+
+The [batch contract](batch-template-production.md) requires frozen image inventory/member mappings; Template/component hashes; still and motion review bindings; pass-limited run authorization with ordered member/revision/profile hashes, budgets and retry/deadline limits; worker/session ownership and recovery evidence; encoded-4K-to-HD lineage; sequential metadata review position; and Title-based copy/CSV mappings. Reuse existing versioned artifacts/jobs/decisions where possible. These are pending logical requirements, not an implemented schema migration or new state enums. Re-evaluate affected approvals on manual `.blend` changes; no dependency on mutable filenames for identity.

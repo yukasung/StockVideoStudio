@@ -74,3 +74,7 @@ Git main ถูก initialize และ push initial commit b594e73 แล้ว
 ยังต้องเลือก Python รุ่นจริง, provider/สิทธิ์/ข้อยกเว้น external image staging, ตัวเลข budget, final codec/color profile, backup destination และ target platform ก่อนขั้นที่เกี่ยวข้อง ค่า 10 วินาที 30 fps silent SDR 4K/HD ยังเป็นค่าที่เสนอไว้ ไม่ใช่ผลการยืนยันเพิ่มจาก interview
 
 ขั้นต่อไปคือผู้ใช้ตรวจเอกสารที่ปรับแล้วและอนุมัติขอบเขต implementation แยกต่างหาก
+
+## Latest operator workflow update — 2026-11-29
+
+The user selects multiple images and uses Blender Templates for all members of this workflow. Build the set in passes, with actual-scene still previews approved before animation, then motion Previews and exact `.blend` revisions reviewed before releasing a selected continuous render queue. The user may edit scene copies; detect changed hashes and renew affected reviews. The target is leaving the computer running during authorized passes, using a future persistent local worker through MCP-only, finite budgets/retries and safe recovery. HD must be derived from encoded validated 4K, never separately rendered. Review Title/Description/Keywords one animation at a time; create delivery copies from approved Titles while preserving internal originals. This supersedes the delivery naming portion of decisions 44–45; Master Keyword, rights, per-item approval and Manual Upload rules remain. See [complete contract and pending acceptance](batch-template-production.md). This is a planning update, not implementation or production approval.

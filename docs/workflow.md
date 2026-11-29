@@ -42,7 +42,7 @@ requested → concept_ready → awaiting_reference → awaiting_reference_review
 → validated → prepared
 ```
 
-`requested` through `awaiting_plan_approval` belong to the production request/intake. `project_ready` onward belong to the project, linked to that request. If the operator accepts an HD-only profile, `rendered` advances to `metadata_ready` with conversion explicitly recorded as not applicable; the 4K MVP requires `converted`.
+`requested` through `awaiting_plan_approval` belong to the production request/intake. `project_ready` onward belong to the project, linked to that request. The accepted Template-batch workflow requires validated 4K followed by HD derived from that encoded 4K video; HD-only Blender rendering is not an allowed substitute. Earlier HD-only design options do not apply to this workflow.
 
 Pending stage behavior:
 
@@ -69,7 +69,7 @@ For frame rendering, inventory each expected frame with scene/profile key and de
 
 Use an append-only stage event and SQLite transaction to record artifact selection/state. Filesystem and SQLite do not share a transaction: after a crash reconcile unselected artifacts and interrupted intents by checksum, adopt only verified matching artifacts with an event, otherwise leave them preserved and unselected. Rebuild manifest projections from committed database events. See data-model.md for recovery rules.
 
-Batch production is later scope: expand into independent requests/project IDs, reserve concept signatures before reference costs, enforce diversity and explicit max count/budget, schedule one render worker, and apply all gates per project. One blocked project does not mark the batch successful or block unrelated ready projects.
+The accepted [Template-batch workflow](batch-template-production.md) builds all eligible members by pass: Template scene/still construction → explicit still review → animation/motion Preview construction → explicit motion review → separately authorized sequential 4K render queue. Existing bounded batch services do not yet implement this full persistent unattended runner. Apply all per-member gates; isolate member failures only when the shared worker/session is safe. Shared uncertainty pauses the queue. One blocked project does not mark the batch successful.
 
 ## Human and external-action gates
 
@@ -113,3 +113,7 @@ Metadata jobs require approved native/HD bindings and exact human English/order 
 
 
 Current upload policy (2026-11-29): the user uploads/submits manually in Adobe Contributor Portal. SFTP/programmatic transport and its account/authorization CLI routes are retired. Local metadata/video/CSV preparation and human-reported outcome records remain active; historical code/receipts are retained. See [manual upload contract](phase-8-adobe-upload.md).
+
+## Accepted Template-batch update
+
+[Template-batch production](batch-template-production.md) governs the new operator workflow: immutable selected-image intake, Template copies, real-scene still approval before animation, full-set motion review before releasing a render subset, one local persistent worker with bounded authorization/recovery, 4K-video-only HD lineage, and sequential per-animation metadata review. Proposed pass/review labels are not implemented state enums. Final human delivery reviews remain required; technical completion is not approval. MCP-only and Manual Upload remain mandatory. No production or implementation is authorized by this specification update.

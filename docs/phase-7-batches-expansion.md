@@ -29,3 +29,7 @@ expansion approve <proposal> --scene-job <scene> --preview-job <preview> --actor
 ```
 
 `expansion readiness` works without creating a database. Actual acceptance needs an existing repository. No empty template folders or dummy production assets are created to match the planned list.
+
+## Planned Template-batch and unattended extension
+
+The accepted [Template-batch contract](batch-template-production.md) adds frozen image-folder intake, per-member Template bindings, still approval before animation, pass-limited construction and a separately approved continuous render queue. The current `run-one` interface is a one-job dispatcher, not an unattended runner. A persistent local loop, human checkpoint presentation, run authorization/budget limits and MCP reconciliation require implementation and B01–B10 acceptance. No new command, schema, automatic resume or real execution is supplied by this documentation change.
