@@ -144,3 +144,11 @@ Implementation update: [MCP step 1](blender-mcp-contracts.md) delivers contracts
 ## Manual website entry update
 
 The latest delivery workflow supersedes CSV deliverables in earlier Phase 8/batch descriptions: prepare exact video bindings and copy-ready approved English Title/Description/Keywords in metadata.md. The operator uploads and fills website fields one file at a time. Do not generate CSV. Historical CSV implementations/tests remain unchanged; no code removal or runtime migration is implied.
+
+## Legacy Blender intake and classification backlog
+
+The user now requests support for older Blender animations, including unknown categories; see [legacy intake plan](legacy-blender-intake.md). This expands the optional Phase 7 migration design with an independently reviewable pre-project intake/classification path. Inventory planning need not wait for a complete production MVP, but actual reads/copies require supplied paths and explicit scope. Implementation order: offline intake/proposal/decision contracts; bounded inventory/copy guards; MCP diagnostic inspection after adapter acceptance; Category confirmation and guarded project/Template routing; fixture then separately authorized real acceptance. L01–L10 are planned cases, not executed tests. Do not weaken current non-null Project category validation or Reference/Preview/budget/metadata gates. No importer, schema migration, installation or Blender execution is authorized by the documentation request.
+
+## Existing-render intake backlog — no automatic rerender
+
+The [existing rendered video intake plan](existing-render-intake.md) adds a separate entry branch for finished animations: selected inventory/copy scope, existing-tool full-decode inspection and human delivery review, per-animation Category and Title/Keywords decisions, HD derived only from validated accepted encoded 4K, and local Title-based copies/metadata.md without CSV. Design offline intake/variant contracts first, then inventory/inspection, import-specific review/conversion integration and metadata/backup acceptance. Existing render/scene-based APIs cannot be satisfied by fabricated historical jobs or waived guards. V01–V12 are planned tests, not results. Actual file reads/copies/conversions and any later Blender edit/rerender require separate source/action scope; no automatic rerender or package installation.

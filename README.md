@@ -20,6 +20,10 @@ MCP step 1: [offline contracts and test-only fake transport](docs/blender-mcp-co
 
 Skills are organized by [routing priorities](docs/skill-routing.md), with [all 131 assignments](docs/skill-routing.json). Nine core owners remain; one primary technical reference is selected per concern, with secondary/style/reserve references loaded only as relevant.
 
+Older Blender work: [planned legacy intake and Category review](docs/legacy-blender-intake.md) supports awaiting-category records before project allocation, immutable source preservation and human-confirmed classification. No actual importer or legacy file inspection is implemented by this plan.
+
+Already rendered videos: [planned existing-video intake](docs/existing-render-intake.md) validates existing files without rerendering, derives HD from accepted 4K, and reviews Category/Title/Keywords per animation. Original media is preserved; Manual Upload uses copy-ready metadata without CSV.
+
 ## Read the specification
 
 | Document | Purpose |

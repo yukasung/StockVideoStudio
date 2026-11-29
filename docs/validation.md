@@ -96,3 +96,11 @@ Current upload policy (2026-11-29): the user uploads/submits manually in Adobe C
 ## Planned Template-batch acceptance
 
 Use [B01–B10](batch-template-production.md#planned-acceptance-cases-not-executed) for ten-image Template intake, still/motion review barriers, exact render subsets, one-worker scheduling, finite retries, shared-failure pauses, crash/session reconciliation, HD derived exclusively from encoded validated 4K, sequential metadata approval and safe Title-based delivery copies. Cases remain unexecuted; existing fixture tests do not establish persistent unattended Blender readiness. Actual endurance acceptance also needs authorized power/sleep/session checks, resource measurements and a real media recovery drill.
+
+## Planned legacy Blender acceptance
+
+[Cases L01–L10](legacy-blender-intake.md#planned-acceptance-cases-not-executed) extend T01/T05/T06/T08/T10/T14/T15 with nullable-category pre-project intake, explicit-path read scope, immutable originals and verified copies, duplicate reporting without deletion, missing-tool/dependency blockers, evidence-grounded Category proposal/confirmation, stale approval impacts, separate Template promotion and production gates, backup recovery and no-CSV Manual Upload. All are unexecuted planning cases. No real legacy files have been supplied/inspected or assumed safe.
+
+## Planned existing-render acceptance
+
+[V01–V12](existing-render-intake.md#planned-acceptance-cases-not-executed) extend technical/media, Category, lineage and no-overwrite checks for finished videos: no implicit Blender rerender, bounded selected-source copies, full decode, honest unknown native/rights history, per-animation Category/metadata decisions, encoded-4K-only HD, retained legacy HD with unverified lineage, HD-only blockers, safe Title delivery copies and backup recovery without CSV or automatic upload. All remain unexecuted planning cases; no actual videos were inspected or converted in this documentation task.

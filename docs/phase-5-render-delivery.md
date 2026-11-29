@@ -54,3 +54,7 @@ render review <convert-job> --file <review-json>
 ```
 
 Authorization JSON: `actor`, `reason`, `binding` from current authorization packet. Review JSON: `actor`, `reason`, `binding` from inspect, `decision` (`approved`/`rejected`), `checklist`. Checklist booleans: `whole_clip`, `source_fidelity`, `color_and_gradients`, `no_artifacts`, `hd_comparison`; integer `repeat_cycles`. Never invent these findings for actual media. `render complete <job>` recovers completion after a genuine recorded approval. `jobs cancel` / `jobs resume` retain their existing explicit contracts. Readiness never initializes a DB or asserts actual acceptance. No metadata, upload or submission commands are added.
+
+## Planned existing-video delivery extension
+
+The [existing-render intake plan](existing-render-intake.md) proposes receiving validated user-rendered 4K and deriving HD without running Blender. Current native/HD jobs depend on existing Scene/Workflow evidence and human review; they have not been changed to import arbitrary videos. Design a separate evidence-bound import review contract rather than creating fake render jobs or marking old Preview/budget gates approved. Retain source-video human review before conversion, encoded-4K-only lineage and final HD comparison. No importer, conversion execution or new CLI is supplied by this planning update.

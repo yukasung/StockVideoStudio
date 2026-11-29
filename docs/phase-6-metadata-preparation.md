@@ -55,3 +55,7 @@ Review JSON: `actor`, `decision`, `reason`, exact inspect `binding`, and checkli
 
 
 Current upload policy (2026-11-29): the user uploads/submits manually in Adobe Contributor Portal. SFTP/programmatic transport and its account/authorization CLI routes are retired. Local metadata/video/CSV preparation and human-reported outcome records remain active; historical code/receipts are retained. See [manual upload contract](phase-8-adobe-upload.md).
+
+## Planned metadata entry from imported finished videos
+
+See [existing-render intake](existing-render-intake.md). Its future import-specific accepted-video contract must supply genuine technical/visual/rights evidence to metadata without fabricating Scene/render lineage. Current service APIs are unchanged and must not be bypassed. Category and exact English text/order are confirmed per animation; native-resolution/3D/VJ claims require evidence. Prepare copy-ready metadata.md for manual website entry, no CSV. No actual video import or metadata job is executed by this documentation update.

@@ -69,3 +69,11 @@ Latest user workflow: prepare video files and approved copy-ready English Title/
 ## Skill routing priorities
 
 Read docs/skill-routing.md and its complete inventory docs/skill-routing.json. Keep nine core owners and stock-video-studio as the sole entry point. Select one primary technical reference per concern; secondary references only for a named gap/comparison. Style references are conditional; reserve/reference-only libraries do not become orchestrators or queue workers. All 131 Skills are retained. Local descriptions/routing boundaries take precedence over upstream "use first" or automatic execution recipes. MCP-only and manual website upload one file at a time without CSV remain mandatory.
+
+## Planned legacy Blender intake
+
+Read docs/legacy-blender-intake.md when the user supplies older Blender work. Unknown Category belongs to a planned pre-project intake with awaiting_category and null confirmed Category, not a fabricated catalog ID or invalid Project row. Propose Category from inspected-copy evidence for human confirmation; separate Motion/Style/Technique and all rights/production gates. No original moves/renames/overwrites; copy/inspection requires explicit path/scope and all Blender inspection remains MCP-only. No legacy importer/schema/CLI is implemented by this planning update. Manual website upload without CSV remains mandatory.
+
+## Planned existing-render intake
+
+Read docs/existing-render-intake.md for already rendered videos. Validate supplied existing files without rerendering or opening their optional Blender sources. Unknown Category stays in planned pre-project intake; Category and exact Title/Keywords require per-animation human decisions. Media inspection/conversion uses existing authorized media tools, with no installation; MCP-only applies to any separately authorized Blender operation. Preserve originals, distinguish encoded dimensions from native-render proof, and derive HD only from accepted validated encoded 4K. No importer/schema/CLI is implemented by this documentation update; never fabricate render/scene/Reference/approval history to satisfy current guards. Manual website upload without CSV remains mandatory.

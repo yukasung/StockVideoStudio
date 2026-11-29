@@ -24,10 +24,14 @@ Status: updated with accepted interview decisions on 2026-11-29. “Must” iden
 | R18 | Prepare locally for the user to upload manually; no programmatic upload or automatic submission (latest user decision) | 6, 8 | T12 no network by default; upload never implies submission |
 | R19 | Track source/skills/docs/config/catalogs/prompts/scripts/tests in Git; selective LFS; exclude production media/runtime/secrets | 1 | T13 ignore rules and LFS selection |
 | R20 | Separate production backup and recoverable SQLite snapshots; test restore and relocation | 1, 7 | T14 integrity, artifact hash and restore rehearsal |
-| R21 | Inspect/migrate legacy assets only under approved scope; copy rather than alter source; no migration in Phase 0 | 7 optional | T15 source hashes and dry-run plan |
+| R21 | Receive legacy Blender work under explicit selected-path scope; preserve originals and verified copy lineage; unknown Category stays in pre-project intake, proposals need human confirmation; no implicit migration or production gate waiver | 7 legacy extension (planned) | T15 and L01–L10 in legacy-blender-intake.md; source hashes, proposal bindings and approval impacts |
 | R22 | Never delete existing files, overwrite protected media/scenes/references, modify masters, expose credentials, or install without approval | All | T01, T06, T12; code/command review |
 | R23 | MVP demonstrates one complete Cybersecurity Tunnel Loop including HD/4K, history, metadata, and approved generic metadata/local preparation, plus Object Reveal and new procedural Preview probes | 2–6 | MVP checklist in validation.md |
 | R24 | Phase 0 creates the 11 named documents only; no implementations, installed packages, media, or migration | 0 | Document inventory and workspace inspection |
+
+## Existing-render requirement extension (planned)
+
+R13/R14/R15/R18/R21/R22 additionally cover the [existing-render intake path](existing-render-intake.md): inspect selected finished videos without implicit Blender rerender, preserve unknown provenance and originals, derive HD exclusively from accepted validated encoded 4K, confirm Category and exact English Title/Keywords per animation, and prepare copy-ready metadata for manual website upload without CSV. V01–V12 trace this extension. No importer, changed Project validation, schema migration or actual media operation is implemented by this documentation update.
 
 ## Catalog contract
 

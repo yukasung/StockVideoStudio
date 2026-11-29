@@ -132,3 +132,15 @@ doctor ตรวจ path/configuration เท่านั้น ไม่ใช�
 ## Skills ที่จัด routing แล้ว
 
 อ่าน [Skill routing](skill-routing.md) และ [รายการครบ 131 ตัว](skill-routing.json): core 9, primary technical 17, secondary 18, conditional style 43, reference-only 4, reserve 40 ไม่มีการลบ/ย้าย/เปลี่ยนชื่อ Skills ใช้ stock-video-studio เป็นทางเข้าเดียว เลือกตัวหลักต่อเทคนิคและอ่านตัวเสริมเมื่อมีช่องว่างเฉพาะ ห้ามใช้ vendor director หรือ pipeline automation เป็นผู้ควบคุมคิว คง MCP-only และผู้ใช้อัปโหลดผ่านเว็บทีละไฟล์ ไม่สร้าง CSV ยังไม่ติดตั้ง/เชื่อมต่อ/เปิด Blender
+
+## ไฟล์ Blender เก่าและสถานะรอจัดหมวด (แผนใหม่)
+
+อ่าน [Legacy Blender intake](legacy-blender-intake.md) เมื่อผู้ใช้ระบุโฟลเดอร์งานเก่า ยังไม่มีพาธไฟล์จริงให้สำรวจในคำขออัปเดตเอกสารนี้ ไม่ได้อ่าน/คัดลอก/เปิดไฟล์ Blender ใด ๆ ขั้นรับเข้าจะเก็บ awaiting_category และ confirmed_category_id=null ก่อนสร้าง Project โดยไม่เพิ่มหมวดสมมติหรือข้าม validation แยก Category, Motion, Style และ Technique ให้ระบบเสนอหมวดพร้อมเหตุผลจากหลักฐานฉาก/Preview แล้วผู้ใช้ยืนยันทีละงานได้
+
+รักษาต้นฉบับ คัดลอกเฉพาะขอบเขตที่อนุญาต ตรวจด้วย MCP บนสำเนาเท่านั้น ไม่เดาประวัติ Reference/สิทธิ์ และไม่ถือว่าการอนุมัติหมวดเป็นการอนุมัติ render หรือ Template ใหม่ แผน L01–L10 ยังไม่ implement/ทดสอบ ข้อมูลที่ขาดให้รอตรวจได้ คง HD จาก 4K, ตรวจ metadata ทีละงาน และ Manual Upload ผ่านเว็บไม่ใช้ CSV
+
+## วิดีโอที่ render เสร็จแล้ว (แผนรับเข้าเพิ่ม)
+
+อ่าน [Existing rendered video intake](existing-render-intake.md) สำหรับไฟล์วิดีโอที่มีอยู่แล้ว เริ่มสถานะรอตรวจวิดีโอ แยกจากรอจัดหมวด ตรวจ properties/decode ทั้งไฟล์และให้ผู้ใช้ตรวจคลิปจริง ไม่เปิด `.blend` หรือ render ใหม่โดยอัตโนมัติ ไฟล์ 4K ที่ตรวจผ่านและอนุมัติแล้วจึงเป็นต้นทางสร้าง HD; HD เดิมที่พิสูจน์ lineage ไม่ได้ให้เก็บไว้และเสนอแปลงสำเนาใหม่ ส่วน HD-only ไม่ upscale แล้วอ้าง native 4K
+
+Category และ Title/Description/Keywords ตรวจยืนยันทีละ animation ใช้ภาพ/วิดีโอจริงและหลักฐาน ไม่เดาประวัติ scene/Reference/สิทธิ์จากชื่อไฟล์ เก็บต้นฉบับและสำเนาส่งออกตาม Title พร้อม metadata.md สำหรับกรอกเว็บ ไม่สร้าง CSV V01–V12 ยังเป็นแผน ไม่ได้ implement/ทดสอบ คำขอนี้ไม่ได้อนุญาตตรวจ/คัดลอก/แปลงไฟล์จริง ติดตั้ง เชื่อม MCP หรือเปิด Blender

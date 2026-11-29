@@ -167,3 +167,11 @@ Current upload policy (2026-11-29): the user uploads/submits manually in Adobe C
 ## Required Blender MCP boundary
 
 The user selected [MCP communication](blender-mcp.md) on 2026-11-29. It supersedes the direct Blender CLI transport proposal. Existing services still enforce filesystem/approval/state guards; specialists do not mutate Blender independently. The MCP adapter is not implemented and no server/add-on is selected/connected. Missing MCP blocks operations without automatic CLI/UI fallback. Existing subprocess code/tests are retained as historical implementation, not active permission or MCP acceptance. FFmpeg/FFprobe and Manual Upload remain unchanged.
+
+## Planned legacy intake boundary
+
+[Legacy Blender intake](legacy-blender-intake.md) is a pre-project inventory/classification proposal path, separate from new Template construction. Python services will own selected-path inventory, immutable copy/hash evidence and decisions; specialist Skills only propose classifications from actual inspected evidence. All `.blend` loading/inspection/diagnostic rendering uses the accepted MCP boundary on copies with embedded autoexec disabled. A legacy scene may be its own project without an invented Template origin; reusable-master promotion is a separate proposal. Unknown categories stay in intake until confirmed, preserving existing Project validation. This is a design extension, not an implemented importer, automatic migration or change to Skill routing.
+
+## Planned existing-render entry
+
+[Existing-render intake](existing-render-intake.md) is independent of scene construction: inspect and register finished-video evidence through future Python intake/review services, reuse media validation/conversion, and leave Blender unopened. Optional scene links carry provenance only. An import-specific review contract must integrate with current Scene/Delivery/Metadata dependencies without forged jobs or loosened normal production guards. Blender operations remain MCP-only if separately needed; FFmpeg/FFprobe do not need Blender MCP. HD consumes the validated encoded 4K source and final text is reviewed per animation. No runtime service/route is added by this plan.

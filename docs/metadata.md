@@ -79,3 +79,11 @@ For the Adobe profile select the most important relevant terms from Category/Mot
 ## Supplied Gemini material
 
 The user's supplied Gemini list is unapproved candidate source material, not an approved Master or verified buyer-search dataset. Its original wording and lists are preserved in [Gemini source record](keyword-source-gemini.md). The proposed 16-term assistant draft is likewise unapproved. Do not seed either directly into active packs. Additional visual-element/technical-property pack dimensions remain a proposal until confirmed; terms can remain unassigned candidates in the meantime.
+
+## Legacy scene classification and metadata
+
+For older Blender work follow [legacy intake and Category review](legacy-blender-intake.md). Unknown content can remain awaiting_category before project allocation; legacy filenames and a proposed Category are not factual evidence for Title/Keywords. Preserve original metadata/provenance as source data, mark missing history unknown and propose corrections as a new draft. Confirm Category separately, then derive final text from the actual validated video and review exact English Title/Description/Keywords one animation at a time. Category-only edits recheck affected metadata without moving files or rendering unchanged content. Confirmed 3D/VJ loop rules still require their evidence. Prepare copy-ready metadata.md for website entry; never generate CSV.
+
+## Metadata for already rendered videos
+
+Follow [existing-render intake](existing-render-intake.md) to review finished videos without rerendering. A legacy video can be inspected without its source `.blend`; unknown native/3D/rights/AI history must remain explicit rather than inferred from resolution or filename. Confirm Category from the actual video with Thai reasons, then review English Title/Description/Keywords one animation at a time (separate decisions may share one review packet). Same-content accepted 4K/HD share text, with separate measured properties and source-4K-to-HD bindings. Category/text-only edits do not render again. Final text/package export still requires valid media/rights/claim evidence; copy-ready metadata.md and manual website entry only, no CSV.
