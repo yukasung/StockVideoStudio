@@ -1,6 +1,6 @@
 ---
 name: stock-video-studio
-description: Coordinate StockVideoStudio requests through its guarded foundation CLI, including capability checks, configuration/catalog inspection, project/job status and explicitly authorized maintenance. Use as the primary entry point for StockVideoStudio animation operations; production executors are not implemented yet.
+description: Coordinate StockVideoStudio requests through its guarded foundation CLI, including concept/reference intake, capability checks, configuration/catalog inspection, project/job status and explicitly authorized maintenance. Use as the primary entry point for StockVideoStudio animation operations; production executors are not implemented yet.
 ---
 
 # StockVideoStudio
@@ -13,7 +13,7 @@ Invoke `python -B scripts/studio.py` with the selected interpreter. From another
 uv run --no-project --no-python-downloads --offline --python 3.12.15 python -B scripts/studio.py doctor
 ```
 
-The current capability is foundation operations only:
+Current capabilities include the foundation and Phase 2 concept/reference intake. Read [Phase 2 contracts](../../../docs/phase-2-concepts-references.md) for payloads, explicit migration and review procedures. The actual production reference remains waiting; capability tests do not authorize approving real content.
 
 | Intent | CLI route |
 | --- | --- |
@@ -28,6 +28,14 @@ The current capability is foundation operations only:
 | Explicitly create absent DB | `init` |
 | Explicitly create DB + workflow schema | `init --workflow --quiesced` |
 | Explicit maintenance upgrade | `workflow migrate --quiesced` |
+| Explicit schema-2→3 intake upgrade | `intake migrate --quiesced` |
+| Pre-project request | `request create --label <text>` / `request show <uuid>` / `request history <uuid>` |
+| Record concept proposal | `concept propose <request> --file <relative-json>` |
+| Inspect/confirm novelty or variant review | `concept binding <concept>` / `concept review <concept> --decision <proceed-or-rejected> --actor <alias> --reason <text> --binding <hash>` |
+| Save recipe-based prompt/handoff | `reference prompt <concept>` (optional `--provider <relative-json>`) |
+| Copy/import actual image | `reference import <prompt> --source <path> --provenance <relative-json>` (explicit external source needs `--allow-external-source`) |
+| Inspect/analyze reference | `reference inspect <candidate>` / `reference analyze <candidate> --file <relative-json>` |
+| Confirm/reject exact reviewed packet | `reference review <candidate> --decision <approved-or-rejected> --actor <alias> --reason <text> --binding <hash>` |
 | Inspect Git tracking/exclusions | `git-audit` |
 | Explicit local snapshot | `backup create --quiesced` (only use `--source-only` when DB omission is intended) |
 | Verify snapshot | `backup verify runtime/backups/<id>` |
@@ -37,8 +45,10 @@ Global `--workspace` and `--database` options precede the command. JSON success/
 
 Do not write ad-hoc Python/SQL to bypass a rejected guard, mark a job successful, fabricate a decision, clear a lock, replace occupied media or change the database schema. A running cancellation remains pending until the worker stops and acknowledges it. Resume can require inputs/approvals; do not auto-resume cancelled work or claim a process is dead from a timeout alone. The CLI deliberately does not expose claim/check/finish/approval fabrication to the operator surface.
 
-For requests to generate images/scenes, preview/render/convert videos, produce final metadata, promote Masters, upload or submit, explain which executor/review capability is absent. Do not create dummy files or simulate success. The remaining eight production Skills are planned, not installed specialists to invoke. Introduce them only in their approved phases, using [skill boundaries](../../../docs/architecture.md).
+For image requests, use the explicit Phase 2 provider handoff and import/review contracts; do not claim a prompt generated an image. For scene, preview/render/convert, final metadata, Master promotion, upload or submit requests, explain which executor/review capability is absent. Do not create dummy files or simulate success. Use [stock-video-director](../stock-video-director/SKILL.md) for concept proposals and [stock-video-reference-designer](../stock-video-reference-designer/SKILL.md) for prompt/analysis handoffs. Six later production Skills remain planned. Specialist proposals do not authorize reviews, claims or production. Introduce later Skills only in their approved phases, using [skill boundaries](../../../docs/architecture.md).
 
 Use [metadata/Master rules](../../../docs/metadata.md) when reviewing vocabulary: seeds and Gemini input are unapproved, candidates require actual-video relevance, Title/Description/Keywords require human review of exact English text/order. No automatic stock submission. Reference/source .blend inspection remains deferred before Phase 3; foundation work does not authorize it.
 
-Report the observed outcome, blocked prerequisite and next permitted action in the user's language. Never echo secrets, claim tokens or raw audit payloads. Backup requires stopped external writers, even with --quiesced. Full mode requires an existing DB; never substitute source-only silently. Restore only to a fresh ignored recovery workspace, preserve partial attempts, report the recovery-review record and never automatically resume jobs. Local snapshots are not offsite protection. No global/plugin Skill changes, production cleanup, package installation, Git commit/push, unattended resume or Phase 2 work is implied by using this Skill.
+Report the observed outcome, blocked prerequisite and next permitted action in the user's language. Never echo secrets, claim tokens or raw audit payloads. Backup requires stopped external writers, even with --quiesced. Full mode requires an existing DB; never substitute source-only silently. Restore only to a fresh ignored recovery workspace, preserve partial attempts, report the recovery-review record and never automatically resume jobs. Local snapshots are not offsite protection. No global/plugin Skill changes, production cleanup, package installation, Git commit/push, unattended resume or Phase 3 work is implied by using this Skill.
+
+Concept/reference review commands record trusted local human decisions; never invoke them merely because implementation or tests were authorized. Show the actual image/evidence and exact binding first. Missing, rejected, stale, unsupported or unresolved references remain blocked, even if a caller supplied old foundation approval rows. Schema 1/2 remains backward compatible for historical foundation operations; Phase 2 and future Blender executors require schema 3 intake verification.

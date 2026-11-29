@@ -88,3 +88,7 @@ Reference confirmation may be combined with the consolidated plan review. New co
 New-script authorization precedes authoring, review and testing on a scene copy. Artistic exceptions cannot waive technical failures. Actual .blend inspection is deferred until before Phase 3; no source execution or migration occurs in this documentation task.
 
 Generic metadata has its own human approval gate as specified in [metadata](metadata.md). Missing/unknown platform eligibility does not block generic drafting, but always blocks platform-ready preparation. Known false factual claims block metadata export. A metadata-only revision never triggers rendering. Library changes generate reviewable impact reports; never silently update project copies/text.
+
+## Phase 2 implementation status
+
+[Concept/Reference intake](phase-2-concepts-references.md) implements pre-project concept versions, exact reservations/structured similarity, persisted provider waiting/handoff, copied reference attempts, analysis and hash-bound human review in schema 3. Actual production Reference remains waiting under user-selected capability-only acceptance. reference_verified does not execute a scene or authorize Phase 3. Existing foundation register/scene guards recheck selected intake evidence.

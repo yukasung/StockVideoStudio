@@ -1,6 +1,6 @@
 # Architecture
 
-Status: modular monolith design. Foundation modules, CLI, entry Skill and backup/Git policy are implemented through Phase 1.8; production components below remain planned. See [acceptance](phase-1-acceptance.md).
+Status: modular monolith design. Foundation modules, CLI, entry Skill and backup/Git policy are implemented through Phase 1.8, with Phase 2 concept/reference intake added; production components below remain planned. See [acceptance](phase-1-acceptance.md).
 
 ## Execution model
 
@@ -30,7 +30,7 @@ All modules will live within `src/stock_video_studio/`; use functions/classes in
 | cli / application | Validated commands, orchestration, stage prerequisites, state transitions | Creative provider-specific implementation |
 | workspace / config | Root resolution, containment, unique allocation, validated config/catalog loading | Asset deletion or silent fallbacks |
 | projects / repository | Manifests, artifacts, SQLite transactions, events, approvals, history queries | Rendering decisions |
-| concepts / references | Similarity evidence, provider contracts, provenance, feasibility records | Rendering unverified references |
+| intake / reference_image | Concept reservations/similarity, recipe handoff, bounded PNG decode, provenance and human reference review | Provider network calls, automatic approval or rendering unverified references |
 | templates / blender | Template compatibility, immutable copy, scene parameters, Blender subprocesses | Modifying a master or accepting embedded scripts blindly |
 | validation | Deterministic measurements and structured human judgments | Approving its own subjective failures |
 | media | Encoding, probing, full decode, HD conversion, filenames | Replacing source videos |
@@ -42,7 +42,7 @@ All modules will live within `src/stock_video_studio/`; use functions/classes in
 
 ## Skill contracts
 
-Future locations are `.agents/skills/<name>/SKILL.md`. Keep project-only behavior here; reuse installed capabilities instead of copying provider code. Skill routing does not bypass file guards, reference gates, or approval requirements.
+Locations are `.agents/skills/<name>/SKILL.md`; the entry, director and reference-designer Skills are implemented, with six later production specialists still planned. Keep project-only behavior here; reuse installed capabilities instead of copying provider code. Skill routing does not bypass file guards, reference gates, or approval requirements.
 
 | Skill | Trigger / responsibility | Inputs → outputs | Boundary |
 | --- | --- | --- | --- |

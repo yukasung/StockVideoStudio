@@ -111,11 +111,14 @@ class Repository:
 
     def _validate_schema(self):
         schema_version = self.db.execute('PRAGMA user_version').fetchone()[0]
-        require(schema_version in (1, 2), 'Unsupported database schema; no automatic migration.')
+        require(schema_version in (1, 2, 3), 'Unsupported database schema; no automatic migration.')
         expected = [(1, SCHEMA_HASH)]
-        if schema_version == 2:
+        if schema_version >= 2:
             from .workflow_schema import WORKFLOW_HASH
             expected.append((2, WORKFLOW_HASH))
+        if schema_version == 3:
+            from .intake_schema import INTAKE_HASH
+            expected.append((3, INTAKE_HASH))
         rows = self.db.execute('SELECT version,checksum FROM schema_migrations ORDER BY version').fetchall()
         require([(r[0], r[1]) for r in rows] == expected, 'Migration checksum/history mismatch.')
         require(self.db.execute('PRAGMA foreign_key_check').fetchall() == [], 'Database foreign-key failure.')
@@ -172,6 +175,11 @@ class Repository:
             self._verify_bindings(bindings, ('concept', 'reference') if gate == 'reference'
                                   else ('concept', 'reference', 'plan'))
             records.append(bindings)
+        if self.db.execute('PRAGMA user_version').fetchone()[0] == 3:
+            from .intake import Intake
+            verified = Intake(self).production_bindings(request_id)
+            require(all(records[0][key] == verified[key] for key in ('concept','reference')),
+                    'Project evidence differs from selected verified intake.')
         require(all(records[0][key] == records[1][key] for key in ('concept', 'reference')),
                 'Reference and plan confirmations bind different inputs.')
 
@@ -334,7 +342,7 @@ class Repository:
                       'creation_plan_approval_id': project['plan_approval'],
                       'artifacts': [{**dict(row), 'file_status': self.artifact_status(row['id'])} for row in rows], 'selections': [dict(row) for row in selections],
                       'production_validation': 'not_performed'}
-            if self.db.execute('PRAGMA user_version').fetchone()[0] == 2:
+            if self.db.execute('PRAGMA user_version').fetchone()[0] >= 2:
                 jobs=self.db.execute('''SELECT id,origin_revision,effective_revision,stage,scope_kind,scope_id,
                                     input_key,status,cancel_requested,wait_reason,attempt,lease_until
                                     FROM workflow_jobs WHERE project_id=? ORDER BY created_at,id''',

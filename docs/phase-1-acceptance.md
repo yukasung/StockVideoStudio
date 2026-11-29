@@ -52,3 +52,7 @@ Only macOS arm64 has executed evidence. Windows/Linux compatibility is designed 
 Local snapshots share the source disk. Offsite copies, retention cleanup, encryption/transport, hostile-process defenses, production-scale disk/time budgets and a full disaster drill are not implemented/certified. Restore review is an advisory operator handoff, not a newly authenticated gate; verify successful completion and host/process/toolchain state before explicitly resuming work through existing guards. No recovery action authorizes publication or changes past approvals.
 
 Phase 1 is complete for current-host foundation review with these explicit limitations. Stop here. Phase 2, package installation, production rendering and Git commit/push need their own user instructions.
+
+## Subsequent authorized work
+
+This report retains the observed Phase 1 baseline. The later user-authorized [Phase 2 capability-only acceptance](phase-2-acceptance.md) covers Concept/Reference intake, with actual production Reference waiting and Phase 3 unstarted.

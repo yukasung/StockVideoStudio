@@ -12,6 +12,8 @@ from .catalogs import Catalog, DIMENSIONS, load_keyword_seed
 from .configuration import ContractError, load_config, require
 from .environment import inspect
 from .git_policy import audit as audit_git
+from .intake import Intake
+from .configuration import decode_json
 from .projects import uid
 from .repository import Repository
 from .workflow import Workflow
@@ -63,6 +65,31 @@ def parser():
     create.add_argument('--source-only',action='store_true');create.add_argument('--id',dest='backup_id')
     verify=backup.add_parser('verify');verify.add_argument('snapshot')
     restore=backup.add_parser('restore');restore.add_argument('snapshot');restore.add_argument('--destination',required=True)
+    intake=sub.add_parser('intake').add_subparsers(dest='action',required=True,parser_class=Parser)
+    intake.add_parser('migrate').add_argument('--quiesced',action='store_true')
+    request=sub.add_parser('request').add_subparsers(dest='action',required=True,parser_class=Parser)
+    request.add_parser('create').add_argument('--label',required=True)
+    request.add_parser('show').add_argument('request_id')
+    history=request.add_parser('history');history.add_argument('request_id');history.add_argument('--limit',type=int,default=20)
+    concept=sub.add_parser('concept').add_subparsers(dest='action',required=True,parser_class=Parser)
+    proposal=concept.add_parser('propose');proposal.add_argument('request_id');proposal.add_argument('--file',required=True)
+    proposal.add_argument('--source-concept');proposal.add_argument('--changes',nargs='+',default=[])
+    proposal.add_argument('--major-composition',action='store_true')
+    concept.add_parser('binding').add_argument('concept_id')
+    review=concept.add_parser('review');review.add_argument('concept_id')
+    review.add_argument('--decision',choices=('proceed','rejected'),required=True)
+    for name in ('actor','reason','binding'):review.add_argument('--'+name,required=True)
+    reference=sub.add_parser('reference').add_subparsers(dest='action',required=True,parser_class=Parser)
+    prompt=reference.add_parser('prompt');prompt.add_argument('concept_id');prompt.add_argument('--provider')
+    imported=reference.add_parser('import');imported.add_argument('prompt_id')
+    imported.add_argument('--source',required=True);imported.add_argument('--provenance',required=True)
+    imported.add_argument('--allow-external-source',action='store_true')
+    analysis=reference.add_parser('analyze');analysis.add_argument('candidate_id');analysis.add_argument('--file',required=True)
+    reference.add_parser('binding').add_argument('candidate_id')
+    reference.add_parser('inspect').add_argument('candidate_id')
+    review=reference.add_parser('review');review.add_argument('candidate_id')
+    review.add_argument('--decision',choices=('approved','rejected'),required=True)
+    for name in ('actor','reason','binding'):review.add_argument('--'+name,required=True)
     return p
 
 
@@ -137,6 +164,40 @@ def dispatch(args):
         with Repository(ws,args.database) as repo:
             backup=Workflow.install(repo,quiesced=True)
             return {'schema_version':2,'migration_backup':backup},0
+    if args.command in ('intake','request','concept','reference'):
+        readonly=(args.command=='request' and args.action in ('show','history')) or args.action in ('binding','inspect')
+        with Repository(ws,args.database,read_only=readonly) as repo:
+            if args.command=='intake':return {'snapshot':Intake.install(repo,quiesced=args.quiesced),'schema_version':3},0
+            intake=Intake(repo)
+            load=lambda relative:decode_json(ws.read_bytes(relative))
+            if args.command=='request':
+                if args.action=='create':return {'request_id':repo.create_request(args.label),'state':'requested'},0
+                if args.action=='history':return {'events':intake.history(args.request_id,limit=args.limit)},0
+                return intake.status(args.request_id),0
+            if args.command=='concept':
+                if args.action=='propose':
+                    concept=intake.propose(args.request_id,load(args.file),source_concept_id=args.source_concept,
+                                           changes=args.changes,major_composition=args.major_composition)
+                    return {'concept_id':concept,**intake.status(args.request_id)},0
+                if args.action=='binding':return {'binding':intake.concept_binding(args.concept_id)},0
+                intake.decide_concept(args.concept_id,actor=args.actor,decision=args.decision,
+                                      reason=args.reason,confirmed_binding=args.binding)
+                return {'concept_id':args.concept_id,'decision':args.decision},0
+            if args.action=='inspect':return intake.inspect_reference(args.candidate_id),0
+            if args.action=='prompt':
+                prompt=intake.save_prompt(args.concept_id,provider=load(args.provider) if args.provider else None)
+                return {'prompt_id':prompt,'automatic_generation':False},0
+            if args.action=='import':
+                candidate=intake.import_reference(args.prompt_id,args.source,load(args.provenance),
+                                                  allow_external=args.allow_external_source)
+                properties=decode_json(intake._candidate(candidate)['properties'])
+                return {'candidate_id':candidate,'properties':properties,'verified':False},0
+            if args.action=='analyze':
+                return {'analysis_id':intake.analyze(args.candidate_id,load(args.file))},0
+            if args.action=='binding':return {'binding':intake.review_binding(args.candidate_id)},0
+            review=intake.review_reference(args.candidate_id,actor=args.actor,decision=args.decision,
+                                           reason=args.reason,confirmed_binding=args.binding)
+            return {'review_id':review,'decision':args.decision,'production_allowed':False},0
     readonly=(args.command in ('status','history') or
               (args.command=='jobs' and args.action=='show') or
               (args.command=='manifest' and args.action=='status'))

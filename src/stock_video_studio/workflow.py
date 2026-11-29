@@ -51,7 +51,7 @@ class Workflow:
         self.repo = repository
         self.db = repository.db
         self.clock = clock
-        require(self.db.execute('PRAGMA user_version').fetchone()[0] == 2,
+        require(self.db.execute('PRAGMA user_version').fetchone()[0] in (2, 3),
                 'Explicit workflow installation/migration is required.')
         repository._validate_schema()
 
@@ -126,6 +126,13 @@ class Workflow:
                      'scope': self._scope_signature(snapshot, stage, scope_id), 'specification': spec}))
 
     def _verify_inputs(self, job, *, historical=False):
+        if self.db.execute('PRAGMA user_version').fetchone()[0] == 3 and job['stage']=='scene':
+            from .intake import Intake
+            request=self.db.execute('SELECT request_id FROM projects WHERE id=?',(job['project_id'],)).fetchone()[0]
+            verified=Intake(self.repo).production_bindings(request)
+            supplied=decode_json(job['specification'])['inputs']
+            require(all(supplied[key]==verified[key] for key in ('concept','reference')),
+                    'Scene inputs differ from verified intake.')
         spec = decode_json(job['specification'])
         snapshot = (self.repo.snapshot(job['project_id'],job['effective_revision'])
                     if historical else self._snapshot(job))

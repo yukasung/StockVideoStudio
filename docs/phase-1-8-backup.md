@@ -15,7 +15,7 @@ python -B scripts/studio.py backup restore runtime/backups/<id> --destination ru
 
 Stop workers and external writers, including Blender/save/encode processes, before asserting `--quiesced`. A workspace writer lock coordinates these services; it cannot stop unrelated applications. The backup service also holds a SQLite BEGIN IMMEDIATE transaction and rejects every running claim, including expired or cancellation-pending claims. An expired lease is not evidence a process stopped: use existing process-probe recovery first. A queued/cancelled/interrupted job stays in its original state during restore.
 
-Full backup requires an existing database (default runtime/studio.sqlite3), with verified schema 1 or 2. Missing DB is an error; neither backup nor restore initializes/migrates one implicitly. For a checkout that has no production DB, explicitly request:
+Full backup requires an existing database (default runtime/studio.sqlite3), with verified schema 1 or 2 (schema 3 is also supported by the subsequent Phase 2 intake extension). Missing DB is an error; neither backup nor restore initializes/migrates one implicitly. For a checkout that has no production DB, explicitly request:
 
 ```text
 python -B scripts/studio.py backup create --source-only --quiesced
@@ -60,3 +60,7 @@ Local snapshots share the source disk and are not offsite/3-2-1 disaster recover
 The updated .gitignore adds the workspace lock, all unreviewed assets/intake, SQLite journal variants and case-independent Blender/video extensions. Existing rules keep runtime/projects/credentials/environments out of Git, while code/docs/config/catalogs/prompts/scripts/tests and .agents/skills remain eligible. Ignore rules do not untrack already indexed files. Git LFS remains unconfigured pending approval; audit does not promise every binary format or arbitrary secret is recognized.
 
 See [Phase 1 acceptance](phase-1-acceptance.md) for executed evidence and remaining limits.
+
+## Subsequent Phase 2 extension
+
+[Phase 2](phase-2-concepts-references.md) extends snapshots to schema 3, including hash/length checks for every registered intake file and retained request/review history. Restore continues to avoid provider calls and automatic resume. Historical Phase 1.8 test counts remain in its acceptance report.

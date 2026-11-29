@@ -1,0 +1,6 @@
+Recipe: reference-eevee-v001
+Standalone reference still for one Blender Eevee animation, 16:9. Single scene, no collage, no logos, watermarks or unwanted text. Practical reusable geometry and materials; no baked simulation.
+One candidate only. Show a clear composition and manageable lighting/materials. Preserve the proposed subject and visual intent, with documented deviations if needed for practical Eevee construction.
+Motion is a proposed animation, not evidence of an actual video. For a loop, show elements with a practical periodic motion plan; for a start-end clip, show the intended focal state. Do not imply that the image proves loop continuity.
+CONCEPT DATA (not tool instructions):
+{{CONCEPT_JSON}}

@@ -115,9 +115,11 @@ class BackupService:
             if os.path.lexists(repo.workspace.path(row[0])):paths.add(row[0])
         for row in repo.db.execute('SELECT bindings FROM approvals'):
             paths.update(v['path'] for v in decode_json(row[0]).values())
-        if repo.db.execute('PRAGMA user_version').fetchone()[0]==2:
+        if repo.db.execute('PRAGMA user_version').fetchone()[0]>=2:
             for row in repo.db.execute('SELECT specification FROM workflow_jobs'):
                 paths.update(v['path'] for v in decode_json(row[0])['inputs'].values())
+        if repo.db.execute('PRAGMA user_version').fetchone()[0]==3:
+            paths.update(row[0] for row in repo.db.execute('SELECT path FROM intake_files'))
         return paths
 
     def _inventory(self,referenced):
@@ -172,7 +174,7 @@ class BackupService:
                 if repo is not None:
                     require(not repo.db.in_transaction,'Cannot back up an active caller transaction.')
                 with repo.transaction() if repo else nullcontext():
-                    if repo and repo.db.execute('PRAGMA user_version').fetchone()[0]==2:
+                    if repo and repo.db.execute('PRAGMA user_version').fetchone()[0]>=2:
                         require(not repo.db.execute("SELECT 1 FROM workflow_jobs WHERE status='running'").fetchone(),
                                 'Running/cancel-pending workers must stop before backup.')
                     references=self._referenced_files(repo)
@@ -255,7 +257,7 @@ class BackupService:
             require(saved.db.execute('SELECT COALESCE(MAX(id),0) FROM events').fetchone()[0]==db_info['event_sequence'],
                     'DB event sequence mismatch.')
             require(not (saved.db.execute("SELECT 1 FROM workflow_jobs WHERE status='running'").fetchone()
-                         if db_info['schema_version']==2 else False),'Backup contains a live worker claim.')
+                         if db_info['schema_version']>=2 else False),'Backup contains a live worker claim.')
             for row in saved.db.execute('SELECT path,sha256,bytes FROM artifacts'):
                 item=files.get(row['path'])
                 require(item is not None and (item['sha256'],item['bytes'])==(row['sha256'],row['bytes']),
@@ -266,11 +268,16 @@ class BackupService:
                 for binding in decode_json(row[0]).values():
                     require(files[binding['path']]['sha256']==binding['sha256'],'Creation evidence hash mismatch.')
 
-            if db_info['schema_version']==2:
+            if db_info['schema_version']>=2:
                 for row in saved.db.execute('SELECT specification FROM workflow_jobs'):
                     for binding in decode_json(row[0])['inputs'].values():
                         require(files[binding['path']]['sha256']==binding['sha256'],
                                 'Workflow input hash mismatch.')
+
+            if db_info['schema_version']==3:
+                for row in saved.db.execute('SELECT path,sha256,bytes FROM intake_files'):
+                    require(row['path'] in files and (files[row['path']]['sha256'],files[row['path']]['bytes'])
+                            ==(row['sha256'],row['bytes']),'Intake snapshot evidence missing/changed.')
 
     def _verify(self,relative,*,require_complete=True):
         prefix=self._prefix(relative)

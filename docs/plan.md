@@ -16,7 +16,7 @@ Status: approval proposal. Phase 0 is complete only when its document checks pas
 
 ## Phase 1 — workspace and durable foundation
 
-The ordered implementation backlog is [Phase 1 steps 1.1–1.8](phase-1.md). It includes the interview contracts for scoped revisions/presentations, versioned libraries and Master Keyword review. Steps 1.1–1.8 are implemented under explicit authorization; see [Phase 1 acceptance](phase-1-acceptance.md). Phase 2 remains unstarted.
+The ordered implementation backlog is [Phase 1 steps 1.1–1.8](phase-1.md). It includes the interview contracts for scoped revisions/presentations, versioned libraries and Master Keyword review. Steps 1.1–1.8 are implemented under explicit authorization; see [Phase 1 acceptance](phase-1-acceptance.md). Phase 2 subsequently received explicit capability-only authorization; see its implementation/acceptance reports.
 
 - **Objective:** Establish safe deterministic local operations before creative production.
 - **Scope:** Root/path guards, JSON config/catalog contracts, CLI/service entry, SQLite migrations/events/jobs, manifest projection, artifact registration, doctor, backup prototype and Git policy. No Blender production.
@@ -29,6 +29,8 @@ The ordered implementation backlog is [Phase 1 steps 1.1–1.8](phase-1.md). It 
 - **Exit criteria:** Containment, no-clobber, DB migration/restore and state guards pass on current host; supported/tested OS matrix recorded.
 
 ## Phase 2 — concepts and verified references
+
+Implemented under explicit authorization; the user selected capability-only acceptance with fixtures and actual production Reference still waiting. See [contracts](phase-2-concepts-references.md) and [acceptance](phase-2-acceptance.md). Phase 3 remains unstarted.
 
 - **Objective:** Produce original, reproducible concepts with a verified practical reference before Blender.
 - **Scope:** Director and reference-designer skills, exact/structured similarity checks, prompt recipes, manual import, optional interactive provider adapter, provenance, reference review gate. API/ComfyUI contract defined; concrete integrations only when configured and authorized.

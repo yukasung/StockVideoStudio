@@ -1,6 +1,6 @@
 # Data model and artifact contracts
 
-Status: logical persistence design; Phase 1.4 now implements pure hierarchy/impact contracts described in [implementation report](phase-1-4-projects.md). Phase 1.5 now implements the foundation SQLite/artifact repository and a committed project.json projection; see [repository report](phase-1-5-repository.md). Phase 1.6 adds an explicit backed-up workflow schema-2 migration, bound decisions/checks and job leases/impacts; see [workflow report](phase-1-6-workflow.md). Production execution and Phase 1.7 remain deferred. Phase 0 created no production data.
+Status: logical persistence design; Phase 1.4 now implements pure hierarchy/impact contracts described in [implementation report](phase-1-4-projects.md). Phase 1.5 now implements the foundation SQLite/artifact repository and a committed project.json projection; see [repository report](phase-1-5-repository.md). Phase 1.6 adds an explicit backed-up workflow schema-2 migration, bound decisions/checks and job leases/impacts; see [workflow report](phase-1-6-workflow.md). Phase 1.7 CLI and Phase 1.8 local backup/restore are implemented. Phase 2 adds explicitly migrated schema-3 pre-project intake; see [Concept/Reference contracts](phase-2-concepts-references.md). Production execution remains deferred. Phase 0 created no production data.
 
 ## Sources of truth
 
@@ -86,3 +86,7 @@ Allocate paths with exclusive creation; database constraints alone do not protec
 If the process dies before the database commit, the orphan file remains preserved and unselected. Reconciliation can adopt it only after matching stage key and revalidation. If commit succeeds but manifest update fails, regenerate the manifest from committed events. Unknown files remain untouched and reported. If the database is lost, restore a verified snapshot first; manifest-based reconstruction creates recovery-review records and revalidates artifacts. It never recreates approvals or assumes an upload failed/succeeded.
 
 Use SQLite on a local filesystem. WAL may be enabled after tests establish it works with the host setup; no live database in cloud-synced/network folders. Back up with a consistent SQLite snapshot, not a main-file-only live copy. Restore procedure and retention proposals are in roadmap.md.
+
+## Implemented Phase 2 pre-project records
+
+Schema 3 reuses foundation requests, and adds concepts/signature reservations, concept_decisions, reference_prompts, reference_candidates, reference_analyses, reference_reviews, reference_selections, intake_files and intake_events. These are the implemented counterparts of the logical pre-project entities above; no duplicate production_requests authority is created. Current request state is derived from immutable records/current concept and selected-reference pointer. All files are hash-registered under runtime/intake before project allocation. See the Phase 2 report for exact contracts and trusted-local review limitations.
