@@ -62,6 +62,8 @@ Implemented under user authorization: [Phase 1.4 report](phase-1-4-projects.md).
 
 ## 1.5 — SQLite, artifacts and manifest projections
 
+Implemented under user authorization; see [Phase 1.5 report](phase-1-5-repository.md). Explicit SQLite creation, transactional snapshot/artifact registration and recoverable manifest publication. Suite: 101 discovered, 100 passed, Windows junction test skipped. Phase 1.6 remains unstarted.
+
 - **Objective:** SQLite, artifacts and manifest projections.
 - **Scope:** Migration baseline, requests/projects, revisions, artifacts/selections, jobs/events and approvals needed for current features; complete future entities only when exercised.
 - **Dependencies:** 1.4

@@ -1,6 +1,6 @@
 # Data model and artifact contracts
 
-Status: logical persistence design; Phase 1.4 now implements pure hierarchy/impact contracts described in [implementation report](phase-1-4-projects.md). No SQL/database repository or production manifest is implemented; Phase 1.5 remains unstarted. Phase 0 created no production data.
+Status: logical persistence design; Phase 1.4 now implements pure hierarchy/impact contracts described in [implementation report](phase-1-4-projects.md). Phase 1.5 now implements the foundation SQLite/artifact repository and a committed project.json projection; see [repository report](phase-1-5-repository.md). Full production-stage fields/state engine remain deferred and Phase 1.6 is unstarted. Phase 0 created no production data.
 
 ## Sources of truth
 
