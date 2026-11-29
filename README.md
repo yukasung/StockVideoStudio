@@ -4,13 +4,14 @@ Planning and specification. Phase 0 prepared 2026-11-28; accepted interview upda
 
 StockVideoStudio will turn short natural-language requests into original, reviewed stock animation projects using Codex Skills, deterministic Python automation, Blender Eevee, FFmpeg/FFprobe, and SQLite. All working production assets stay inside one portable workspace. There is no web application in the initial MVP.
 
-**Status:** production system remains specification-only. A standalone portable environment setup helper is implemented and tested on macOS; Windows/Linux await verification. Phase 1.2 workspace/file-protection services are implemented and tested on macOS; Phase 1.3 configuration/catalog/Keyword review services are implemented; Phase 1.4 remains unstarted. No packages, skills, templates, images, videos, runtime databases, or production projects were created in Phase 0.
+**Status:** production system remains specification-only. A standalone portable environment setup helper is implemented and tested on macOS; Windows/Linux await verification. Phase 1.2 workspace/file-protection services are implemented and tested on macOS; Phase 1.3 configuration/catalog/Keyword review services are implemented; Phase 1.4 pure project hierarchy/impact contracts are implemented; Phase 1.5 remains unstarted. No packages, skills, templates, images, videos, runtime databases, or production projects were created in Phase 0.
 
 ## Read the specification
 
 | Document | Purpose |
 | --- | --- |
 | [Interview decisions](docs/interview-decisions.md) | Complete accepted interview summary and deferred choices |
+| [Phase 1.4 models](docs/phase-1-4-projects.md) | Immutable project hierarchy, native output limits and scoped impact rules |
 | [Phase 1.3 catalogs](docs/phase-1-3-catalogs.md) | Configuration, independent catalogs and immutable source/draft/approved keyword packs |
 | [Phase 1.2 workspace](docs/phase-1-2-workspace.md) | Workspace service, immutable writes, managed summaries and test evidence |
 | [Portable setup](docs/setup.md) | Shared offline environment checker/setup for Windows, macOS and Linux; macOS verified so far |

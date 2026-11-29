@@ -48,6 +48,8 @@ Implemented under user authorization; see [Phase 1.3 report](phase-1-3-catalogs.
 
 ## 1.4 — Project, revision and presentation identities
 
+Implemented under user authorization: [Phase 1.4 report](phase-1-4-projects.md). Pure immutable hierarchy and deterministic impact reports; no DB/persistence/state mutations. Suite: 74 discovered, 73 passed, 1 Windows junction test skipped. Phase 1.5 remains unstarted.
+
 - **Objective:** Project, revision and presentation identities.
 - **Scope:** Define project/collection/source links, reviewable revisions, one-shot MVP, presentation/aspect and output identities plus scope dependencies.
 - **Dependencies:** 1.3
