@@ -3,6 +3,11 @@ name: stock-video-publisher
 description: Prepare StockVideoStudio video files and approved copy-ready metadata for the user's one-file-at-a-time manual website upload, and record human-reported outcomes. No CSV, automated upload or submission.
 ---
 
+## Project routing
+
+Read the [Skill routing map](../../../docs/skill-routing.md). `stock-video-studio` remains the only entry point; this core Skill retains its existing responsibility and approval boundaries. Select one primary technical reference for each needed concern. Consult secondary references only for a named gap/comparison; style references are conditional and reserve references are outside the default MVP route. No auxiliary Skill claims jobs or creates approvals. MCP-only and Manual Upload through the website one file at a time, **no CSV**, remain mandatory.
+
+
 # Stock video publisher
 
 Enter through stock-video-studio. Read [local metadata preparation](../../../docs/phase-6-metadata-preparation.md) and [manual upload contracts](../../../docs/phase-8-adobe-upload.md). The user chose to upload manually. Do not use SFTP, configure accounts/credentials, install an upload client, invoke a transport or upload through browser automation. Historical transport code is retained but retired.

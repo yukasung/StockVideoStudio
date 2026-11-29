@@ -1,15 +1,22 @@
 ---
 name: arjun988-blender-director
-description: Use when starting any Blender asset task, planning a production pipeline, coordinating multiple disciplines, or matching a reference photo/concept art. Invoke for game-ready assets, hard surface, environment, character, creature, export, or any multi-skill Blender workflow.
+description: StockVideoStudio reference-only advisor for alternative pipeline review. Consult for a specific technical question; stock-video-studio remains the only entry point. No CLI fallback, queue ownership or independent execution.
 license: MIT
 metadata:
   author: https://github.com/arjun988
   version: "1.0.0"
   domain: blender
-  role: orchestrator
-  triggers: Blender, 3D asset, game-ready, pipeline, workflow, plan, coordinate, technical artist
+  role: advisor
+  triggers: secondary pipeline review, explicit workflow comparison
   related-skills: arjun988-blender-modeler, arjun988-hard-surface, arjun988-prop-artist, arjun988-vehicle-artist, arjun988-environment-artist, arjun988-character-artist, arjun988-asset-optimization, arjun988-export-pipeline, arjun988-qa-review
 ---
+
+## StockVideoStudio routing priority
+
+Reference-only advisor. This Skill is not a first entry point, coordinator or queue runner. Its upstream routing/execution recipes do not determine project routing; consult only for a specific question or comparison. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

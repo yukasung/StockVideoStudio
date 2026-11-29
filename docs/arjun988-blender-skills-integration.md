@@ -121,3 +121,7 @@ The trusted Codex skill-installer downloaded the pinned Skill directories into i
 ## Installation verification
 
 Verified 364 installed files against recorded hashes, 94 matching namespaced directory/frontmatter names and unique frontmatter keys, local boundaries and Markdown links (none broken). All 143 previously installed EL4CTEO files retain their recorded hashes. The project now contains 131 SKILL.md entries. Git whitespace and exclusion audit passed. Checks are static only: no Blender/MCP/API compatibility or production execution is claimed. Upstream references to reference-image-match identify shared workflow documentation, not an additional installed Skill.
+
+## Local routing update
+
+Read [Skill routing priorities](skill-routing.md) for primary/secondary/style/reserve assignments. All 94 aliases remain. The local arjun988 director is reference-only with metadata.role=advisor and narrow comparison triggers. Secondary technical Skills defer to their named primary; styles are conditional and game/character/simulation references are outside default MVP routing. Installed hashes reflect these authorized description/routing changes; upstream source/archive hashes and licenses remain unchanged. No Blender operation, installation or global/plugin changes are performed. Manual website upload is one file at a time without CSV.

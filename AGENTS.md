@@ -65,3 +65,7 @@ Read docs/batch-template-production.md for the latest operator workflow and plan
 ## Manual website upload without CSV
 
 Latest user workflow: prepare video files and approved copy-ready English Title/Description/Keywords in metadata.md, mapped to exact filenames/hashes. The user uploads and fills website fields one file at a time. Do not generate CSV or invoke upload csv. Preserve historical CSV code/files/tests; this preference does not authorize code deletion or a new migration. Per-animation metadata review, MCP-only, 4K-to-HD lineage and Manual Upload remain unchanged.
+
+## Skill routing priorities
+
+Read docs/skill-routing.md and its complete inventory docs/skill-routing.json. Keep nine core owners and stock-video-studio as the sole entry point. Select one primary technical reference per concern; secondary references only for a named gap/comparison. Style references are conditional; reserve/reference-only libraries do not become orchestrators or queue workers. All 131 Skills are retained. Local descriptions/routing boundaries take precedence over upstream "use first" or automatic execution recipes. MCP-only and manual website upload one file at a time without CSV remain mandatory.

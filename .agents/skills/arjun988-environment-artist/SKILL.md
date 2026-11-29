@@ -1,6 +1,6 @@
 ---
 name: arjun988-environment-artist
-description: AAA environment art for modular kits, buildings, terrain, vegetation, architecture, and scene composition. Use for game-optimized environments, storytelling through space, and modular asset pipelines in Blender via MCP.
+description: StockVideoStudio secondary reference for environment artist. Prefer blender-environment-kits; consult this Skill for a specific uncovered detail or requested comparison, not a duplicate workflow.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: environment, modular kit, building, terrain, vegetation, architecture, interior, exterior, level art, scene composition
   related-skills: arjun988-geometry-nodes, arjun988-procedural-modeling, arjun988-materials, arjun988-lighting
 ---
+
+## StockVideoStudio routing priority
+
+Secondary technical reference. Prefer [blender-environment-kits](../blender-environment-kits/SKILL.md); consult this Skill only for a specific gap or requested comparison. Keep decisions with `blender-director`. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

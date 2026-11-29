@@ -1,6 +1,6 @@
 ---
 name: arjun988-prop-artist
-description: Everyday and hero prop modeling for furniture, tools, household objects, kitbash parts, and readable game props. Use when hard-surface is too sci-fi/mechanical and the asset is a grounded prop.
+description: StockVideoStudio secondary reference for prop artist. Prefer blender-hardsurface-modeling; consult this Skill for a specific uncovered detail or requested comparison, not a duplicate workflow.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: prop, props, furniture, chair, table, bottle, tool, kitbash, household, everyday object, hero prop, set prop
   related-skills: arjun988-blender-modeler, arjun988-hard-surface, arjun988-materials, arjun988-uv-workflow, arjun988-asset-optimization, arjun988-set-dressing
 ---
+
+## StockVideoStudio routing priority
+
+Secondary technical reference. Prefer [blender-hardsurface-modeling](../blender-hardsurface-modeling/SKILL.md); consult this Skill only for a specific gap or requested comparison. Keep decisions with `blender-director`. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

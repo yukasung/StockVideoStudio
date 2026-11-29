@@ -1,11 +1,18 @@
 ---
 name: blender-hardsurface-modeling
-description: Hard-surface and prop modeling in Blender 5.3 - blockout-to-detail flow, non-destructive modifier stacks (Mirror, Boolean Exact/Manifold, Bevel, Weighted Normal, Smooth by Angle), mid-poly vs subdivision vs high-to-low workflows, shading/custom normals, cylinder segment budgets, edge attributes from Python. Use for weapons, vehicles, props, architecture, mechanical parts.
+description: StockVideoStudio primary technical reference for hard-surface geometry and modifiers. Consult through blender-director under stock-video-studio; MCP-only proposals, not independent execution.
 license: MIT
 metadata:
   author: blender-agent-skills
   version: "1.2.0"
 ---
+
+## StockVideoStudio routing priority
+
+Primary technical reference for **Hard-surface geometry and modifiers**, coordinated by `blender-director`. Load only for this concern; other techniques use their own primary. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream execution recipes)
 

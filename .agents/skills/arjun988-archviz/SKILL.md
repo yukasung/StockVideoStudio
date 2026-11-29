@@ -1,6 +1,6 @@
 ---
 name: arjun988-archviz
-description: Architectural visualization in Blender for interiors/exteriors with real-world scale, camera composition, PBR materials, and still/animation delivery via MCP.
+description: StockVideoStudio reserve reference for archviz. Outside the current Template-batch MVP default route; consult only for an explicitly relevant scoped request. Does not enable tools or expand production authorization.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: archviz, architectural visualization, interior render, exterior render, real estate render, architecture viz
   related-skills: arjun988-environment-artist, arjun988-materials, arjun988-lighting, arjun988-camera-cinematography, arjun988-rendering, arjun988-compositing, arjun988-lookdev
 ---
+
+## StockVideoStudio routing priority
+
+Reserve reference outside the default Template-batch MVP route. Consult only for an explicitly relevant scoped request; game export/LOD, character workflows, simulation/bake and add-on work need their own scope and prerequisites. Reserve status does not delete or disable this Skill. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

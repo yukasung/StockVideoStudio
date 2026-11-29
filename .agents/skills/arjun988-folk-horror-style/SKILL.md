@@ -1,6 +1,6 @@
 ---
 name: arjun988-folk-horror-style
-description: Folk horror art direction for Blender with rural ritual uncanny, pastoral daylight dread, and community-wrongness storytelling.
+description: Conditional StockVideoStudio art-direction reference for folk horror style. Consult when the selected concept calls for this style or mood; return proposals through stock-video-director, not a new pipeline.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: folk horror, rural horror, ritual, pagan, pastoral dread, village horror, Wicker Man
   related-skills: arjun988-horror-style, arjun988-environment-artist, arjun988-set-dressing, arjun988-vegetation-artist, arjun988-materials
 ---
+
+## StockVideoStudio routing priority
+
+Conditional art-direction reference: load only when the selected concept calls for this style/mood. `stock-video-director` handles intent; `blender-director` uses the primary technical references for implementation. This is not another executor. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

@@ -1,11 +1,18 @@
 ---
 name: blender-environment-kits
-description: Game environments in Blender 5.3 - terrain from noise or heightmaps (erosion, terraces, play areas, slope/height materials, 16-bit heightmaps + splat maps for UE/Unity), biome scatter by slope/height/mask with Poisson spacing, modular kit metrics and validation (grid, pivots, seams, texel density). Use for levels, landscapes, forests, modular buildings, dungeons.
+description: StockVideoStudio primary technical reference for environment layout and modular components. Consult through blender-director under stock-video-studio; MCP-only proposals, not independent execution.
 license: MIT
 metadata:
   author: blender-agent-skills
   version: "1.2.0"
 ---
+
+## StockVideoStudio routing priority
+
+Primary technical reference for **Environment layout and modular components**, coordinated by `blender-director`. Load only for this concern; other techniques use their own primary. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream execution recipes)
 

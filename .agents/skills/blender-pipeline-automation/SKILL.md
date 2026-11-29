@@ -1,11 +1,18 @@
 ---
 name: blender-pipeline-automation
-description: Automate Blender 5.3 at scale - headless CLI flags, batch convert/inventory/run-any-skill-script over folders of .blend/.fbx/.glb/.obj/.usd, sharding, bpy pip module, library linking, path management, render-farm and CI patterns. Use for batch jobs, format conversion, library maintenance and pipeline tooling.
+description: StockVideoStudio reference-only advisor for batch architecture examples. Consult for a specific technical question; stock-video-studio remains the only entry point. No CLI fallback, queue ownership or independent execution.
 license: MIT
 metadata:
   author: blender-agent-skills
   version: "1.2.0"
 ---
+
+## StockVideoStudio routing priority
+
+Reference-only advisor. This Skill is not a first entry point, coordinator or queue runner. Its upstream routing/execution recipes do not determine project routing; consult only for a specific question or comparison. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream execution recipes)
 

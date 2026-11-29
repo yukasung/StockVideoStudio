@@ -1,6 +1,6 @@
 ---
 name: arjun988-materials
-description: Blender PBR and stylized material creation for metal, wood, concrete, fabric, glass, dirt, rust, and procedural shaders. Use for look development, material reuse, and production shading in Blender via MCP.
+description: StockVideoStudio secondary reference for materials. Prefer blender-pbr-materials; consult this Skill for a specific uncovered detail or requested comparison, not a duplicate workflow.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: material, shader, PBR, procedural, metal, wood, fabric, glass, rust, moss, Principled BSDF
   related-skills: arjun988-texture-workflow, arjun988-uv-workflow, arjun988-lighting, arjun988-rendering
 ---
+
+## StockVideoStudio routing priority
+
+Secondary technical reference. Prefer [blender-pbr-materials](../blender-pbr-materials/SKILL.md); consult this Skill only for a specific gap or requested comparison. Keep decisions with `blender-director`. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

@@ -18,6 +18,8 @@ Blender MCP research: [conditional server recommendation and adapter/test plan](
 
 MCP step 1: [offline contracts and test-only fake transport](docs/blender-mcp-contracts.md) are implemented. Actual SDK transport, read-only adapter validation, production integration and unattended execution remain pending; no real connection or installation was performed.
 
+Skills are organized by [routing priorities](docs/skill-routing.md), with [all 131 assignments](docs/skill-routing.json). Nine core owners remain; one primary technical reference is selected per concern, with secondary/style/reserve references loaded only as relevant.
+
 ## Read the specification
 
 | Document | Purpose |

@@ -1,6 +1,6 @@
 ---
 name: arjun988-uv-workflow
-description: Production UV unwrapping for seam placement, UV packing, texel density, UDIM, lightmap UVs, and modular UV layouts. Use when preparing meshes for texturing and engine export in Blender via MCP.
+description: StockVideoStudio secondary reference for uv workflow. Prefer blender-retopology-uv; consult this Skill for a specific uncovered detail or requested comparison, not a duplicate workflow.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: UV, unwrap, seam, texel density, UV pack, UDIM, lightmap UV, UV layout
   related-skills: arjun988-texture-workflow, arjun988-materials, arjun988-export-pipeline
 ---
+
+## StockVideoStudio routing priority
+
+Secondary technical reference. Prefer [blender-retopology-uv](../blender-retopology-uv/SKILL.md); consult this Skill only for a specific gap or requested comparison. Keep decisions with `blender-director`. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

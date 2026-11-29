@@ -1,6 +1,6 @@
 ---
 name: arjun988-procedural-modeling
-description: Procedural asset creation for rocks, buildings, vegetation, roads, terrain, pipes, cables, and sci-fi panels using Geometry Nodes and modifier-based workflows in Blender via MCP.
+description: StockVideoStudio secondary reference for procedural modeling. Prefer blender-geometry-nodes; consult this Skill for a specific uncovered detail or requested comparison, not a duplicate workflow.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: procedural modeling, procedural rock, procedural building, terrain, road, pipe, cable, sci-fi panel, parametric
   related-skills: arjun988-geometry-nodes, arjun988-environment-artist, arjun988-blender-modeler
 ---
+
+## StockVideoStudio routing priority
+
+Secondary technical reference. Prefer [blender-geometry-nodes](../blender-geometry-nodes/SKILL.md); consult this Skill only for a specific gap or requested comparison. Keep decisions with `blender-director`. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

@@ -1,6 +1,6 @@
 ---
 name: arjun988-genre-open-world-sandbox
-description: Art direction for open world and sandbox games in Blender with biome landmarks, traversable scale, and discovery props.
+description: StockVideoStudio reserve reference for genre open world sandbox. Outside the current Template-batch MVP default route; consult only for an explicitly relevant scoped request. Does not enable tools or expand production authorization.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: open world, sandbox, open-world, exploration, traversable world, sandbox game
   related-skills: arjun988-biome-worlds, arjun988-environment-artist, arjun988-vegetation-artist, arjun988-scene-assembly, arjun988-lod-pipeline
 ---
+
+## StockVideoStudio routing priority
+
+Reserve reference outside the default Template-batch MVP route. Consult only for an explicitly relevant scoped request; game export/LOD, character workflows, simulation/bake and add-on work need their own scope and prerequisites. Reserve status does not delete or disable this Skill. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

@@ -1,6 +1,6 @@
 ---
 name: arjun988-vfx-fx
-description: Cinematic and game VFX in Blender including smoke, fire, particles, trails, and Geometry Nodes FX setups via MCP.
+description: StockVideoStudio secondary reference for vfx fx. Prefer blender-weather-fx; consult this Skill for a specific uncovered detail or requested comparison, not a duplicate workflow.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: VFX, FX, smoke, fire, explosion, particles, sparks, trails, muzzle flash, magic effect, geometry nodes FX
   related-skills: arjun988-geometry-nodes, arjun988-physics-sim, arjun988-materials, arjun988-lighting, arjun988-rendering, arjun988-compositing
 ---
+
+## StockVideoStudio routing priority
+
+Secondary technical reference. Prefer [blender-weather-fx](../blender-weather-fx/SKILL.md); consult this Skill only for a specific gap or requested comparison. Keep decisions with `blender-director`. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

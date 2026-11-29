@@ -1,6 +1,6 @@
 ---
 name: arjun988-animation
-description: Game-ready animation in Blender including walk/run/idle cycles, combat, mechanical animation, camera animation, constraints, Graph Editor, and NLA workflows via MCP.
+description: StockVideoStudio secondary reference for animation. Prefer blender-animation; consult this Skill for a specific uncovered detail or requested comparison, not a duplicate workflow.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: animation, animate, walk cycle, run cycle, idle, combat, NLA, graph editor, keyframe
   related-skills: arjun988-rigging, arjun988-blender-modeler, arjun988-export-pipeline
 ---
+
+## StockVideoStudio routing priority
+
+Secondary technical reference. Prefer [blender-animation](../blender-animation/SKILL.md); consult this Skill only for a specific gap or requested comparison. Keep decisions with `blender-director`. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

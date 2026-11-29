@@ -1,11 +1,18 @@
 ---
 name: blender-stylized-npr
-description: Stylized / NPR looks in Blender 5.3 - toon and cel shading (bands, shadow tint, rim, hard specular), anime faces with custom normals, inverted-hull outlines with smoothed outline normals for game engines, Line Art and Freestyle lines, Grease Pencil drawing, unlit export. Use for anime, cartoon, comic, cel-shaded or outlined styles.
+description: StockVideoStudio primary technical reference for npr and toon implementation. Consult through blender-director under stock-video-studio; MCP-only proposals, not independent execution.
 license: MIT
 metadata:
   author: blender-agent-skills
   version: "1.2.0"
 ---
+
+## StockVideoStudio routing priority
+
+Primary technical reference for **NPR and toon implementation**, coordinated by `blender-director`. Load only for this concern; other techniques use their own primary. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream execution recipes)
 

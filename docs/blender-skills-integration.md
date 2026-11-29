@@ -62,3 +62,7 @@ The inspected source archive/inspection record is retained under ignored `runtim
 Verified all 143 installed vendor files against the recorded installed hashes, parsed 71 Python files without executing them, checked all 28 new Skill frontmatter names/policy boundaries and local Markdown links, and counted 37 project Skills. Git whitespace and exclusion audit passed; the source archive/cache stays ignored. These are static installation checks, not upstream or local Blender render tests. No Blender/MCP connection, production job, dependency installation or Git commit/push was performed.
 
 A later user request added [94 namespaced arjun988 Skills](arjun988-blender-skills-integration.md); the current project total is 131. This does not replace any EL4CTEO copy or change the nine core responsibilities.
+
+## Local routing update
+
+Read [Skill routing priorities](skill-routing.md). The original 28 auxiliaries remain, with local role-specific descriptions and routing notes. Primary technical references are selected per concern; blender-core/workflow-recipes/pipeline-automation are reference-only and cannot override the project entry point or execute CLI queues. Updated installed hashes reflect these adaptations; source/archive hashes and scripts/licenses remain unchanged. Manual website upload uses copy-ready metadata, no CSV.

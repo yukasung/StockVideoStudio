@@ -3,6 +3,11 @@ name: stock-video-metadata
 description: Propose and review StockVideoStudio English titles, descriptions and ordered keywords from actual approved native/HD video, using versioned Masters and guarded metadata/preparation services.
 ---
 
+## Project routing
+
+Read the [Skill routing map](../../../docs/skill-routing.md). `stock-video-studio` remains the only entry point; this core Skill retains its existing responsibility and approval boundaries. Select one primary technical reference for each needed concern. Consult secondary references only for a named gap/comparison; style references are conditional and reserve references are outside the default MVP route. No auxiliary Skill claims jobs or creates approvals. MCP-only and Manual Upload through the website one file at a time, **no CSV**, remain mandatory.
+
+
 # Stock video metadata
 
 Enter through stock-video-studio. Read [metadata/Master decisions](../../../docs/metadata.md) and [Phase 6 contracts](../../../docs/phase-6-metadata-preparation.md). No actual media can be replaced by project names, reference images, sample stills or fixture evidence. Inspect the whole final clip, stills and technical evidence; identify any part you cannot inspect and have the human resolve it before approval.

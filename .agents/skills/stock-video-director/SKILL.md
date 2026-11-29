@@ -3,6 +3,11 @@ name: stock-video-director
 description: Propose original StockVideoStudio concepts, structured visual descriptors, similarity-review evidence and explicit variant change lists. Return proposals through stock-video-studio; do not produce images or independently approve production.
 ---
 
+## Project routing
+
+Read the [Skill routing map](../../../docs/skill-routing.md). `stock-video-studio` remains the only entry point; this core Skill retains its existing responsibility and approval boundaries. Select one primary technical reference for each needed concern. Consult secondary references only for a named gap/comparison; style references are conditional and reserve references are outside the default MVP route. No auxiliary Skill claims jobs or creates approvals. MCP-only and Manual Upload through the website one file at a time, **no CSV**, remain mandatory.
+
+
 # Stock video director
 
 Read workspace AGENTS.md and [Phase 2 contracts](../../../docs/phase-2-concepts-references.md). Route mutations through stock-video-studio and its CLI/services. This is creative proposal work; it does not claim jobs, select references, approve content or start Blender.

@@ -3,6 +3,11 @@ name: stock-video-renderer
 description: Coordinate StockVideoStudio Preview requests, producer handoff and existing-media validation through stock-video-studio. Track actual tool/scene prerequisites; Phase 5 adds bounded final rendering, resource authorization and verified frame resume.
 ---
 
+## Project routing
+
+Read the [Skill routing map](../../../docs/skill-routing.md). `stock-video-studio` remains the only entry point; this core Skill retains its existing responsibility and approval boundaries. Select one primary technical reference for each needed concern. Consult secondary references only for a named gap/comparison; style references are conditional and reserve references are outside the default MVP route. No auxiliary Skill claims jobs or creates approvals. MCP-only and Manual Upload through the website one file at a time, **no CSV**, remain mandatory.
+
+
 # Stock video renderer
 
 **Current Blender transport: MCP required.** Read [Blender MCP decision](../../../docs/blender-mcp.md). The adapter is not implemented and no Blender MCP tool/server is selected or connected. Existing CLI production recipes below are historical; do not run their Blender processes or bypass service guards by calling MCP mutations independently. Missing MCP blocks Blender work with no CLI/UI fallback. This decision authorizes no installation, connection, Blender launch or production; Manual Upload remains unchanged.

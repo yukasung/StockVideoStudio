@@ -128,3 +128,7 @@ doctor ตรวจ path/configuration เท่านั้น ไม่ใช�
 ## อัปเดตการส่งไฟล์: ไม่ใช้ CSV
 
 ผู้ใช้อัปโหลดผ่านหน้าเว็บทีละไฟล์และกรอก metadata เอง ให้ stock-video-publisher เตรียมวิดีโอกับ Title/Description/Keywords ภาษาอังกฤษที่อนุมัติแล้วใน metadata.md พร้อมชื่อไฟล์/hash และ Keywords คั่นด้วย comma สำหรับคัดลอก ไม่สร้าง CSV หรือเรียก upload csv การอ้างถึง CSV ในบันทึกเก่าเป็นประวัติ โค้ด/tests เดิมยังเก็บไว้ ไม่ได้แก้หรือลบในงานนี้ คงการตรวจทีละ animation, MCP-only และ Manual Upload
+
+## Skills ที่จัด routing แล้ว
+
+อ่าน [Skill routing](skill-routing.md) และ [รายการครบ 131 ตัว](skill-routing.json): core 9, primary technical 17, secondary 18, conditional style 43, reference-only 4, reserve 40 ไม่มีการลบ/ย้าย/เปลี่ยนชื่อ Skills ใช้ stock-video-studio เป็นทางเข้าเดียว เลือกตัวหลักต่อเทคนิคและอ่านตัวเสริมเมื่อมีช่องว่างเฉพาะ ห้ามใช้ vendor director หรือ pipeline automation เป็นผู้ควบคุมคิว คง MCP-only และผู้ใช้อัปโหลดผ่านเว็บทีละไฟล์ ไม่สร้าง CSV ยังไม่ติดตั้ง/เชื่อมต่อ/เปิด Blender

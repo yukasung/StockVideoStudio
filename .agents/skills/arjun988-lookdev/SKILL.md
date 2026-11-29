@@ -1,6 +1,6 @@
 ---
 name: arjun988-lookdev
-description: Look development loop for Blender assets combining materials, lighting, camera, and screenshot comparison until shading reads correctly via MCP.
+description: StockVideoStudio secondary reference for lookdev. Prefer blender-lighting-lookdev; consult this Skill for a specific uncovered detail or requested comparison, not a duplicate workflow.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: lookdev, look development, shading review, material lighting loop, turntable, asset presentation
   related-skills: arjun988-materials, arjun988-lighting, arjun988-rendering, arjun988-camera-cinematography, arjun988-compositing, arjun988-qa-review
 ---
+
+## StockVideoStudio routing priority
+
+Secondary technical reference. Prefer [blender-lighting-lookdev](../blender-lighting-lookdev/SKILL.md); consult this Skill only for a specific gap or requested comparison. Keep decisions with `blender-director`. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

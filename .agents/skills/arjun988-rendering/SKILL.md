@@ -1,6 +1,6 @@
 ---
 name: arjun988-rendering
-description: Blender rendering with Cycles and Eevee including sampling, denoising, camera setup, render passes, color management, and render optimization. Use for final output and look validation via MCP.
+description: StockVideoStudio secondary reference for rendering. Prefer blender-rendering; consult this Skill for a specific uncovered detail or requested comparison, not a duplicate workflow.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: render, Cycles, Eevee, sampling, denoise, camera, render pass, color management, output
   related-skills: arjun988-lighting, arjun988-materials, arjun988-realistic-style, arjun988-stylized-style
 ---
+
+## StockVideoStudio routing priority
+
+Secondary technical reference. Prefer [blender-rendering](../blender-rendering/SKILL.md); consult this Skill only for a specific gap or requested comparison. Keep decisions with `stock-video-renderer`. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

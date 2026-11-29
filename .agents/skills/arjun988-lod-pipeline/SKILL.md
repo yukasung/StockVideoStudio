@@ -1,6 +1,6 @@
 ---
 name: arjun988-lod-pipeline
-description: Dedicated LOD generation, naming, screen-size targets, and validation for game meshes in Blender via MCP.
+description: StockVideoStudio reserve reference for lod pipeline. Outside the current Template-batch MVP default route; consult only for an explicitly relevant scoped request. Does not enable tools or expand production authorization.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: LOD, LODs, level of detail, decimate, LOD0, LOD1, impostor, screen size
   related-skills: arjun988-asset-optimization, arjun988-export-pipeline, arjun988-unity-export, arjun988-unreal-export, arjun988-collision-proxy
 ---
+
+## StockVideoStudio routing priority
+
+Reserve reference outside the default Template-batch MVP route. Consult only for an explicitly relevant scoped request; game export/LOD, character workflows, simulation/bake and add-on work need their own scope and prerequisites. Reserve status does not delete or disable this Skill. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

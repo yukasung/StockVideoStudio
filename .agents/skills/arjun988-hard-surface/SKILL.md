@@ -1,6 +1,6 @@
 ---
 name: arjun988-hard-surface
-description: AAA hard surface modeling for sci-fi, industrial, military, vehicles, weapons, robotics, and mechanical props. Use for boolean/bevel workflows, panel lines, greebles, chamfers, and manufacturing-accurate surfaces in Blender via MCP.
+description: StockVideoStudio secondary reference for hard surface. Prefer blender-hardsurface-modeling; consult this Skill for a specific uncovered detail or requested comparison, not a duplicate workflow.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: hard surface, sci-fi, industrial, military, vehicle, spaceship, weapon, robot, machinery, boolean, bevel, panel line, greeble, mechanical
   related-skills: arjun988-blender-modeler, arjun988-materials, arjun988-uv-workflow, arjun988-asset-optimization, arjun988-vehicle-artist, arjun988-prop-artist
 ---
+
+## StockVideoStudio routing priority
+
+Secondary technical reference. Prefer [blender-hardsurface-modeling](../blender-hardsurface-modeling/SKILL.md); consult this Skill only for a specific gap or requested comparison. Keep decisions with `blender-director`. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

@@ -1,6 +1,6 @@
 ---
 name: arjun988-visual-console-eras
-description: Visual era art direction for Blender covering PS1–PS5 stylistic cues, retro arcade, DOS, CRT, VHS, and film-grain presentation.
+description: Conditional StockVideoStudio art-direction reference for visual console eras. Consult when the selected concept calls for this style or mood; return proposals through stock-video-director, not a new pipeline.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: PS1 style, PS2 style, PS3 style, PS4 style, PS5 style, retro arcade, DOS style, CRT style, VHS style, film grain
   related-skills: arjun988-lowpoly-style, arjun988-psx-horror-style, arjun988-realistic-style, arjun988-compositing, arjun988-materials
 ---
+
+## StockVideoStudio routing priority
+
+Conditional art-direction reference: load only when the selected concept calls for this style/mood. `stock-video-director` handles intent; `blender-director` uses the primary technical references for implementation. This is not another executor. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

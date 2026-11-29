@@ -1456,8 +1456,8 @@
     },
     {
       "path": ".agents/skills/arjun988-analog-found-footage-horror/SKILL.md",
-      "sha256": "98b29f9f6e5ce95dd041da7017dd928cdc895707dc1a1a1a00ae085f27c5af99",
-      "bytes": 2666
+      "sha256": "9f3b4afe4c5e756b3d82220021f1780ac280c733b54ba34b82ac100efa9bf6c3",
+      "bytes": 3509
     },
     {
       "path": ".agents/skills/arjun988-analog-found-footage-horror/references/found-footage-camera.md",
@@ -1476,8 +1476,8 @@
     },
     {
       "path": ".agents/skills/arjun988-animation/SKILL.md",
-      "sha256": "4e5adcf66b6f3018b01cca421dd774e7cdb5d2c6a686182f73b2ad4b9c2b2bb3",
-      "bytes": 5363
+      "sha256": "c549732278ab30789da13f49a11ad122222b31cb153727bc559e5fd5f1765ee6",
+      "bytes": 6083
     },
     {
       "path": ".agents/skills/arjun988-animation/references/combat-animation.md",
@@ -1496,8 +1496,8 @@
     },
     {
       "path": ".agents/skills/arjun988-anime-style/SKILL.md",
-      "sha256": "d0304a5c939bd782084dd51cc48ef0924acc79e6ff1bcbb7c02bdb0cddc62421",
-      "bytes": 3997
+      "sha256": "c5edd511f63e5104d9dbeaa3573e15334ebd360d742a14e36fb3301047110697",
+      "bytes": 4817
     },
     {
       "path": ".agents/skills/arjun988-anime-style/references/anime-proportion.md",
@@ -1516,8 +1516,8 @@
     },
     {
       "path": ".agents/skills/arjun988-apocalypse-worlds/SKILL.md",
-      "sha256": "86a3145319cafebbd0d791ed1731caf5f631154b0b01319cf6697c6daed1cc9c",
-      "bytes": 2622
+      "sha256": "d97670f6837750c7497bc687447641758f961b5bfff1d3eabd3a6af92fc3960d",
+      "bytes": 3423
     },
     {
       "path": ".agents/skills/arjun988-apocalypse-worlds/references/dystopia-utopia.md",
@@ -1536,8 +1536,8 @@
     },
     {
       "path": ".agents/skills/arjun988-archviz/SKILL.md",
-      "sha256": "fd9476d169e745fd5bafcf7ade1bee4c62ffa7fc15ee653eb9b2301015e8620d",
-      "bytes": 3871
+      "sha256": "d187cad236e59f98560e4937216e680a69a7a6909bad6e4f1616c02647c47c42",
+      "bytes": 4720
     },
     {
       "path": ".agents/skills/arjun988-archviz/references/archviz-camera.md",
@@ -1556,8 +1556,8 @@
     },
     {
       "path": ".agents/skills/arjun988-asset-optimization/SKILL.md",
-      "sha256": "ca63a0cab231621a4caf4df61fb05a8a67d0bd769ee4b8579a97e4b053c19521",
-      "bytes": 5612
+      "sha256": "4f3f4a4b6dcdb8a6050082b62ba3e392763e167d95e27252fdf309d41037d1a7",
+      "bytes": 6435
     },
     {
       "path": ".agents/skills/arjun988-asset-optimization/references/lod-strategies.md",
@@ -1571,8 +1571,8 @@
     },
     {
       "path": ".agents/skills/arjun988-biome-worlds/SKILL.md",
-      "sha256": "35deea9446f727113a53b629b0ad71b2e1e91be6cb0bd9b7169b2a3df6f62a1d",
-      "bytes": 2432
+      "sha256": "e42809bda8a1f9284f394ac27bef98133b7d3668e02c1a790e185469a2aa5764",
+      "bytes": 3252
     },
     {
       "path": ".agents/skills/arjun988-biome-worlds/references/biome-cheatsheet.md",
@@ -1586,8 +1586,8 @@
     },
     {
       "path": ".agents/skills/arjun988-blender-director/SKILL.md",
-      "sha256": "000e93191b8bb64e260d43ec59610cf66d6f12a9def97bb7de09d314aa5775bd",
-      "bytes": 21727
+      "sha256": "ee8830c772a6a850ee98e69c56cbf0c44db1aa71ac069c922e20519ac9caef3c",
+      "bytes": 22366
     },
     {
       "path": ".agents/skills/arjun988-blender-director/references/skill-routing.md",
@@ -1601,8 +1601,8 @@
     },
     {
       "path": ".agents/skills/arjun988-blender-modeler/SKILL.md",
-      "sha256": "7d3b293dc10f7a6a716917f9ce661091f14b9a499825253f7aab867d21f38b7d",
-      "bytes": 7029
+      "sha256": "29eb28c76642c458331709b267acdbc3884e9068ca8aa8790b7069640a43cdaa",
+      "bytes": 7661
     },
     {
       "path": ".agents/skills/arjun988-blender-modeler/references/modifier-stack.md",
@@ -1621,8 +1621,8 @@
     },
     {
       "path": ".agents/skills/arjun988-body-horror-style/SKILL.md",
-      "sha256": "ff81cce9e10f96e1c03e0b202221445206e918ac8265bb9cf2ed56f3d48837cc",
-      "bytes": 2632
+      "sha256": "52898cdcbc37768d2e24c9a1189534c8013eb5325fa849b77ce6398e00cbdcb5",
+      "bytes": 3472
     },
     {
       "path": ".agents/skills/arjun988-body-horror-style/references/mutation-cues.md",
@@ -1636,8 +1636,8 @@
     },
     {
       "path": ".agents/skills/arjun988-brutalist-mood/SKILL.md",
-      "sha256": "65fddf63f617ec9bea0a602178307a553ba0486be201ec0cd8521304e5841d81",
-      "bytes": 2422
+      "sha256": "a037b844756a0168612917a5fa113e37d8112b164de534b8f71ebaf1857f6863",
+      "bytes": 3235
     },
     {
       "path": ".agents/skills/arjun988-brutalist-mood/references/brutalist-forms.md",
@@ -1651,8 +1651,8 @@
     },
     {
       "path": ".agents/skills/arjun988-camera-cinematography/SKILL.md",
-      "sha256": "54f47b9b0a0d660aada13a19b1247795c1f6a5381d5956ec53e3c9520c0b8572",
-      "bytes": 4526
+      "sha256": "429852015e625b19dbddb8d9a69d69cb546891839fb162e3f28ab39da21ef95e",
+      "bytes": 5247
     },
     {
       "path": ".agents/skills/arjun988-camera-cinematography/references/camera-move-library.md",
@@ -1676,8 +1676,8 @@
     },
     {
       "path": ".agents/skills/arjun988-cartoon-style/SKILL.md",
-      "sha256": "6833b450d1f7ac2e050f6f2b3c80e0de44519602272ca0480f995d63d52a80a7",
-      "bytes": 2909
+      "sha256": "c6c640434c12329defdc1facb20b09f517fbac0d563a1f1d5284f542c68e7ca8",
+      "bytes": 3733
     },
     {
       "path": ".agents/skills/arjun988-cartoon-style/references/cartoon-shape-language.md",
@@ -1691,8 +1691,8 @@
     },
     {
       "path": ".agents/skills/arjun988-character-archetypes/SKILL.md",
-      "sha256": "d1d36e520c7bad3c72881c169366c13b0ed02422b276cab743ccfedce5736e65",
-      "bytes": 2713
+      "sha256": "b9bac225dbfee72ae6029a5686c3e693085d442b7840ef2643c41d383434a6f4",
+      "bytes": 3506
     },
     {
       "path": ".agents/skills/arjun988-character-archetypes/references/fantasy-ancestries.md",
@@ -1721,8 +1721,8 @@
     },
     {
       "path": ".agents/skills/arjun988-character-artist/SKILL.md",
-      "sha256": "f836c286b345b2d40f55666968e3326f352bc784fb0607805e25ef2ef01fca73",
-      "bytes": 6013
+      "sha256": "73e4fdf7cb50b5f7594cf7a0fc3b3a03e62052aad05880829ef93529f4225e36",
+      "bytes": 6817
     },
     {
       "path": ".agents/skills/arjun988-character-artist/references/body-proportions.md",
@@ -1741,8 +1741,8 @@
     },
     {
       "path": ".agents/skills/arjun988-chibi-style/SKILL.md",
-      "sha256": "40cb93c564e2176bb5a1af4a89d92f198f610086926d5a81019c9c8290622952",
-      "bytes": 2445
+      "sha256": "5e30df65fae05f5a41d562904692637132c9e01d3047a93a207b59e362a62a04",
+      "bytes": 3270
     },
     {
       "path": ".agents/skills/arjun988-chibi-style/references/chibi-proportions.md",
@@ -1756,8 +1756,8 @@
     },
     {
       "path": ".agents/skills/arjun988-cloth-sim/SKILL.md",
-      "sha256": "f8447f6797bd6b841bff0becc107024df9edc2ac886e159157395d83e7af8a25",
-      "bytes": 4352
+      "sha256": "131d5d996eb935e359c181005b276f8898a847c975b09abef78e0c81a9dcd934",
+      "bytes": 5236
     },
     {
       "path": ".agents/skills/arjun988-cloth-sim/references/bake-targets.md",
@@ -1781,8 +1781,8 @@
     },
     {
       "path": ".agents/skills/arjun988-collision-proxy/SKILL.md",
-      "sha256": "44d343bea60cd016eb40ed8e276e5e8cdbb8f3ffd045837fa356049efdd8bd91",
-      "bytes": 4154
+      "sha256": "ef5fe12cffad329731c0acc5405b5c9fd0214922f7b187d86ad2c68782dbc3b1",
+      "bytes": 5037
     },
     {
       "path": ".agents/skills/arjun988-collision-proxy/references/collider-recipes.md",
@@ -1801,8 +1801,8 @@
     },
     {
       "path": ".agents/skills/arjun988-comic-book-style/SKILL.md",
-      "sha256": "5bf380a782cd9c791ad12db93bbd5d93d0f5b312d64824616abb16ae718e411f",
-      "bytes": 2736
+      "sha256": "e3c582827edc4a2f5e3ed4b16c7ac022136eafb47bc3f573a6bb4b53c1caea0a",
+      "bytes": 3575
     },
     {
       "path": ".agents/skills/arjun988-comic-book-style/references/ink-tone.md",
@@ -1816,8 +1816,8 @@
     },
     {
       "path": ".agents/skills/arjun988-compositing/SKILL.md",
-      "sha256": "647b38291fb7711b488313bdce6beedfdc35d0f13d65e8cbbe624a375663bf0d",
-      "bytes": 4161
+      "sha256": "fc4a026a959fa85d24c780bb787324333274370c7a5c70b8728ecfbfd52994b7",
+      "bytes": 4930
     },
     {
       "path": ".agents/skills/arjun988-compositing/references/delivery-outputs.md",
@@ -1841,8 +1841,8 @@
     },
     {
       "path": ".agents/skills/arjun988-cosmic-eldritch-horror/SKILL.md",
-      "sha256": "49435c49a69a253ca86333a7b85c3a783c32d35d676f7666bcd31a9ccc25291c",
-      "bytes": 2681
+      "sha256": "470f002138920ea8ace7210134e1fcdfd96539a0933fe3dddbeee069eba5015a",
+      "bytes": 3508
     },
     {
       "path": ".agents/skills/arjun988-cosmic-eldritch-horror/references/eldritch-forms.md",
@@ -1856,8 +1856,8 @@
     },
     {
       "path": ".agents/skills/arjun988-cozy-wholesome-mood/SKILL.md",
-      "sha256": "dca612ad5461b3848b81bc9eef4816684a8866a9b510d464a6eec14297a0f605",
-      "bytes": 2505
+      "sha256": "d2b19ab3f6d79666f14c4da6dd30294e969e73bec53b7be8e863e441e1693c6b",
+      "bytes": 3376
     },
     {
       "path": ".agents/skills/arjun988-cozy-wholesome-mood/references/cozy-palette.md",
@@ -1871,8 +1871,8 @@
     },
     {
       "path": ".agents/skills/arjun988-creature-artist/SKILL.md",
-      "sha256": "07fa056cdf880b393981722a42f482a2f975509cad714c8e8e5796fdeb6b5b91",
-      "bytes": 5988
+      "sha256": "b7e28399382b89eec1974fca46f34af2d43007a45cbd0f24f00b32127c2eb656",
+      "bytes": 6772
     },
     {
       "path": ".agents/skills/arjun988-creature-artist/references/flying-creatures.md",
@@ -1891,8 +1891,8 @@
     },
     {
       "path": ".agents/skills/arjun988-dark-gritty-mood/SKILL.md",
-      "sha256": "86b691c3ea251998e68a43e24de12c056939488c81a0097870d641f6f2d30d0e",
-      "bytes": 2420
+      "sha256": "ddfe44b2ac7dcf2fa71ca9530d112c141103e08bbb7f24ba1a0ad28aa9461a02",
+      "bytes": 3269
     },
     {
       "path": ".agents/skills/arjun988-dark-gritty-mood/references/gritty-materials.md",
@@ -1906,8 +1906,8 @@
     },
     {
       "path": ".agents/skills/arjun988-dream-surreal-mood/SKILL.md",
-      "sha256": "a1e427a3bd467b71f622e9069a2510d2c1f2d71cb35416f94d7bd2cdd60a25b6",
-      "bytes": 2372
+      "sha256": "7b28ecca9980af0412ffc9e28340dc9eec2bf0b37397caa96ce31c3935760cc3",
+      "bytes": 3236
     },
     {
       "path": ".agents/skills/arjun988-dream-surreal-mood/references/surreal-devices.md",
@@ -1921,8 +1921,8 @@
     },
     {
       "path": ".agents/skills/arjun988-dream-weirdcore-style/SKILL.md",
-      "sha256": "956db86fb82464c4b76bc98a8e06721c2d4ee6fffbe5149e3c6e66996dc6f59a",
-      "bytes": 2633
+      "sha256": "374380677922f9a8c079e5c1eaf91b324d4b71b5bdabd8cb7dd0586ed8a54d15",
+      "bytes": 3451
     },
     {
       "path": ".agents/skills/arjun988-dream-weirdcore-style/references/dreamcore-cues.md",
@@ -1936,8 +1936,8 @@
     },
     {
       "path": ".agents/skills/arjun988-environment-artist/SKILL.md",
-      "sha256": "85c2cac7ae1369be65c3b4fbeb08df0b10a749c283dd526460e5f70112c21570",
-      "bytes": 6894
+      "sha256": "f12e97c72841324139259308735724b288a988837fd53396947f9db1807d73df",
+      "bytes": 7590
     },
     {
       "path": ".agents/skills/arjun988-environment-artist/references/composition.md",
@@ -1956,8 +1956,8 @@
     },
     {
       "path": ".agents/skills/arjun988-export-pipeline/SKILL.md",
-      "sha256": "f49a737054b99e93a2a561c2bf4fc6be60580462b3db2387a9a8f188d992e616",
-      "bytes": 6029
+      "sha256": "eba2afe51654f2253dd3fbc6b1bda5170231fd6e12142802144321fa7fc4b9da",
+      "bytes": 6882
     },
     {
       "path": ".agents/skills/arjun988-export-pipeline/references/engine-import.md",
@@ -1971,8 +1971,8 @@
     },
     {
       "path": ".agents/skills/arjun988-fantasy-worlds/SKILL.md",
-      "sha256": "9cde3a2b68b41a6859959a427f9d8bee28b98ff99dbdd96786818aebd2e5a2cd",
-      "bytes": 2665
+      "sha256": "8f1ed6425e8bcfaefbd22aabc1346503e0ddae2d0bb15721af1d0625bc227150",
+      "bytes": 3493
     },
     {
       "path": ".agents/skills/arjun988-fantasy-worlds/references/dark-fantasy.md",
@@ -2001,8 +2001,8 @@
     },
     {
       "path": ".agents/skills/arjun988-folk-horror-style/SKILL.md",
-      "sha256": "4f1fccd6ff68b3002c80f22389489e5a208a430a775b47299ec73561e8e34164",
-      "bytes": 2594
+      "sha256": "dba56adc2b746e9bc28c64d86cd83e42ea4c6f99ea142553deefd41ef36a1482",
+      "bytes": 3427
     },
     {
       "path": ".agents/skills/arjun988-folk-horror-style/references/folk-motifs.md",
@@ -2016,8 +2016,8 @@
     },
     {
       "path": ".agents/skills/arjun988-frutiger-aero-style/SKILL.md",
-      "sha256": "5d19cd09c4ed219b791470376944277e2009263146b6039aac73128e6281961a",
-      "bytes": 2423
+      "sha256": "9c020d843027168993f7c899772f6b93320fb54be849abb68a4ac1fc8f8caece",
+      "bytes": 3259
     },
     {
       "path": ".agents/skills/arjun988-frutiger-aero-style/references/aero-cues.md",
@@ -2031,8 +2031,8 @@
     },
     {
       "path": ".agents/skills/arjun988-genre-action-combat/SKILL.md",
-      "sha256": "b8b9121f6cce81f89bda02a33066aedc8485f966595e9928225076360ad4763a",
-      "bytes": 2430
+      "sha256": "1a4b4b7f4e9669a9bc2989d303605656ef7a0f77fbf096472dcef5edbae4c300",
+      "bytes": 3324
     },
     {
       "path": ".agents/skills/arjun988-genre-action-combat/references/combat-readability.md",
@@ -2046,8 +2046,8 @@
     },
     {
       "path": ".agents/skills/arjun988-genre-card-party-idle/SKILL.md",
-      "sha256": "b16b90725f8c331140c84a26f019a682844c40dd5cb8f3d6098504da7043d27a",
-      "bytes": 2479
+      "sha256": "47315bad64e6182b363cc91921dfc7d5ae2ce9db75c3788cb65a6125d455a299",
+      "bytes": 3362
     },
     {
       "path": ".agents/skills/arjun988-genre-card-party-idle/references/table-stage.md",
@@ -2061,8 +2061,8 @@
     },
     {
       "path": ".agents/skills/arjun988-genre-metroidvania-roguelike/SKILL.md",
-      "sha256": "b867d0110728292255785c958d7e968d3381a90d883c921cfc5be79f25248afe",
-      "bytes": 2430
+      "sha256": "f1fe1ed08a0769eeecb25e0da04b557d3a4299733bd9012fb169af525897a34a",
+      "bytes": 3329
     },
     {
       "path": ".agents/skills/arjun988-genre-metroidvania-roguelike/references/module-kits.md",
@@ -2076,8 +2076,8 @@
     },
     {
       "path": ".agents/skills/arjun988-genre-narrative-vn/SKILL.md",
-      "sha256": "638361d1ec5583376a938c62fa2305b477232b18cc8cedb9c29e04e341e5daf2",
-      "bytes": 2441
+      "sha256": "e2c17654f67ae4d8dc998f8c1adb9a6f25ea97f141909d1635a3f848e05d5468",
+      "bytes": 3341
     },
     {
       "path": ".agents/skills/arjun988-genre-narrative-vn/references/vn-backgrounds.md",
@@ -2091,8 +2091,8 @@
     },
     {
       "path": ".agents/skills/arjun988-genre-open-world-sandbox/SKILL.md",
-      "sha256": "98fda43e671d08cb79631f3abaa05cd9caf2f2c90c106e6272a2213c5b918982",
-      "bytes": 2448
+      "sha256": "b384d520b6ae7df7142f0879f35dde66586411d59ef63aa8745efa45c1ba74c6",
+      "bytes": 3353
     },
     {
       "path": ".agents/skills/arjun988-genre-open-world-sandbox/references/open-world-landmarks.md",
@@ -2106,8 +2106,8 @@
     },
     {
       "path": ".agents/skills/arjun988-genre-puzzle-platformer/SKILL.md",
-      "sha256": "6f486afc5276f242b93906c52914c571f9d4bf6dd68f70de18b7a66dde94b1d4",
-      "bytes": 2406
+      "sha256": "194fe0089a841d14ed90fe40647c183a1a1109a17db92d9c4f96acf6c7a2bae6",
+      "bytes": 3303
     },
     {
       "path": ".agents/skills/arjun988-genre-puzzle-platformer/references/platform-readability.md",
@@ -2121,8 +2121,8 @@
     },
     {
       "path": ".agents/skills/arjun988-genre-racing-sports/SKILL.md",
-      "sha256": "8d6463ccc59d4b4982a339b164dbb12ae4db6d5e91fd231ca293065727770e0d",
-      "bytes": 2392
+      "sha256": "a552502f159d20bd43ded96f6a3b20051a7ed8196ad3dc240f809862ffdba7e7",
+      "bytes": 3295
     },
     {
       "path": ".agents/skills/arjun988-genre-racing-sports/references/speed-readability.md",
@@ -2136,8 +2136,8 @@
     },
     {
       "path": ".agents/skills/arjun988-genre-rpg/SKILL.md",
-      "sha256": "f39a50f856130a15e1518a0396021364782332ddce0170f0d8c078b02264c327",
-      "bytes": 2398
+      "sha256": "6c5293500656e5e246f3536e65d75ff31dddb7e26d311e731a4c8e41a188ffbf",
+      "bytes": 3289
     },
     {
       "path": ".agents/skills/arjun988-genre-rpg/references/rpg-subtypes.md",
@@ -2151,8 +2151,8 @@
     },
     {
       "path": ".agents/skills/arjun988-genre-shooter/SKILL.md",
-      "sha256": "edc83a5e53a52aaf39365325c2acf9dcfab2f6640816e441dc8d1b480fb010a6",
-      "bytes": 2445
+      "sha256": "10118050c91684245ced595f287b6e418e49f42fe7964fba23fb92857464e3d7",
+      "bytes": 3323
     },
     {
       "path": ".agents/skills/arjun988-genre-shooter/references/br-extraction.md",
@@ -2171,8 +2171,8 @@
     },
     {
       "path": ".agents/skills/arjun988-genre-soulslike/SKILL.md",
-      "sha256": "7cd6ef641f4ba5d86d5c9792cd283ac31f4435a45b8a6c6457bb2dee1cc0d06a",
-      "bytes": 2462
+      "sha256": "6bce92b5f5d9aa6064914aeca2dc2390329ed196ebe22168e058d30bf754dca7",
+      "bytes": 3344
     },
     {
       "path": ".agents/skills/arjun988-genre-soulslike/references/souls-spaces.md",
@@ -2186,8 +2186,8 @@
     },
     {
       "path": ".agents/skills/arjun988-genre-stealth/SKILL.md",
-      "sha256": "2082e7c5b35eb1a2da5e16211291a84ac22f4d5742e10b4819a717750debd957",
-      "bytes": 2366
+      "sha256": "85a588afea21c0606ab5018cadd573250751999df080841571b456ff7a970b0f",
+      "bytes": 3258
     },
     {
       "path": ".agents/skills/arjun988-genre-stealth/references/stealth-layout.md",
@@ -2201,8 +2201,8 @@
     },
     {
       "path": ".agents/skills/arjun988-genre-strategy-sim/SKILL.md",
-      "sha256": "87b1e032e87f2969e5a94c7800601b57a93ce7decc66a9a74acf7db59b01ae1e",
-      "bytes": 2493
+      "sha256": "55fdcc7976b96baccfce6008e1813059964b73a7c49cef010c7a1d3aceb8224b",
+      "bytes": 3378
     },
     {
       "path": ".agents/skills/arjun988-genre-strategy-sim/references/sim-props.md",
@@ -2221,8 +2221,8 @@
     },
     {
       "path": ".agents/skills/arjun988-genre-survival/SKILL.md",
-      "sha256": "a970145460a48e1c2ed062fb29a0ba45a7e8d48eebaf554c863fda8f9ab4a743",
-      "bytes": 2432
+      "sha256": "cf84a7d306be9e6018d4d8962ad1e3357c8b30212df3b1d3238ab33645793c0b",
+      "bytes": 3303
     },
     {
       "path": ".agents/skills/arjun988-genre-survival/references/survival-reads.md",
@@ -2236,8 +2236,8 @@
     },
     {
       "path": ".agents/skills/arjun988-geometry-nodes/SKILL.md",
-      "sha256": "add8d1863194c2cc7eeac580e7b967a8ee596616a0ad5487f2c589b8f2402feb",
-      "bytes": 5740
+      "sha256": "9f6299060818936dbc3e54653df7ffe7d64c317202ce870cc7e34a124f6b0ae0",
+      "bytes": 6447
     },
     {
       "path": ".agents/skills/arjun988-geometry-nodes/references/building-generators.md",
@@ -2256,8 +2256,8 @@
     },
     {
       "path": ".agents/skills/arjun988-godot-export/SKILL.md",
-      "sha256": "d1645b2040eddcd1bee24d7fdecc4d7f328721327da12386d2b3a88dde3aa75d",
-      "bytes": 3745
+      "sha256": "dfd54b16624aec0b4beb1e184c223c0e00638433df0755db57dcfb68e68b4288",
+      "bytes": 4632
     },
     {
       "path": ".agents/skills/arjun988-godot-export/references/godot-checklist.md",
@@ -2271,8 +2271,8 @@
     },
     {
       "path": ".agents/skills/arjun988-hair-groom/SKILL.md",
-      "sha256": "eeec857d480e01ce5083f9fa27ed1727091c3b6ad688056d9282eba09ef4c197",
-      "bytes": 4519
+      "sha256": "9e34409d4996ab6b03103ccf96445227a449c0e2528b8e22aabfc7aaec35c465",
+      "bytes": 5357
     },
     {
       "path": ".agents/skills/arjun988-hair-groom/references/cinematic-vs-game.md",
@@ -2296,8 +2296,8 @@
     },
     {
       "path": ".agents/skills/arjun988-hand-painted-style/SKILL.md",
-      "sha256": "d7c6d9e4e5458333876a812fc7bb0d2f2dcc7de36da8ecf150bcd2ee13b6ff3d",
-      "bytes": 2556
+      "sha256": "6a89e371a52630246fb0563e69a2cde27c278622e3e74c50d38b86f4e38f7e74",
+      "bytes": 3396
     },
     {
       "path": ".agents/skills/arjun988-hand-painted-style/references/paint-workflow.md",
@@ -2311,8 +2311,8 @@
     },
     {
       "path": ".agents/skills/arjun988-hard-surface/SKILL.md",
-      "sha256": "acd71307dcd4810a302be88a1e5e51a3e4165772120378ae78d7344974d0bf34",
-      "bytes": 7470
+      "sha256": "914ad9c7a1159564124e7b3a33f7248ce745e4da0bd498b83b614ac2e37a0774",
+      "bytes": 8159
     },
     {
       "path": ".agents/skills/arjun988-hard-surface/references/boolean-workflow.md",
@@ -2331,8 +2331,8 @@
     },
     {
       "path": ".agents/skills/arjun988-hd-2d-style/SKILL.md",
-      "sha256": "43911685e80aceb739bc6cde236f8632f29a3c9c8cabf58a8904ceacd96ef414",
-      "bytes": 2558
+      "sha256": "62b938d78b467461ebde057c8989e29f0353fab7b426ee8a617e25e08862affb",
+      "bytes": 3395
     },
     {
       "path": ".agents/skills/arjun988-hd-2d-style/references/hd2d-stack.md",
@@ -2346,8 +2346,8 @@
     },
     {
       "path": ".agents/skills/arjun988-historical-worlds/SKILL.md",
-      "sha256": "28d2e31d60552c786b39e0991e88061a410821b77134f46c7895b111c2baac8f",
-      "bytes": 2648
+      "sha256": "d9a8d195686a9a20b6288974f2819b3231edb2ac1a4e9d68764b4a06acc032b7",
+      "bytes": 3440
     },
     {
       "path": ".agents/skills/arjun988-historical-worlds/references/military-eras.md",
@@ -2366,8 +2366,8 @@
     },
     {
       "path": ".agents/skills/arjun988-horror-style/SKILL.md",
-      "sha256": "7eaf29e505294c71c6bcbe6b3cc2e216eb4c5f8b9cc7f9373757b75ee173c51b",
-      "bytes": 6899
+      "sha256": "444c2eaa41fe17d8ee2ca46ccd21c7623af17554af7d71490cf7173d781da2d8",
+      "bytes": 7628
     },
     {
       "path": ".agents/skills/arjun988-horror-style/references/analog-props.md",
@@ -2386,8 +2386,8 @@
     },
     {
       "path": ".agents/skills/arjun988-indie-horror-aesthetics/SKILL.md",
-      "sha256": "16fe6b51256d1bb96e2d29a612f577d9fddb73b2c401c8b8bc221278b905089d",
-      "bytes": 2698
+      "sha256": "756235122fa7c9a731c9393cc179334d28e1d66b6d8bcf471a51147dead2d41f",
+      "bytes": 3506
     },
     {
       "path": ".agents/skills/arjun988-indie-horror-aesthetics/references/corporate-horror.md",
@@ -2421,8 +2421,8 @@
     },
     {
       "path": ".agents/skills/arjun988-isometric-style/SKILL.md",
-      "sha256": "337fe85913bc9e99c03f099c852a0541b344097fea8068f4ca21cc3968f19bfe",
-      "bytes": 3877
+      "sha256": "6fac24c04be9898334ef924291ad2711a964ab614f151efd93f79da50525292b",
+      "bytes": 4688
     },
     {
       "path": ".agents/skills/arjun988-isometric-style/references/iso-camera.md",
@@ -2441,8 +2441,8 @@
     },
     {
       "path": ".agents/skills/arjun988-lighting/SKILL.md",
-      "sha256": "d6fb0e2ea0aea9d7699994525a6b78815dd40d19c0544004be75945ad1d5e61f",
-      "bytes": 5560
+      "sha256": "49165b00bc99a637cd397d2882a4b1bf372b80698e11c0d9fb3df8efa855d532",
+      "bytes": 6260
     },
     {
       "path": ".agents/skills/arjun988-lighting/references/cinematic-light-rigs.md",
@@ -2461,8 +2461,8 @@
     },
     {
       "path": ".agents/skills/arjun988-liminal-space-style/SKILL.md",
-      "sha256": "8df2d03180ff1640737757e2f337ce5deb431a333e70838f2869f955ab99e3a1",
-      "bytes": 2746
+      "sha256": "b664f51e4950c188a30930e09194d9d626c2065c6312debb95ad95ae198408cd",
+      "bytes": 3574
     },
     {
       "path": ".agents/skills/arjun988-liminal-space-style/references/backrooms.md",
@@ -2481,8 +2481,8 @@
     },
     {
       "path": ".agents/skills/arjun988-lod-pipeline/SKILL.md",
-      "sha256": "045e015073e11b96f50716f2aa2f0c2a309b7b7438113cce4c55253aed02d1cc",
-      "bytes": 4216
+      "sha256": "ccb14180785d8bf68414a4648b870527822a12b6505b7724c1cfeaf97964801c",
+      "bytes": 5123
     },
     {
       "path": ".agents/skills/arjun988-lod-pipeline/references/lod-budgets.md",
@@ -2501,8 +2501,8 @@
     },
     {
       "path": ".agents/skills/arjun988-lookdev/SKILL.md",
-      "sha256": "fb9356cc997c43c527cc9159867815de4fac4172fe67148679fb72907bf95e13",
-      "bytes": 3877
+      "sha256": "1a5a57e21513e4ac8b6860fcc56eb7a044ecb906d1dd324d683f0f4e9477a1e1",
+      "bytes": 4637
     },
     {
       "path": ".agents/skills/arjun988-lookdev/references/lookdev-checklist.md",
@@ -2521,8 +2521,8 @@
     },
     {
       "path": ".agents/skills/arjun988-lowpoly-style/SKILL.md",
-      "sha256": "e750d7f80ace02ddf70da5d30582a4449a7c699e34e12a46128bcb3ea38bad07",
-      "bytes": 5701
+      "sha256": "e7aa115481c63cba277e18aafd2d3ef5e839a3a28cbcf4ceb814ba8d73fb2d70",
+      "bytes": 6463
     },
     {
       "path": ".agents/skills/arjun988-lowpoly-style/references/ps1-aesthetic.md",
@@ -2536,8 +2536,8 @@
     },
     {
       "path": ".agents/skills/arjun988-manga-style/SKILL.md",
-      "sha256": "e6d1e4020eb66b1e99024370de6c95ae65eb9045b4babeaa8a1087738536429b",
-      "bytes": 2696
+      "sha256": "0964abdca0cfd326f35cb80791cf5df7beeb144cc7ad00d3ffc29a31181b4a28",
+      "bytes": 3518
     },
     {
       "path": ".agents/skills/arjun988-manga-style/references/manga-value-design.md",
@@ -2551,8 +2551,8 @@
     },
     {
       "path": ".agents/skills/arjun988-mascot-puppet-horror/SKILL.md",
-      "sha256": "d7f343293455c7bdf06f332b5536e5352e02b44f8b18336b65a4400e5544a405",
-      "bytes": 2697
+      "sha256": "0c5fee03688050f8e3c3ad951bcce139b4a6555674caaaade3d7500b180d7841",
+      "bytes": 3521
     },
     {
       "path": ".agents/skills/arjun988-mascot-puppet-horror/references/mascot-cues.md",
@@ -2566,8 +2566,8 @@
     },
     {
       "path": ".agents/skills/arjun988-materials/SKILL.md",
-      "sha256": "f145b59b814300d44f8dca06847c96f53a85e0320cd2444c40e3a739b6204ce8",
-      "bytes": 5711
+      "sha256": "da1d27bbaeecf4ca2796477c79fe300701bdf1d3ebca00037d4129279982d3ed",
+      "bytes": 6403
     },
     {
       "path": ".agents/skills/arjun988-materials/references/procedural-patterns.md",
@@ -2586,8 +2586,8 @@
     },
     {
       "path": ".agents/skills/arjun988-minimalist-style/SKILL.md",
-      "sha256": "b633bf0b918159f6e841f053b4f491237f2f650a3794263804a335e194665461",
-      "bytes": 2491
+      "sha256": "2c098c32cb0fae8309f22e8b312fcb53f8e208185a8d5d88cbd82bec1dc69f37",
+      "bytes": 3335
     },
     {
       "path": ".agents/skills/arjun988-minimalist-style/references/reduction-rules.md",
@@ -2601,8 +2601,8 @@
     },
     {
       "path": ".agents/skills/arjun988-neon-retrofuturism/SKILL.md",
-      "sha256": "a84b28b31fd743f036e6370dab24cc2a92f3dd5f955809c1991a099a19078af4",
-      "bytes": 2416
+      "sha256": "c104be22cd89dc2bc8a34b78c88feb6c941347dc2e6007152bbd75148fc9ddbd",
+      "bytes": 3252
     },
     {
       "path": ".agents/skills/arjun988-neon-retrofuturism/references/synthwave.md",
@@ -2621,8 +2621,8 @@
     },
     {
       "path": ".agents/skills/arjun988-noir-style/SKILL.md",
-      "sha256": "dc449c1ae11ea88f630f9a1604e050349c914242df68f85a58953d2bfd344916",
-      "bytes": 2559
+      "sha256": "9c4ffda22b6aa195bd05ba1976ed694cacf92c79a9c0747f24d329f78c5d0b52",
+      "bytes": 3386
     },
     {
       "path": ".agents/skills/arjun988-noir-style/references/noir-lighting.md",
@@ -2636,8 +2636,8 @@
     },
     {
       "path": ".agents/skills/arjun988-painterly-style/SKILL.md",
-      "sha256": "56595301d73b18c384a7b53f2a679ebba7b56aac35b195000b0323dcec1af551",
-      "bytes": 2673
+      "sha256": "4f9fa24e747905168d50a3482027b51d77337244a44e1ddd23ed73f489bf7483",
+      "bytes": 3491
     },
     {
       "path": ".agents/skills/arjun988-painterly-style/references/oil-painting.md",
@@ -2656,8 +2656,8 @@
     },
     {
       "path": ".agents/skills/arjun988-physics-sim/SKILL.md",
-      "sha256": "0317bdc43799bc78f208d262841be968566dd74f44fabf110325aca42e1a3356",
-      "bytes": 4349
+      "sha256": "90ded83229e19011e443751952559e4188a68ac0d4a004f3e014656ddd8dfa74",
+      "bytes": 5233
     },
     {
       "path": ".agents/skills/arjun988-physics-sim/references/destruction-pipeline.md",
@@ -2681,8 +2681,8 @@
     },
     {
       "path": ".agents/skills/arjun988-pixel-art-style/SKILL.md",
-      "sha256": "4f0d3e688d634dc9005dc599a156ad2d77c4d84704e48fafce9efe6ee8c2c087",
-      "bytes": 2687
+      "sha256": "92467910e0cbbc659ca6b2928997d376be185b3703428cfc60ea92b174f8b218",
+      "bytes": 3502
     },
     {
       "path": ".agents/skills/arjun988-pixel-art-style/references/texel-rules.md",
@@ -2696,8 +2696,8 @@
     },
     {
       "path": ".agents/skills/arjun988-procedural-modeling/SKILL.md",
-      "sha256": "870984bdf7d04b996b1538bbc38c6b9d6712f5ba425b46e0d004a03288ee1277",
-      "bytes": 5447
+      "sha256": "c1205f7087a91bf4be01bdba5e3b4aa203b47fa639a322823623238c5906876a",
+      "bytes": 6179
     },
     {
       "path": ".agents/skills/arjun988-prop-artist/LICENSE",
@@ -2706,8 +2706,8 @@
     },
     {
       "path": ".agents/skills/arjun988-prop-artist/SKILL.md",
-      "sha256": "a9830fa5b6645c6dce024f34545b9ac42debc2d282541835ac94f6ff25344d5b",
-      "bytes": 4773
+      "sha256": "2a72862b125959d4068b2f23f0daf94edef301ac36a449dc4e7c978c81764c21",
+      "bytes": 5500
     },
     {
       "path": ".agents/skills/arjun988-prop-artist/references/everyday-prop-checklist.md",
@@ -2731,8 +2731,8 @@
     },
     {
       "path": ".agents/skills/arjun988-psx-horror-style/SKILL.md",
-      "sha256": "4b705b919b934d67e6384e43926a1cc4ac90894c38c03ef1b2bccaf9d0150eb3",
-      "bytes": 4245
+      "sha256": "a2dad91b13339cf4931f0f86f9158db18939b3f0e39c3210df151c2df2376c02",
+      "bytes": 5057
     },
     {
       "path": ".agents/skills/arjun988-psx-horror-style/references/psx-horror-budgets.md",
@@ -2751,8 +2751,8 @@
     },
     {
       "path": ".agents/skills/arjun988-qa-review/SKILL.md",
-      "sha256": "738ab886dddcbc9414340881b16a9aac7a396f58f598909a510dbd0f7ac646da",
-      "bytes": 4215
+      "sha256": "7735426ba038850dfc8c148d3b43fcb284c0ccb269541dd5e4214754fb7602d8",
+      "bytes": 4964
     },
     {
       "path": ".agents/skills/arjun988-qa-review/references/qa-verdict-template.md",
@@ -2771,8 +2771,8 @@
     },
     {
       "path": ".agents/skills/arjun988-realistic-style/SKILL.md",
-      "sha256": "0ab5fc2233dade532b850815a29e6312830d7489484fd1673e89cfc6b13c4055",
-      "bytes": 5975
+      "sha256": "c07da7d89ff75476214187a5f274b8b7225de448992e1109f649ec1b7d45cac7",
+      "bytes": 6739
     },
     {
       "path": ".agents/skills/arjun988-realistic-style/references/pbr-values.md",
@@ -2791,8 +2791,8 @@
     },
     {
       "path": ".agents/skills/arjun988-rendering/SKILL.md",
-      "sha256": "df0fd8d25330b3fe865041cedba853f383105c31d24d76c94a0ea2c5bf1bd34b",
-      "bytes": 6605
+      "sha256": "4a9546eeda17d99b2bd4313002586cf01513e7f4bb12b6cb3893d06f874d01cd",
+      "bytes": 7302
     },
     {
       "path": ".agents/skills/arjun988-rendering/references/npr-rendering.md",
@@ -2811,8 +2811,8 @@
     },
     {
       "path": ".agents/skills/arjun988-retopology/SKILL.md",
-      "sha256": "65fcbd541ae66a80f8ea87c9c872183a7e0a3c2ed0d271e3133b13c203c7391a",
-      "bytes": 5738
+      "sha256": "1c3a70a909d813f2c16934a968f39c9dc3df303a0c0378f9a13128ff900c5156",
+      "bytes": 6423
     },
     {
       "path": ".agents/skills/arjun988-retopology/references/facial-retopo.md",
@@ -2831,8 +2831,8 @@
     },
     {
       "path": ".agents/skills/arjun988-retro-16bit-style/SKILL.md",
-      "sha256": "1aa55635bad5f5337cac2ecca7b74a2013910682b6495b1af400dbb0bc8248aa",
-      "bytes": 2362
+      "sha256": "9016983c988714a9cc0b6ff0946cf5052aab10f475ac9d9815b0a25eb9297618",
+      "bytes": 3204
     },
     {
       "path": ".agents/skills/arjun988-retro-16bit-style/references/sixteen-bit-notes.md",
@@ -2846,8 +2846,8 @@
     },
     {
       "path": ".agents/skills/arjun988-retro-8bit-style/SKILL.md",
-      "sha256": "d113eb4743571896cca30c4a202876589a409f260d42af1e1fe9ee6191ced507",
-      "bytes": 2440
+      "sha256": "4a309b9a34075a63735b04dfd048a9dae9ad38c91a5d29658fc5ba1359d104cc",
+      "bytes": 3295
     },
     {
       "path": ".agents/skills/arjun988-retro-8bit-style/references/eight-bit-constraints.md",
@@ -2861,8 +2861,8 @@
     },
     {
       "path": ".agents/skills/arjun988-rigging/SKILL.md",
-      "sha256": "af5ce76541e52a0e68a26806c201fa4ddd2c561ae07aca214f4da1e6a096c890",
-      "bytes": 5646
+      "sha256": "172746c31a7ef5adda83dc055957d31348905c92a821bf11720e8f4d90edc0fa",
+      "bytes": 6478
     },
     {
       "path": ".agents/skills/arjun988-rigging/references/humanoid-rig.md",
@@ -2881,8 +2881,8 @@
     },
     {
       "path": ".agents/skills/arjun988-scene-assembly/SKILL.md",
-      "sha256": "81f4aac6f1ffe982b255acf0b6889e4bf669bce8a2822fece09fce267e359809",
-      "bytes": 4146
+      "sha256": "054937e13f00f737083dba6807af6bc6fd829cfed07a6a65b41b86ccd13193ed",
+      "bytes": 4916
     },
     {
       "path": ".agents/skills/arjun988-scene-assembly/references/collection-template.md",
@@ -2901,8 +2901,8 @@
     },
     {
       "path": ".agents/skills/arjun988-sci-fi-punk-worlds/SKILL.md",
-      "sha256": "da280123060bcbb828cd0fa6d510c342e802e51b46acf8857049e8acd8c79f2a",
-      "bytes": 2666
+      "sha256": "fb24d60e6c7543644862538020feb2dad95308fa40659272b4f5c43141d3098e",
+      "bytes": 3471
     },
     {
       "path": ".agents/skills/arjun988-sci-fi-punk-worlds/references/cyberpunk.md",
@@ -2936,8 +2936,8 @@
     },
     {
       "path": ".agents/skills/arjun988-sculpting/SKILL.md",
-      "sha256": "3869f0f940427b3d629f2fc2eb157cba1d15cb9d751a358964461562bb42c6c0",
-      "bytes": 6103
+      "sha256": "b428d1257ae85d153be0cf68588e922fcf4c582c8c9b10a130855d47c5e7c4ba",
+      "bytes": 6893
     },
     {
       "path": ".agents/skills/arjun988-sculpting/references/brush-guide.md",
@@ -2951,8 +2951,8 @@
     },
     {
       "path": ".agents/skills/arjun988-set-dressing/SKILL.md",
-      "sha256": "4ea85eb6637536e24ad17f009542a25a50988b6539bab366ceff15a782324aa1",
-      "bytes": 3896
+      "sha256": "1034d21b2a1139f7f3a70ba57eca9652bfe0f171d12adfa07f931fb8ccd74663",
+      "bytes": 4756
     },
     {
       "path": ".agents/skills/arjun988-set-dressing/references/density-map.md",
@@ -2971,8 +2971,8 @@
     },
     {
       "path": ".agents/skills/arjun988-stop-motion-craft-style/SKILL.md",
-      "sha256": "63f79ab8f92f125fabed8b0f961972efbbaae1167bb685d645089f3ab2901997",
-      "bytes": 2689
+      "sha256": "48b85ad34a507311a82257ceaeccb6973a92d2afe548e3fb8af3517fa079ae6a",
+      "bytes": 3539
     },
     {
       "path": ".agents/skills/arjun988-stop-motion-craft-style/references/claymation.md",
@@ -2991,8 +2991,8 @@
     },
     {
       "path": ".agents/skills/arjun988-stylized-style/SKILL.md",
-      "sha256": "1b52d8c3647207621ac860f1f2fa5501efe6e5b664f7a1924ed61bdd63439f36",
-      "bytes": 6247
+      "sha256": "3ec6bb1e3d5d861193bc66cca33bb31457a7e79117c77e2b49d5266d531d662f",
+      "bytes": 7015
     },
     {
       "path": ".agents/skills/arjun988-stylized-style/references/npr-shaders.md",
@@ -3011,8 +3011,8 @@
     },
     {
       "path": ".agents/skills/arjun988-texture-workflow/SKILL.md",
-      "sha256": "e2d8a3a611672b2e07ffd7a9de20723794387a0d79bc61c837098d2a1bcada9b",
-      "bytes": 5879
+      "sha256": "c6b31a3ae2a86aca72c7ea51713dcabc5f0331aca9f5b930a8ffe90c4a973a47",
+      "bytes": 6590
     },
     {
       "path": ".agents/skills/arjun988-texture-workflow/references/bake-troubleshooting.md",
@@ -3031,8 +3031,8 @@
     },
     {
       "path": ".agents/skills/arjun988-unity-export/SKILL.md",
-      "sha256": "c899f30a6187f4fc7b74f64b986f853ba45786ec68da36d937059e57f4bdc129",
-      "bytes": 4260
+      "sha256": "c37b3e7ddf924e8e6334062092d7789ace3afec7ebc4a0840ad3c8a24d80c7fc",
+      "bytes": 5156
     },
     {
       "path": ".agents/skills/arjun988-unity-export/references/unity-checklist.md",
@@ -3051,8 +3051,8 @@
     },
     {
       "path": ".agents/skills/arjun988-unreal-export/SKILL.md",
-      "sha256": "d229883d4052f6a6322f05dd5508301cd145d93b41303cc27243090a5ffe53bf",
-      "bytes": 4305
+      "sha256": "322ad68c6ef75a48d4bbf07636230240f8d7f295b3c46dac53bffc3a68693224",
+      "bytes": 5188
     },
     {
       "path": ".agents/skills/arjun988-unreal-export/references/ucx-naming.md",
@@ -3071,8 +3071,8 @@
     },
     {
       "path": ".agents/skills/arjun988-uv-workflow/SKILL.md",
-      "sha256": "c7d655409a7d0b117d95abb04f5b2cf17f33fc5211e0796e151a349730304987",
-      "bytes": 6075
+      "sha256": "359cfa311dc31d1099a1f2c38c1db8f72195229b4f127f0f9900dfd2b11295fe",
+      "bytes": 6781
     },
     {
       "path": ".agents/skills/arjun988-uv-workflow/references/texel-density.md",
@@ -3091,8 +3091,8 @@
     },
     {
       "path": ".agents/skills/arjun988-vector-style/SKILL.md",
-      "sha256": "1e25d21f2f87662fee6a202949a373c2fd2931a15de5f8750008b20a90ffc039",
-      "bytes": 2344
+      "sha256": "dc622200dae23f8312476900b266e4a59c16225e314b7b47954b7b6c078cc0b7",
+      "bytes": 3196
     },
     {
       "path": ".agents/skills/arjun988-vector-style/references/vector-rules.md",
@@ -3106,8 +3106,8 @@
     },
     {
       "path": ".agents/skills/arjun988-vegetation-artist/SKILL.md",
-      "sha256": "735345555fa7a3f1762184b078c439cf631e54bfa1e88e331e1bb7d40a2b5b13",
-      "bytes": 3845
+      "sha256": "eaa7180007dc4842d8c3172207749b598082901489af87ee6ebbf30578a4cce8",
+      "bytes": 4624
     },
     {
       "path": ".agents/skills/arjun988-vegetation-artist/references/leaf-atlas.md",
@@ -3131,8 +3131,8 @@
     },
     {
       "path": ".agents/skills/arjun988-vehicle-artist/SKILL.md",
-      "sha256": "af4e8a284d27c7ea586410aa2539963ce75ee23d3800b793d0d23bc050352bca",
-      "bytes": 4861
+      "sha256": "17fe452f1c2f02d376f6fe770f434a0020febc030045dc26a40ffb6b8f09da01",
+      "bytes": 5618
     },
     {
       "path": ".agents/skills/arjun988-vehicle-artist/references/proportion-blockout.md",
@@ -3156,8 +3156,8 @@
     },
     {
       "path": ".agents/skills/arjun988-vfx-fx/SKILL.md",
-      "sha256": "a5b4998db351522a640300de8b6a7bf13781abb9672a150c11a9b802eff9db99",
-      "bytes": 4349
+      "sha256": "3b297b01a57704ca5cac247839dcaa6ef398f02311b14121a5d10d1db8a5cc9f",
+      "bytes": 5121
     },
     {
       "path": ".agents/skills/arjun988-vfx-fx/references/fx-timing-brief.md",
@@ -3181,8 +3181,8 @@
     },
     {
       "path": ".agents/skills/arjun988-visual-console-eras/SKILL.md",
-      "sha256": "29dbdee220672cfcf9ecb19bd93596a63ea8ee35fe6d33172bad4f26db00e239",
-      "bytes": 2480
+      "sha256": "f793a87ae2be2d62fdbd203f7c70d139231661532f4b73c6c024fbcfa7a658e5",
+      "bytes": 3313
     },
     {
       "path": ".agents/skills/arjun988-visual-console-eras/references/crt-vhs-film.md",
@@ -3206,8 +3206,8 @@
     },
     {
       "path": ".agents/skills/arjun988-voxel-style/SKILL.md",
-      "sha256": "394557c833df73422516c554d7da534be0aee8846398633b69832402fb52148e",
-      "bytes": 3818
+      "sha256": "7eccd9de80f3758ad5a8a8f5d60eddd795e6e67f14ac4b76ecc67a92dbdd7e0e",
+      "bytes": 4647
     },
     {
       "path": ".agents/skills/arjun988-voxel-style/references/voxel-characters.md",
@@ -3373,9 +3373,19 @@
     "Shared references copied and sibling paths adapted",
     "Related-skill aliases normalized; duplicate director metadata.role uses last value",
     "Upstream MIT license included per Skill/shared reference directory",
-    "Normalized upstream trailing whitespace/extra EOF blank lines in four Markdown files before commit; source hashes unchanged"
+    "Normalized upstream trailing whitespace/extra EOF blank lines in four Markdown files before commit; source hashes unchanged",
+    "Project routing update: primary/secondary/style/reserve descriptions and local routing boundary; MCP-only, manual website upload without CSV; arjun988 director is advisor. Original source/license hashes retained."
   ],
   "vendor_code_executed": false,
   "mcp_or_blender_installed": false,
-  "existing_files_replaced": false
+  "existing_files_replaced": false,
+  "post_install_updates": [
+    {
+      "date": "2026-11-29",
+      "scope": "project Skill descriptions/routing only",
+      "routing_document": "docs/skill-routing.md",
+      "source_files_changed": false,
+      "vendor_scripts_executed": false
+    }
+  ]
 }

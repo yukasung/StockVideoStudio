@@ -3,6 +3,11 @@ name: stock-video-validator
 description: Review StockVideoStudio Preview evidence, interpret versioned loop/quality measurements and prepare exact human approval packets. Separate measured failures, unresolved coverage and artistic intent; never approve its own subjective judgments or bypass technical guards.
 ---
 
+## Project routing
+
+Read the [Skill routing map](../../../docs/skill-routing.md). `stock-video-studio` remains the only entry point; this core Skill retains its existing responsibility and approval boundaries. Select one primary technical reference for each needed concern. Consult secondary references only for a named gap/comparison; style references are conditional and reserve references are outside the default MVP route. No auxiliary Skill claims jobs or creates approvals. MCP-only and Manual Upload through the website one file at a time, **no CSV**, remain mandatory.
+
+
 # Stock video validator
 
 Read AGENTS.md, [validation](../../../docs/validation.md) and [Phase 4 contracts](../../../docs/phase-4-previews.md). Return interpretation/evidence through stock-video-studio. Python owns file/video/hash/state checks; this Skill does not submit work, advance jobs independently or invent human confirmation.

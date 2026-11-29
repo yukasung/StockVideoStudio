@@ -3,6 +3,11 @@ name: stock-video-studio
 description: Coordinate StockVideoStudio through guarded services for concept/reference, Blender scenes, Preview/render delivery, metadata/local preparation, bounded batches and local Adobe Stock preparation for manual website upload without CSV. Use as the primary animation entry point; actual production and submission retain their own gates.
 ---
 
+## Project routing
+
+Read the [Skill routing map](../../../docs/skill-routing.md). `stock-video-studio` remains the only entry point; this core Skill retains its existing responsibility and approval boundaries. Select one primary technical reference for each needed concern. Consult secondary references only for a named gap/comparison; style references are conditional and reserve references are outside the default MVP route. No auxiliary Skill claims jobs or creates approvals. MCP-only and Manual Upload through the website one file at a time, **no CSV**, remain mandatory.
+
+
 # StockVideoStudio
 
 **Current Blender transport: MCP required.** Read [Blender MCP decision](../../../docs/blender-mcp.md). The adapter is not implemented and no Blender MCP tool/server is selected or connected. Existing CLI production recipes below are historical; do not run their Blender processes or bypass service guards by calling MCP mutations independently. Missing MCP blocks Blender work with no CLI/UI fallback. This decision authorizes no installation, connection, Blender launch or production; Manual Upload remains unchanged.
@@ -74,7 +79,7 @@ Concept/reference review commands record trusted local human decisions; never in
 
 Phase 4 calibration/Preview approvals need their own exact evidence binding and actual human decision. Do not invoke them because implementation was requested. Production FFmpeg inspection rejects fixture-scoped calibration. Preview approval never grants render budget or starts final rendering; Phase 3 actual acceptance and real Preview acceptance remain waiting.
 
-Phase 6–8 implementation does not waive deferred Phase 3–5 actual acceptance. Local generic_prepared is not full MVP certification. Actual Adobe activation/preparation requires rechecking official sources, explicit rights/AI classification and genuine media evidence. The user chose manual upload only. Do not configure SFTP/credentials, call a transport or automate browser uploading. Prepare local video/CSV packages and record outcomes only when the user reports them. Retired real send paths are blocked even with old authorizations; legacy receipt inspection/reconciliation stays local. Batch dispatch only invokes existing exact-job services; additional templates/providers remain disabled/unconfigured until their own evidence/scope exists.
+Phase 6–8 implementation does not waive deferred Phase 3–5 actual acceptance. Local generic_prepared is not full MVP certification. Actual Adobe activation/preparation requires rechecking official sources, explicit rights/AI classification and genuine media evidence. The user chose manual upload only. Do not configure SFTP/credentials, call a transport or automate browser uploading. Prepare local videos and copy-ready approved metadata without CSV and record outcomes only when the user reports them. Retired real send paths are blocked even with old authorizations; legacy receipt inspection/reconciliation stays local. Batch dispatch only invokes existing exact-job services; additional templates/providers remain disabled/unconfigured until their own evidence/scope exists.
 
 The user also installed [28 auxiliary Blender Skills](../../../docs/blender-skills-integration.md) from EL4CTEO. The nine core responsibilities remain unchanged. Delegate technical proposals through blender-director; consult blender-core and suitable auxiliary references without adopting their headless/CLI fallback or automatic script-execution recipes. Their local integration boundaries and project guards take precedence. Installation is not Blender/MCP readiness or expanded production authorization.
 

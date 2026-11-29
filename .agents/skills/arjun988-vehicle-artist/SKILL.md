@@ -1,6 +1,6 @@
 ---
 name: arjun988-vehicle-artist
-description: Dedicated vehicle modeling for cars, trucks, aircraft, ships, boats, mechs, and transit assets with proportion, panel flow, and game LOD awareness in Blender via MCP.
+description: StockVideoStudio secondary reference for vehicle artist. Prefer blender-hardsurface-modeling; consult this Skill for a specific uncovered detail or requested comparison, not a duplicate workflow.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: vehicle, car, truck, aircraft, plane, ship, boat, mech, tank, motorcycle, transit, chassis, bodywork
   related-skills: arjun988-hard-surface, arjun988-blender-modeler, arjun988-materials, arjun988-lod-pipeline, arjun988-collision-proxy, arjun988-export-pipeline
 ---
+
+## StockVideoStudio routing priority
+
+Secondary technical reference. Prefer [blender-hardsurface-modeling](../blender-hardsurface-modeling/SKILL.md); consult this Skill only for a specific gap or requested comparison. Keep decisions with `blender-director`. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

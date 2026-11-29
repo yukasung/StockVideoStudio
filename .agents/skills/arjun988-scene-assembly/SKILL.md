@@ -1,6 +1,6 @@
 ---
 name: arjun988-scene-assembly
-description: Large scene layout in Blender with collections, linking, overrides, streaming-friendly organization, and set assembly via MCP.
+description: StockVideoStudio secondary reference for scene assembly. Prefer blender-scene-setup; consult this Skill for a specific uncovered detail or requested comparison, not a duplicate workflow.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: scene assembly, layout, linking, library override, collection instance, level layout, set assembly, outliner organization
   related-skills: arjun988-environment-artist, arjun988-set-dressing, arjun988-blender-modeler, arjun988-lighting, arjun988-qa-review
 ---
+
+## StockVideoStudio routing priority
+
+Secondary technical reference. Prefer [blender-scene-setup](../blender-scene-setup/SKILL.md); consult this Skill only for a specific gap or requested comparison. Keep decisions with `blender-director`. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

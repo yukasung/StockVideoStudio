@@ -1,6 +1,6 @@
 ---
 name: arjun988-psx-horror-style
-description: PS1/PSX-era horror art direction combining low-poly affine textures, limited color depth, fog, and psychological horror staging for Blender assets.
+description: Conditional StockVideoStudio art-direction reference for psx horror style. Consult when the selected concept calls for this style or mood; return proposals through stock-video-director, not a new pipeline.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: PSX horror, PS1 horror, Puppet Combo, retro horror, affine texture, crunchy lowpoly horror, VHS horror
   related-skills: arjun988-horror-style, arjun988-lowpoly-style, arjun988-lighting, arjun988-materials, arjun988-camera-cinematography, arjun988-compositing
 ---
+
+## StockVideoStudio routing priority
+
+Conditional art-direction reference: load only when the selected concept calls for this style/mood. `stock-video-director` handles intent; `blender-director` uses the primary technical references for implementation. This is not another executor. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

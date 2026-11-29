@@ -1,0 +1,884 @@
+{
+  "schema_version": 1,
+  "kind": "instruction-routing-not-runtime-configuration",
+  "entry_point": "stock-video-studio",
+  "core_skills": [
+    "stock-video-studio",
+    "stock-video-director",
+    "stock-video-reference-designer",
+    "blender-director",
+    "stock-video-renderer",
+    "stock-video-validator",
+    "stock-video-converter",
+    "stock-video-metadata",
+    "stock-video-publisher"
+  ],
+  "policy": {
+    "blender_transport": "mcp-only",
+    "upload": "manual-website-one-file-at-a-time",
+    "csv": false,
+    "selection": "one primary technical reference per concern; secondary only for a specific gap or requested comparison",
+    "runtime_authorization": false
+  },
+  "techniques": [
+    {
+      "id": "scene-organization",
+      "label": "Scene organization and copied Template structure",
+      "owner": "blender-director",
+      "primary": "blender-scene-setup",
+      "secondary": [
+        "arjun988-scene-assembly"
+      ]
+    },
+    {
+      "id": "general-modeling",
+      "label": "General modeling and blockout",
+      "owner": "blender-director",
+      "primary": "arjun988-blender-modeler",
+      "secondary": []
+    },
+    {
+      "id": "hard-surface",
+      "label": "Hard-surface geometry and modifiers",
+      "owner": "blender-director",
+      "primary": "blender-hardsurface-modeling",
+      "secondary": [
+        "arjun988-hard-surface",
+        "arjun988-prop-artist",
+        "arjun988-vehicle-artist"
+      ]
+    },
+    {
+      "id": "geometry-nodes",
+      "label": "Geometry Nodes and procedural systems",
+      "owner": "blender-director",
+      "primary": "blender-geometry-nodes",
+      "secondary": [
+        "arjun988-geometry-nodes",
+        "arjun988-procedural-modeling"
+      ]
+    },
+    {
+      "id": "animation",
+      "label": "Keyframes and analytic motion",
+      "owner": "blender-director",
+      "primary": "blender-animation",
+      "secondary": [
+        "arjun988-animation"
+      ]
+    },
+    {
+      "id": "materials",
+      "label": "PBR and procedural materials",
+      "owner": "blender-director",
+      "primary": "blender-pbr-materials",
+      "secondary": [
+        "arjun988-materials"
+      ]
+    },
+    {
+      "id": "texturing",
+      "label": "Texture authoring and surface detail",
+      "owner": "blender-director",
+      "primary": "blender-texturing",
+      "secondary": [
+        "arjun988-texture-workflow"
+      ]
+    },
+    {
+      "id": "lighting",
+      "label": "Lighting and look development",
+      "owner": "blender-director",
+      "primary": "blender-lighting-lookdev",
+      "secondary": [
+        "arjun988-lighting",
+        "arjun988-lookdev"
+      ]
+    },
+    {
+      "id": "camera",
+      "label": "Camera composition and movement",
+      "owner": "blender-director",
+      "primary": "arjun988-camera-cinematography",
+      "secondary": []
+    },
+    {
+      "id": "render-settings",
+      "label": "Eevee render settings and passes",
+      "owner": "stock-video-renderer",
+      "primary": "blender-rendering",
+      "secondary": [
+        "arjun988-rendering"
+      ]
+    },
+    {
+      "id": "compositing",
+      "label": "Compositor planning and visual effects",
+      "owner": "blender-director",
+      "primary": "arjun988-compositing",
+      "secondary": []
+    },
+    {
+      "id": "asset-qa",
+      "label": "Mesh and scene asset diagnostics",
+      "owner": "stock-video-validator",
+      "primary": "blender-asset-qa",
+      "secondary": [
+        "arjun988-qa-review"
+      ]
+    },
+    {
+      "id": "npr",
+      "label": "NPR and toon implementation",
+      "owner": "blender-director",
+      "primary": "blender-stylized-npr",
+      "secondary": []
+    },
+    {
+      "id": "environment",
+      "label": "Environment layout and modular components",
+      "owner": "blender-director",
+      "primary": "blender-environment-kits",
+      "secondary": [
+        "arjun988-environment-artist",
+        "arjun988-vegetation-artist"
+      ]
+    },
+    {
+      "id": "uv",
+      "label": "UV preparation and retopology",
+      "owner": "blender-director",
+      "primary": "blender-retopology-uv",
+      "secondary": [
+        "arjun988-uv-workflow",
+        "arjun988-retopology"
+      ]
+    },
+    {
+      "id": "atmosphere",
+      "label": "Time-of-day lighting and atmosphere",
+      "owner": "blender-director",
+      "primary": "blender-time-of-day",
+      "secondary": []
+    },
+    {
+      "id": "weather",
+      "label": "Analytic weather proposals without simulation baking",
+      "owner": "blender-director",
+      "primary": "blender-weather-fx",
+      "secondary": [
+        "arjun988-vfx-fx"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "arjun988-analog-found-footage-horror",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-animation",
+      "role": "secondary-technical",
+      "technique": "animation",
+      "primary": "blender-animation",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-anime-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-apocalypse-worlds",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-archviz",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-asset-optimization",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-biome-worlds",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-blender-director",
+      "role": "reference-only",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-blender-modeler",
+      "role": "primary-technical",
+      "technique": "general-modeling",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-body-horror-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-brutalist-mood",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-camera-cinematography",
+      "role": "primary-technical",
+      "technique": "camera",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-cartoon-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-character-archetypes",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-character-artist",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-chibi-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-cloth-sim",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-collision-proxy",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-comic-book-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-compositing",
+      "role": "primary-technical",
+      "technique": "compositing",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-cosmic-eldritch-horror",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-cozy-wholesome-mood",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-creature-artist",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-dark-gritty-mood",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-dream-surreal-mood",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-dream-weirdcore-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-environment-artist",
+      "role": "secondary-technical",
+      "technique": "environment",
+      "primary": "blender-environment-kits",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-export-pipeline",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-fantasy-worlds",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-folk-horror-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-frutiger-aero-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-genre-action-combat",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-genre-card-party-idle",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-genre-metroidvania-roguelike",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-genre-narrative-vn",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-genre-open-world-sandbox",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-genre-puzzle-platformer",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-genre-racing-sports",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-genre-rpg",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-genre-shooter",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-genre-soulslike",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-genre-stealth",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-genre-strategy-sim",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-genre-survival",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-geometry-nodes",
+      "role": "secondary-technical",
+      "technique": "geometry-nodes",
+      "primary": "blender-geometry-nodes",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-godot-export",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-hair-groom",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-hand-painted-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-hard-surface",
+      "role": "secondary-technical",
+      "technique": "hard-surface",
+      "primary": "blender-hardsurface-modeling",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-hd-2d-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-historical-worlds",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-horror-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-indie-horror-aesthetics",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-isometric-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-lighting",
+      "role": "secondary-technical",
+      "technique": "lighting",
+      "primary": "blender-lighting-lookdev",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-liminal-space-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-lod-pipeline",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-lookdev",
+      "role": "secondary-technical",
+      "technique": "lighting",
+      "primary": "blender-lighting-lookdev",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-lowpoly-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-manga-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-mascot-puppet-horror",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-materials",
+      "role": "secondary-technical",
+      "technique": "materials",
+      "primary": "blender-pbr-materials",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-minimalist-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-neon-retrofuturism",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-noir-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-painterly-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-physics-sim",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-pixel-art-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-procedural-modeling",
+      "role": "secondary-technical",
+      "technique": "geometry-nodes",
+      "primary": "blender-geometry-nodes",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-prop-artist",
+      "role": "secondary-technical",
+      "technique": "hard-surface",
+      "primary": "blender-hardsurface-modeling",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-psx-horror-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-qa-review",
+      "role": "secondary-technical",
+      "technique": "asset-qa",
+      "primary": "blender-asset-qa",
+      "owner": "stock-video-validator"
+    },
+    {
+      "name": "arjun988-realistic-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-rendering",
+      "role": "secondary-technical",
+      "technique": "render-settings",
+      "primary": "blender-rendering",
+      "owner": "stock-video-renderer"
+    },
+    {
+      "name": "arjun988-retopology",
+      "role": "secondary-technical",
+      "technique": "uv",
+      "primary": "blender-retopology-uv",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-retro-16bit-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-retro-8bit-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-rigging",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-scene-assembly",
+      "role": "secondary-technical",
+      "technique": "scene-organization",
+      "primary": "blender-scene-setup",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-sci-fi-punk-worlds",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-sculpting",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-set-dressing",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-stop-motion-craft-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-stylized-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-texture-workflow",
+      "role": "secondary-technical",
+      "technique": "texturing",
+      "primary": "blender-texturing",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-unity-export",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-unreal-export",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-uv-workflow",
+      "role": "secondary-technical",
+      "technique": "uv",
+      "primary": "blender-retopology-uv",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-vector-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-vegetation-artist",
+      "role": "secondary-technical",
+      "technique": "environment",
+      "primary": "blender-environment-kits",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-vehicle-artist",
+      "role": "secondary-technical",
+      "technique": "hard-surface",
+      "primary": "blender-hardsurface-modeling",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-vfx-fx",
+      "role": "secondary-technical",
+      "technique": "weather",
+      "primary": "blender-weather-fx",
+      "owner": "blender-director"
+    },
+    {
+      "name": "arjun988-visual-console-eras",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "arjun988-voxel-style",
+      "role": "conditional-style",
+      "owner": "stock-video-director"
+    },
+    {
+      "name": "blender-addon-development",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-animation",
+      "role": "primary-technical",
+      "technique": "animation",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-asset-qa",
+      "role": "primary-technical",
+      "technique": "asset-qa",
+      "owner": "stock-video-validator"
+    },
+    {
+      "name": "blender-character-rigging",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-clothing",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-core",
+      "role": "reference-only",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-director",
+      "role": "core",
+      "owner": "stock-video-studio"
+    },
+    {
+      "name": "blender-environment-kits",
+      "role": "primary-technical",
+      "technique": "environment",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-export-pipelines",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-facial-shapekeys",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-game-optimization",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-geometry-nodes",
+      "role": "primary-technical",
+      "technique": "geometry-nodes",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-hair-grooming",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-hardsurface-modeling",
+      "role": "primary-technical",
+      "technique": "hard-surface",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-lighting-lookdev",
+      "role": "primary-technical",
+      "technique": "lighting",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-pbr-materials",
+      "role": "primary-technical",
+      "technique": "materials",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-pipeline-automation",
+      "role": "reference-only",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-rendering",
+      "role": "primary-technical",
+      "technique": "render-settings",
+      "owner": "stock-video-renderer"
+    },
+    {
+      "name": "blender-retopology-uv",
+      "role": "primary-technical",
+      "technique": "uv",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-scene-setup",
+      "role": "primary-technical",
+      "technique": "scene-organization",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-sculpting",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-simulation",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-stylized-npr",
+      "role": "primary-technical",
+      "technique": "npr",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-texture-baking",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-texturing",
+      "role": "primary-technical",
+      "technique": "texturing",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-time-of-day",
+      "role": "primary-technical",
+      "technique": "atmosphere",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-video-editing",
+      "role": "reserve",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-weather-fx",
+      "role": "primary-technical",
+      "technique": "weather",
+      "owner": "blender-director"
+    },
+    {
+      "name": "blender-workflow-recipes",
+      "role": "reference-only",
+      "owner": "blender-director"
+    },
+    {
+      "name": "stock-video-converter",
+      "role": "core",
+      "owner": "stock-video-studio"
+    },
+    {
+      "name": "stock-video-director",
+      "role": "core",
+      "owner": "stock-video-studio"
+    },
+    {
+      "name": "stock-video-metadata",
+      "role": "core",
+      "owner": "stock-video-studio"
+    },
+    {
+      "name": "stock-video-publisher",
+      "role": "core",
+      "owner": "stock-video-studio"
+    },
+    {
+      "name": "stock-video-reference-designer",
+      "role": "core",
+      "owner": "stock-video-studio"
+    },
+    {
+      "name": "stock-video-renderer",
+      "role": "core",
+      "owner": "stock-video-studio"
+    },
+    {
+      "name": "stock-video-studio",
+      "role": "core",
+      "owner": "stock-video-studio"
+    },
+    {
+      "name": "stock-video-validator",
+      "role": "core",
+      "owner": "stock-video-studio"
+    }
+  ]
+}

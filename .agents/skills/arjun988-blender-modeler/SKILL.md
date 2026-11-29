@@ -1,6 +1,6 @@
 ---
 name: arjun988-blender-modeler
-description: Core Blender modeling specialist for Edit Mode, modifiers, collections, precision modeling, and scene organization. Use for general 3D modeling, blockouts, cleanup, non-destructive workflows, and scene structure in Blender via MCP.
+description: StockVideoStudio primary technical reference for general modeling and blockout. Consult through blender-director under stock-video-studio; MCP-only proposals, not independent execution.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: model, blockout, edit mode, modifier, collection, mesh, primitive, snap, pivot, scene organization
   related-skills: arjun988-hard-surface, arjun988-environment-artist, arjun988-asset-optimization, arjun988-uv-workflow
 ---
+
+## StockVideoStudio routing priority
+
+Primary technical reference for **General modeling and blockout**, coordinated by `blender-director`. Load only for this concern; other techniques use their own primary. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 

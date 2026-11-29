@@ -1,6 +1,6 @@
 ---
 name: arjun988-geometry-nodes
-description: Blender Geometry Nodes for procedural modeling, scatter systems, vegetation, buildings, pipes, cables, and reusable node groups. Use for procedural asset generation and instancing pipelines via MCP.
+description: StockVideoStudio secondary reference for geometry nodes. Prefer blender-geometry-nodes; consult this Skill for a specific uncovered detail or requested comparison, not a duplicate workflow.
 license: MIT
 metadata:
   author: https://github.com/arjun988
@@ -10,6 +10,13 @@ metadata:
   triggers: geometry nodes, procedural, scatter, node group, GN_, instancing, parametric
   related-skills: arjun988-procedural-modeling, arjun988-environment-artist, arjun988-blender-modeler
 ---
+
+## StockVideoStudio routing priority
+
+Secondary technical reference. Prefer [blender-geometry-nodes](../blender-geometry-nodes/SKILL.md); consult this Skill only for a specific gap or requested comparison. Keep decisions with `blender-director`. Read the [routing map](../../../docs/skill-routing.md) before following cross-Skill recommendations.
+
+`stock-video-studio` is the only entry point. MCP-only through existing service/approval/file guards; no direct CLI/headless/UI fallback, independent claims or automatic code execution. Manual Upload through the website one file at a time, copy-ready approved metadata, **no CSV**. Loading this reference never authorizes installation, connection or Blender launch.
+
 
 ## StockVideoStudio integration boundary (takes precedence over upstream workflows)
 
