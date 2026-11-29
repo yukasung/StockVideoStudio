@@ -38,6 +38,18 @@ Keywords include visible subjects and supported concepts; words and meaningful p
 
 Review as one package: final-video preview, both titles, description, main/supplementary keywords, Thai reasons, unresolved issues and exact output hashes. User chooses title, edits and approves exact English text/order. Separate facts from interpretation: false/unproven factual claims must be corrected or verified before export; supported interpretation can be accepted with user rationale. MVP excludes third-party brands, people, products and IP; fix issues in actual imagery as well as text.
 
+## Shared 3D keyword rule
+
+Accepted user rule, 2026-11-29: for animation confirmed to be produced in 3D, propose `3D` and `3D animation` in the primary keyword candidates across every Category and Motion. This is a shared rule; do not duplicate the terms into every category pack. Record production evidence (such as the verified scene and its relationship to the final render) and confirm relevance to the actual delivered video. Animation, a `.blend` extension or a project name alone does not establish 3D production; unknown or purely 2D work must not receive these terms automatically.
+
+Present the proposed terms and Thai reasons for human review **one animation at a time**, alongside the Title/Description and the complete ordered keyword list. The user approves the exact selected terms and order before export; this rule does not automatically approve either term or add it to previously approved metadata. Rank by relevance to each video rather than forcing these terms into the first positions, deduplicate equivalent terms and recheck platform-specific rules before platform-ready export. This documentation rule does not implement or activate a Master Keyword pack or change existing metadata automatically.
+
+## Shared VJ loop keyword rule
+
+Accepted user rule, 2026-11-29: propose `vj loop` in the primary keyword candidates when the actual animation is suitable for repeated VJ playback. Apply this shared rule across Categories and Motions without duplicating it into every category pack. Record evidence from full-clip repeat playback, including motion, brightness and the wrap transition; confirm suitability for use as a live visual loop. A motion/template name, abstract appearance or the fact that the file can be replayed is insufficient evidence. If suitability is unknown, request human review rather than automatically adding the term.
+
+Show `vj loop` with a Thai rationale in the per-animation Title/Description/Keywords review. Export only after the user approves the exact term and its position; rank by the video's actual emphasis, not a fixed first position. This does not automatically justify `seamless loop`, audio-reactive, beat-synced or software-compatibility claims, each of which requires separate applicable evidence. Preserve existing approved metadata; any proposed addition is a new draft for review. This is a documentation rule, not an activated Master pack or implemented automated classifier.
+
 ## Variants, aspects and filenames
 
 One animation per project, with collection/source-project links. Variant metadata starts from source text as an unapproved draft; compare with the new clip and show changes, propose both titles again and require new approval. Preserve user edits; flag contradictions instead of silently overwriting text.
