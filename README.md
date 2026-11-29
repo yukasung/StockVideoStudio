@@ -8,10 +8,14 @@ StockVideoStudio will turn short natural-language requests into original, review
 
 Current Blender integration decision: **use MCP for Blender communication**. The MCP adapter/server selection and acceptance are pending; existing direct CLI adapters do not establish MCP readiness. See [MCP boundary](docs/blender-mcp.md). Actual Blender work remains deferred; Manual Upload is unchanged.
 
+The project also includes [28 auxiliary Blender Skills](docs/blender-skills-integration.md) from EL4CTEO alongside its nine core Skills (37 after that installation). The user also added [94 arjun988 Skills](docs/arjun988-blender-skills-integration.md) under `arjun988-` aliases: **131 project Skills total**. Both auxiliary sets retain the MCP-only/approval/file-protection/Manual Upload boundaries and do not enable production by themselves.
+
 ## Read the specification
 
 | Document | Purpose |
 | --- | --- |
+| [arjun988 Blender Skills](docs/arjun988-blender-skills-integration.md) | 94 namespaced references, shared documents, license and provenance |
+| [Auxiliary Blender Skills](docs/blender-skills-integration.md) | Pinned vendor package, local boundaries, license and installation integrity |
 | [Blender MCP decision](docs/blender-mcp.md) | Required transport, preserved guards and pending adapter/connection acceptance |
 | [Phase 6–8 readiness](docs/phase-6-8-readiness.md) | System completion, tests and outstanding actual-production gates |
 | [Phase 6 metadata](docs/phase-6-metadata-preparation.md) | Exact English metadata review and generic/Adobe local preparation |

@@ -1,0 +1,1339 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/EL4CTEO/blender-skills",
+  "commit": "ab601e27a247c18773924188eb580f81c561b249",
+  "archive_sha256": "31a506a4cd642d9fbf8e55499eb15db580f983764250104ccee04e5ccca30151",
+  "license": "MIT",
+  "installed_scope": "project .agents/skills",
+  "skills": [
+    "blender-addon-development",
+    "blender-animation",
+    "blender-asset-qa",
+    "blender-character-rigging",
+    "blender-clothing",
+    "blender-core",
+    "blender-environment-kits",
+    "blender-export-pipelines",
+    "blender-facial-shapekeys",
+    "blender-game-optimization",
+    "blender-geometry-nodes",
+    "blender-hair-grooming",
+    "blender-hardsurface-modeling",
+    "blender-lighting-lookdev",
+    "blender-pbr-materials",
+    "blender-pipeline-automation",
+    "blender-rendering",
+    "blender-retopology-uv",
+    "blender-scene-setup",
+    "blender-sculpting",
+    "blender-simulation",
+    "blender-stylized-npr",
+    "blender-texture-baking",
+    "blender-texturing",
+    "blender-time-of-day",
+    "blender-video-editing",
+    "blender-weather-fx",
+    "blender-workflow-recipes"
+  ],
+  "upstream_files": [
+    {
+      "path": "skills/blender-addon-development/SKILL.md",
+      "sha256": "a403767c213489b6c0c37b1e94acd44e3f26c006da33dfc966d26bbb644a7388",
+      "bytes": 5452
+    },
+    {
+      "path": "skills/blender-addon-development/assets/addon_template/__init__.py",
+      "sha256": "ce4eae22539c59537797ccbaa93490101cf4a2cce9da6993e28492044f77137f",
+      "bytes": 661
+    },
+    {
+      "path": "skills/blender-addon-development/assets/addon_template/blender_manifest.toml",
+      "sha256": "18ad0365a8239ace1924bf81073111db4b42caecc70b968c0aa127776707e155",
+      "bytes": 832
+    },
+    {
+      "path": "skills/blender-addon-development/assets/addon_template/operators.py",
+      "sha256": "b8ff4aa706c666a814451bf016a6c533e89540bc7168d953b1f9d84d6468eb3f",
+      "bytes": 1347
+    },
+    {
+      "path": "skills/blender-addon-development/assets/addon_template/ui.py",
+      "sha256": "50e3083d3c94f69d065ee8b8cf05fa9e8b1e86675285d0d6c144307473f19a0f",
+      "bytes": 877
+    },
+    {
+      "path": "skills/blender-animation/SKILL.md",
+      "sha256": "f2ec65cdf89f36dbf4066223a68e29990d031f1f9bc3a99ec72f14b51c0861d5",
+      "bytes": 7267
+    },
+    {
+      "path": "skills/blender-animation/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-animation/scripts/bake_action.py",
+      "sha256": "ff0e602c9f432872ebe4f34f368d92e36988abf4159c525981708caa962f349c",
+      "bytes": 6923
+    },
+    {
+      "path": "skills/blender-animation/scripts/loop_check.py",
+      "sha256": "02d4301f890a09fdd1057eb728aad1eb001fe87583da864ad5d869971074644d",
+      "bytes": 6027
+    },
+    {
+      "path": "skills/blender-animation/scripts/retarget.py",
+      "sha256": "37f90283ebd72212af135ec25d866ad92f2537425472ec943a216eca1926bafa",
+      "bytes": 9616
+    },
+    {
+      "path": "skills/blender-asset-qa/SKILL.md",
+      "sha256": "968e4435eeba040f0952cc335c8e9e7182e1d7008aa4295f202ddb836fa49ec9",
+      "bytes": 5185
+    },
+    {
+      "path": "skills/blender-asset-qa/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-asset-qa/scripts/qa_check.py",
+      "sha256": "25622654b48111a350a5b5461c064a7437175e1bde9d2b3c56dcbac8bfcfe1d3",
+      "bytes": 20525
+    },
+    {
+      "path": "skills/blender-asset-qa/scripts/review_shots.py",
+      "sha256": "3eccdd90612d776eb1e6656f7eba9d9536f9b2644012e7d20f3e260d1f2e553b",
+      "bytes": 6540
+    },
+    {
+      "path": "skills/blender-character-rigging/SKILL.md",
+      "sha256": "c10ccac932b023af9c3252e2a46b0bb9c8bb2cd706ecfcad0ae3ac8eba0a1a3d",
+      "bytes": 6763
+    },
+    {
+      "path": "skills/blender-character-rigging/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-character-rigging/scripts/bind_mesh.py",
+      "sha256": "b56feaf9542a1433179248a8b6069e1a1b0dfd668d6a252745845de7f44a18b0",
+      "bytes": 5828
+    },
+    {
+      "path": "skills/blender-character-rigging/scripts/rig_check.py",
+      "sha256": "64de8edd97891c13a9b40d9111e71269358b342af458a35c47adf58b1287e552",
+      "bytes": 9583
+    },
+    {
+      "path": "skills/blender-character-rigging/scripts/rigify_build.py",
+      "sha256": "66c242c512da7b10222feb859e11deb10a3c6273652eceb275357ccd7c8a6efc",
+      "bytes": 7387
+    },
+    {
+      "path": "skills/blender-character-rigging/scripts/stress_poses.py",
+      "sha256": "a4bd17b7f8d889cbbb776633097082b3627a0b6aa1e69771f850f8e518c647a2",
+      "bytes": 5556
+    },
+    {
+      "path": "skills/blender-clothing/SKILL.md",
+      "sha256": "90d6d9704addb022b3f002eeec74c737ecf76d077c84a86b20d5d87ba411c85f",
+      "bytes": 5182
+    },
+    {
+      "path": "skills/blender-clothing/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-clothing/scripts/garment.py",
+      "sha256": "de7d18e85d9cf622624df7c47fb79a75099ad2b9aa76d35d7892f679149ed0c2",
+      "bytes": 12050
+    },
+    {
+      "path": "skills/blender-core/SKILL.md",
+      "sha256": "85c6161bf7a8e648735bd04957caba76f5e9c7b8506b38afd8496cc795563789",
+      "bytes": 7964
+    },
+    {
+      "path": "skills/blender-core/references/api-changes-5x.md",
+      "sha256": "e34f2e39a97833d75b6177c2e281ff9481405efd88bfd2d67003560f0c421fe1",
+      "bytes": 9347
+    },
+    {
+      "path": "skills/blender-core/references/bpy-patterns.md",
+      "sha256": "ba7bbc708bf198bdcdfa59d9d41d830a4ae119c24ae9457830b73d9e818e2af8",
+      "bytes": 7793
+    },
+    {
+      "path": "skills/blender-core/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-core/scripts/env_report.py",
+      "sha256": "e628feed806dd265e0c1ce803d92591aac208a9f463d8c47cbb939476d3b347a",
+      "bytes": 2015
+    },
+    {
+      "path": "skills/blender-core/scripts/run_in_blender.py",
+      "sha256": "e97e078c1b52475d386af2b8f9d27c7578a55c250ccd43ff50bed9c33d380355",
+      "bytes": 3292
+    },
+    {
+      "path": "skills/blender-environment-kits/SKILL.md",
+      "sha256": "11dbeb81d04722bee6413b796546da87761c7460299ab2fb8ae1027e35ec510a",
+      "bytes": 5184
+    },
+    {
+      "path": "skills/blender-environment-kits/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-environment-kits/scripts/kit_check.py",
+      "sha256": "5130ad74e2c19dd1839e354a06abd204bafeead277cc447107db017f359e20e5",
+      "bytes": 6179
+    },
+    {
+      "path": "skills/blender-environment-kits/scripts/scatter.py",
+      "sha256": "bebb83449a88e1672ab4b41f007169de2f341a90b620106b55721262ac66b0e4",
+      "bytes": 12215
+    },
+    {
+      "path": "skills/blender-environment-kits/scripts/terrain.py",
+      "sha256": "f86d6e9132e924e7c1877845ab134317a7e77da32180bbede5fab62f2f79ba8f",
+      "bytes": 11311
+    },
+    {
+      "path": "skills/blender-export-pipelines/SKILL.md",
+      "sha256": "300f2f9d0632744ea73ce68eccd2fbdb485febef0d1743a773b34d2f13080c16",
+      "bytes": 5392
+    },
+    {
+      "path": "skills/blender-export-pipelines/references/godot-web.md",
+      "sha256": "67d2f57f75c40466039346d770ff8e622844c1f2d171d98fdef2ed300d2c2dfd",
+      "bytes": 3025
+    },
+    {
+      "path": "skills/blender-export-pipelines/references/roblox.md",
+      "sha256": "9079cd534349ce5ea0034abd983cf849a19c0a08676b88486393fe8caab7e263",
+      "bytes": 3995
+    },
+    {
+      "path": "skills/blender-export-pipelines/references/unity.md",
+      "sha256": "6ed7fbaa57f6d8d0bdf87438bfc442bb536465b05459ffebf72b75dfa238d080",
+      "bytes": 2354
+    },
+    {
+      "path": "skills/blender-export-pipelines/references/unreal.md",
+      "sha256": "377e784aa26bf0f634039f31d33b8d47800708f5d280cc518030db4e0d7005bc",
+      "bytes": 3200
+    },
+    {
+      "path": "skills/blender-export-pipelines/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-export-pipelines/scripts/export_asset.py",
+      "sha256": "7eb97e2f25a328c3044a00c9882eb0ea199993d581a0c623a0408e51285abf48",
+      "bytes": 10181
+    },
+    {
+      "path": "skills/blender-facial-shapekeys/SKILL.md",
+      "sha256": "8d86473487e06ddc97a745baa794573a2cc36319c28a426079fd328e0c35b7ea",
+      "bytes": 4875
+    },
+    {
+      "path": "skills/blender-facial-shapekeys/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-facial-shapekeys/scripts/shapekeys.py",
+      "sha256": "66a0d851f91af945643b0773e5f89f85aade01be6efcabe21ef1193298df78ad",
+      "bytes": 6417
+    },
+    {
+      "path": "skills/blender-game-optimization/SKILL.md",
+      "sha256": "15c900a72556e1a638c95ff78e03021601affa315d710bbdb55429247ffd9b96",
+      "bytes": 5978
+    },
+    {
+      "path": "skills/blender-game-optimization/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-game-optimization/scripts/make_lods.py",
+      "sha256": "61076e02df93cfa8126a54466540db5a87d763a9910c9e650d441608678c15de",
+      "bytes": 3956
+    },
+    {
+      "path": "skills/blender-game-optimization/scripts/mesh_stats.py",
+      "sha256": "6f48790b87b90cd15d4c20e6884dcfedf9aa65292f4afcc7fad9fcf7eb8216bc",
+      "bytes": 3920
+    },
+    {
+      "path": "skills/blender-geometry-nodes/SKILL.md",
+      "sha256": "64cf885688c36a25ae00d8cf7bed2a0ae4c1641f46a16f5904856fbd67818b06",
+      "bytes": 6520
+    },
+    {
+      "path": "skills/blender-geometry-nodes/references/recipes.md",
+      "sha256": "9c2438db79ca4bcab6a89b62ef0e65868ccf140b4ffc7a7fb42d3ee0265cf976",
+      "bytes": 3938
+    },
+    {
+      "path": "skills/blender-geometry-nodes/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-geometry-nodes/scripts/gn_builder.py",
+      "sha256": "6dcdd041451d99037b095f1de71356307a02959ab794d01e48a27fbf5aba139a",
+      "bytes": 9377
+    },
+    {
+      "path": "skills/blender-hair-grooming/SKILL.md",
+      "sha256": "4708ab11848b8f3a7fbf2ec887174d0db2a1756a2db718dee831c6e7236569a9",
+      "bytes": 5486
+    },
+    {
+      "path": "skills/blender-hair-grooming/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-hair-grooming/scripts/groom.py",
+      "sha256": "d4c7789d1fa67c436c6f74a50c56b76585a812b7cb9dc7dac38235f579cfee0f",
+      "bytes": 16673
+    },
+    {
+      "path": "skills/blender-hardsurface-modeling/SKILL.md",
+      "sha256": "558d18dc0641975d45f80f48c9371c2c0bef1f3c087a2da38cd2738a9659498f",
+      "bytes": 5924
+    },
+    {
+      "path": "skills/blender-hardsurface-modeling/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-hardsurface-modeling/scripts/apply_stack.py",
+      "sha256": "3ec1ca458e5f5cd2d1318a4fedd7b25f3a09ab6e58391b0b189bc221914f5aea",
+      "bytes": 5108
+    },
+    {
+      "path": "skills/blender-lighting-lookdev/SKILL.md",
+      "sha256": "adce74e508559230cd078bf658374a66ed1faa8a975eccfa196ea6d5a59e1e54",
+      "bytes": 5418
+    },
+    {
+      "path": "skills/blender-lighting-lookdev/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-lighting-lookdev/scripts/turntable.py",
+      "sha256": "a12ee7be3fcf8bd9653f285932286dfe71f6534668d9cf3a52e63234ee972483",
+      "bytes": 7786
+    },
+    {
+      "path": "skills/blender-pbr-materials/SKILL.md",
+      "sha256": "6c02bc13dc33e71d816dc6b498bf38312ed7e17aa2bfcc57446a45efc7c1f318",
+      "bytes": 6126
+    },
+    {
+      "path": "skills/blender-pbr-materials/references/pbr-values.md",
+      "sha256": "d92f53568ea1525c84d68fc7077abfa9cc64a517ac9472fdc18b873784b84d40",
+      "bytes": 2645
+    },
+    {
+      "path": "skills/blender-pbr-materials/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-pbr-materials/scripts/build_pbr_material.py",
+      "sha256": "c8dfd0487b4cd73b42e24de3c14da5a26979bc5ea8bfea59c8f45fcc545a4400",
+      "bytes": 12074
+    },
+    {
+      "path": "skills/blender-pipeline-automation/SKILL.md",
+      "sha256": "1b59d80395ebb270347c64f3e148f873a782c2ff68c64e2239720517c15e8abb",
+      "bytes": 5008
+    },
+    {
+      "path": "skills/blender-pipeline-automation/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-pipeline-automation/scripts/batch_process.py",
+      "sha256": "baedf17711a939981f3796879e1f32be3203c197c41d9dc3fad8a104b82bfe8e",
+      "bytes": 6833
+    },
+    {
+      "path": "skills/blender-rendering/SKILL.md",
+      "sha256": "0c1a3b2c9537868dda84d981f26060eeeb159d26769c6344f608641ac6fc1b6f",
+      "bytes": 5887
+    },
+    {
+      "path": "skills/blender-rendering/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-rendering/scripts/render_batch.py",
+      "sha256": "2ee9043b297148b9d76b54fc22390e1e6062e2e27c33ab0386dcfa2fdb59c432",
+      "bytes": 6960
+    },
+    {
+      "path": "skills/blender-retopology-uv/SKILL.md",
+      "sha256": "54c4ff16de9873c819ff4ab60dee3b10a2e0bf2c29301a1b2ff1575b5abd7e06",
+      "bytes": 5267
+    },
+    {
+      "path": "skills/blender-retopology-uv/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-retopology-uv/scripts/auto_retopo.py",
+      "sha256": "1690a3d9478111e45fe6b1d5f4453b893f82264ded8c95b46650cfc5a8f7d549",
+      "bytes": 4834
+    },
+    {
+      "path": "skills/blender-retopology-uv/scripts/texel_density.py",
+      "sha256": "9fd15366aa20aa3005163745b12aae216c0b23a5fdafa0bbec98c1786f0c3cd6",
+      "bytes": 4693
+    },
+    {
+      "path": "skills/blender-retopology-uv/scripts/uv_pack.py",
+      "sha256": "863fd392d1eecb79f4ca918deb12de5a3e58561de3795b07b5a4936794de855b",
+      "bytes": 5243
+    },
+    {
+      "path": "skills/blender-scene-setup/SKILL.md",
+      "sha256": "fbfc9b4fb42fd3434d4112700eeda86049908cd65e5f9d939f043e5358d69a25",
+      "bytes": 5612
+    },
+    {
+      "path": "skills/blender-scene-setup/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-scene-setup/scripts/scene_audit.py",
+      "sha256": "a7baf10fb5a25acaf87d1024e5ec5fb89aee43b7ebff0f8598c4667cef64ae5b",
+      "bytes": 5041
+    },
+    {
+      "path": "skills/blender-sculpting/SKILL.md",
+      "sha256": "cc5fe10def24140f78a0911b5338c87c489cf38fe6c735385c64330705e1c738",
+      "bytes": 5122
+    },
+    {
+      "path": "skills/blender-sculpting/references/forms-and-bake-sources.md",
+      "sha256": "e55ecdd43201ec1bc530e0a8529c405ea53b94e79bf0dfde8b67d9995f52815e",
+      "bytes": 4455
+    },
+    {
+      "path": "skills/blender-sculpting/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-sculpting/scripts/sculpt_ops.py",
+      "sha256": "6adb0bcb4322900dad1b6f00c17c0f14507085e44017a3c162e26f29bcf8c7aa",
+      "bytes": 4160
+    },
+    {
+      "path": "skills/blender-simulation/SKILL.md",
+      "sha256": "b4c80843a7bbc5e6e31266837f16cab973ed7d4cab45d204d8a7dedb9114f5ce",
+      "bytes": 5883
+    },
+    {
+      "path": "skills/blender-simulation/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-simulation/scripts/sim_setup.py",
+      "sha256": "8c9f7cf99b4539343873caf707dd1b8eff8d78c55ccd19f9aa2dae26ef7150f2",
+      "bytes": 10097
+    },
+    {
+      "path": "skills/blender-stylized-npr/SKILL.md",
+      "sha256": "78042e1fbfc1e095767e6c84657668c6e051014ab544d595e12016451e8746dd",
+      "bytes": 5843
+    },
+    {
+      "path": "skills/blender-stylized-npr/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-stylized-npr/scripts/toon_setup.py",
+      "sha256": "03272a542900ae68207b8dc809d028393f294ad9fc3250e929f718f273145c3a",
+      "bytes": 17317
+    },
+    {
+      "path": "skills/blender-texture-baking/SKILL.md",
+      "sha256": "bf94f8054b6a9483214d2ceb3e160e44d2593b51154c553defa190272431ccb4",
+      "bytes": 5713
+    },
+    {
+      "path": "skills/blender-texture-baking/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-texture-baking/scripts/bake_maps.py",
+      "sha256": "16b27115c8bb19f9d4b2162a67467df9b3f9f720dcc365497a7443be9cab5e0a",
+      "bytes": 11253
+    },
+    {
+      "path": "skills/blender-texturing/SKILL.md",
+      "sha256": "d1df25354626165849dbaa8905715192318f6044bcdb82381aa4355d602e655d",
+      "bytes": 5527
+    },
+    {
+      "path": "skills/blender-texturing/references/trims-tiling-painting.md",
+      "sha256": "f5e17afe945dd3b489416ed9c1a7d2a0cd9e19b7f84920fcf0c9689275d0663f",
+      "bytes": 3780
+    },
+    {
+      "path": "skills/blender-texturing/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-texturing/scripts/decal.py",
+      "sha256": "46ce5673b4138087b74d04f8b254bdbd5f804698ed8885c055b2c25287fc1e2c",
+      "bytes": 6447
+    },
+    {
+      "path": "skills/blender-texturing/scripts/smart_material.py",
+      "sha256": "4ace4d3820c042c6ee60223eb2d4e0a7d4151f9af0334724e1c2cda0c57d3cdb",
+      "bytes": 16244
+    },
+    {
+      "path": "skills/blender-time-of-day/SKILL.md",
+      "sha256": "f85d1ca60f764cdab11845679fda5cb22190ea1353bf09a03256fb8b8ca6d7f9",
+      "bytes": 6841
+    },
+    {
+      "path": "skills/blender-time-of-day/references/fog-volumetrics.md",
+      "sha256": "8371b4b7517363b97e8b023611a5ea8351c913d60205a09805bb47f76d62320c",
+      "bytes": 3124
+    },
+    {
+      "path": "skills/blender-time-of-day/references/light-values.md",
+      "sha256": "21569a5d3c92271f6e219ee77cf3982c9cde59d4d1f3090528086d608030a3a8",
+      "bytes": 2884
+    },
+    {
+      "path": "skills/blender-time-of-day/references/night-and-moods.md",
+      "sha256": "662299d09b341c70488a1e934ce07437610c2ad0dddc92bed93b348e94a76442",
+      "bytes": 4075
+    },
+    {
+      "path": "skills/blender-time-of-day/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-time-of-day/scripts/scene_mood.py",
+      "sha256": "c82cd0a010ac657df727301a89403cc9f5c599bda84349e2e80ed3c2f6d0b134",
+      "bytes": 22978
+    },
+    {
+      "path": "skills/blender-video-editing/SKILL.md",
+      "sha256": "aa8c6d53e47b17666383f91497ba1564b5b2537dbca71880619c9ff81e0b82b4",
+      "bytes": 5296
+    },
+    {
+      "path": "skills/blender-video-editing/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-video-editing/scripts/track_camera.py",
+      "sha256": "0643bf9d1a258596bcb8f209c23526d5bb71c59b0c38bfffdd7dba7e05447b83",
+      "bytes": 5293
+    },
+    {
+      "path": "skills/blender-video-editing/scripts/vse_edit.py",
+      "sha256": "ec7897c62a48568ab18e266b9223a87e4463bafe0b5b92efba9fe6370fdd133d",
+      "bytes": 7777
+    },
+    {
+      "path": "skills/blender-weather-fx/SKILL.md",
+      "sha256": "7fa1633e5cfa5f183a6d5a451f9b021a305c53e5d14071708a503ecdac687dc7",
+      "bytes": 6649
+    },
+    {
+      "path": "skills/blender-weather-fx/references/realtime-engines.md",
+      "sha256": "c7584f496ba56c115ab809034cbabee41afa008236553c9436f814c7341d78ec",
+      "bytes": 2659
+    },
+    {
+      "path": "skills/blender-weather-fx/references/weather-values.md",
+      "sha256": "c8be7c985f3d28833b075e71257dd5130d8487ce0b63716a9f237f76592295c3",
+      "bytes": 3142
+    },
+    {
+      "path": "skills/blender-weather-fx/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": "skills/blender-weather-fx/scripts/lightning.py",
+      "sha256": "68177d83b754e8140ea8807962c8d3c984667c32332ed6a258c15d271750854e",
+      "bytes": 7844
+    },
+    {
+      "path": "skills/blender-weather-fx/scripts/precipitation.py",
+      "sha256": "063fde91806f683b01172a1478c946a6bf8fd7b7f451f76111017766873f047b",
+      "bytes": 19038
+    },
+    {
+      "path": "skills/blender-weather-fx/scripts/surface_weather.py",
+      "sha256": "9ab45b1e6b668d25956296595e4d617dbf553af2af1bd0523bf0cccb40baea77",
+      "bytes": 17896
+    },
+    {
+      "path": "skills/blender-workflow-recipes/SKILL.md",
+      "sha256": "94de00b0a0a7284cd9d997924478be5cc7a8c7e4d26cbdac56adc86634d15324",
+      "bytes": 8226
+    }
+  ],
+  "installed_files": [
+    {
+      "path": ".agents/skills/blender-addon-development/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-addon-development/SKILL.md",
+      "sha256": "ee54a2c02a9c5d6e8af8657757c8ae556b2201962d9ee8d406dd57869a99132f",
+      "bytes": 7050
+    },
+    {
+      "path": ".agents/skills/blender-addon-development/assets/addon_template/__init__.py",
+      "sha256": "ce4eae22539c59537797ccbaa93490101cf4a2cce9da6993e28492044f77137f",
+      "bytes": 661
+    },
+    {
+      "path": ".agents/skills/blender-addon-development/assets/addon_template/blender_manifest.toml",
+      "sha256": "18ad0365a8239ace1924bf81073111db4b42caecc70b968c0aa127776707e155",
+      "bytes": 832
+    },
+    {
+      "path": ".agents/skills/blender-addon-development/assets/addon_template/operators.py",
+      "sha256": "b8ff4aa706c666a814451bf016a6c533e89540bc7168d953b1f9d84d6468eb3f",
+      "bytes": 1347
+    },
+    {
+      "path": ".agents/skills/blender-addon-development/assets/addon_template/ui.py",
+      "sha256": "50e3083d3c94f69d065ee8b8cf05fa9e8b1e86675285d0d6c144307473f19a0f",
+      "bytes": 877
+    },
+    {
+      "path": ".agents/skills/blender-animation/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-animation/SKILL.md",
+      "sha256": "d8bd25a797d16bb5bcbe13a4edd11d12b26cf40718511a3d796a7dbd2ab1ad53",
+      "bytes": 8865
+    },
+    {
+      "path": ".agents/skills/blender-animation/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-animation/scripts/bake_action.py",
+      "sha256": "ff0e602c9f432872ebe4f34f368d92e36988abf4159c525981708caa962f349c",
+      "bytes": 6923
+    },
+    {
+      "path": ".agents/skills/blender-animation/scripts/loop_check.py",
+      "sha256": "02d4301f890a09fdd1057eb728aad1eb001fe87583da864ad5d869971074644d",
+      "bytes": 6027
+    },
+    {
+      "path": ".agents/skills/blender-animation/scripts/retarget.py",
+      "sha256": "37f90283ebd72212af135ec25d866ad92f2537425472ec943a216eca1926bafa",
+      "bytes": 9616
+    },
+    {
+      "path": ".agents/skills/blender-asset-qa/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-asset-qa/SKILL.md",
+      "sha256": "08225d87174d85bc12a8b1da976787ec3013b71a3a388b973a4576f0504a722b",
+      "bytes": 6783
+    },
+    {
+      "path": ".agents/skills/blender-asset-qa/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-asset-qa/scripts/qa_check.py",
+      "sha256": "25622654b48111a350a5b5461c064a7437175e1bde9d2b3c56dcbac8bfcfe1d3",
+      "bytes": 20525
+    },
+    {
+      "path": ".agents/skills/blender-asset-qa/scripts/review_shots.py",
+      "sha256": "3eccdd90612d776eb1e6656f7eba9d9536f9b2644012e7d20f3e260d1f2e553b",
+      "bytes": 6540
+    },
+    {
+      "path": ".agents/skills/blender-character-rigging/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-character-rigging/SKILL.md",
+      "sha256": "e629bc5fd28ec507869a79017fd400f39454b7f1ee72a3ca36d808fff5bc9e8d",
+      "bytes": 8361
+    },
+    {
+      "path": ".agents/skills/blender-character-rigging/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-character-rigging/scripts/bind_mesh.py",
+      "sha256": "b56feaf9542a1433179248a8b6069e1a1b0dfd668d6a252745845de7f44a18b0",
+      "bytes": 5828
+    },
+    {
+      "path": ".agents/skills/blender-character-rigging/scripts/rig_check.py",
+      "sha256": "64de8edd97891c13a9b40d9111e71269358b342af458a35c47adf58b1287e552",
+      "bytes": 9583
+    },
+    {
+      "path": ".agents/skills/blender-character-rigging/scripts/rigify_build.py",
+      "sha256": "66c242c512da7b10222feb859e11deb10a3c6273652eceb275357ccd7c8a6efc",
+      "bytes": 7387
+    },
+    {
+      "path": ".agents/skills/blender-character-rigging/scripts/stress_poses.py",
+      "sha256": "a4bd17b7f8d889cbbb776633097082b3627a0b6aa1e69771f850f8e518c647a2",
+      "bytes": 5556
+    },
+    {
+      "path": ".agents/skills/blender-clothing/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-clothing/SKILL.md",
+      "sha256": "0417abd237f5ebe2e3f156d0d1fa3acbddd6ddf6b13ac4a9cc7fe72ac9658703",
+      "bytes": 6780
+    },
+    {
+      "path": ".agents/skills/blender-clothing/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-clothing/scripts/garment.py",
+      "sha256": "de7d18e85d9cf622624df7c47fb79a75099ad2b9aa76d35d7892f679149ed0c2",
+      "bytes": 12050
+    },
+    {
+      "path": ".agents/skills/blender-core/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-core/SKILL.md",
+      "sha256": "07ce3a34cf6096a7481fd0b419be7f2f61a1a7ea790d83c793faab892b0c466e",
+      "bytes": 9562
+    },
+    {
+      "path": ".agents/skills/blender-core/references/api-changes-5x.md",
+      "sha256": "e34f2e39a97833d75b6177c2e281ff9481405efd88bfd2d67003560f0c421fe1",
+      "bytes": 9347
+    },
+    {
+      "path": ".agents/skills/blender-core/references/bpy-patterns.md",
+      "sha256": "ba7bbc708bf198bdcdfa59d9d41d830a4ae119c24ae9457830b73d9e818e2af8",
+      "bytes": 7793
+    },
+    {
+      "path": ".agents/skills/blender-core/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-core/scripts/env_report.py",
+      "sha256": "e628feed806dd265e0c1ce803d92591aac208a9f463d8c47cbb939476d3b347a",
+      "bytes": 2015
+    },
+    {
+      "path": ".agents/skills/blender-core/scripts/run_in_blender.py",
+      "sha256": "e97e078c1b52475d386af2b8f9d27c7578a55c250ccd43ff50bed9c33d380355",
+      "bytes": 3292
+    },
+    {
+      "path": ".agents/skills/blender-environment-kits/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-environment-kits/SKILL.md",
+      "sha256": "48d16aa87fca26332dd36dcaa30e51ea51a2c4b8907e16d6b32fc207d28d669a",
+      "bytes": 6782
+    },
+    {
+      "path": ".agents/skills/blender-environment-kits/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-environment-kits/scripts/kit_check.py",
+      "sha256": "5130ad74e2c19dd1839e354a06abd204bafeead277cc447107db017f359e20e5",
+      "bytes": 6179
+    },
+    {
+      "path": ".agents/skills/blender-environment-kits/scripts/scatter.py",
+      "sha256": "bebb83449a88e1672ab4b41f007169de2f341a90b620106b55721262ac66b0e4",
+      "bytes": 12215
+    },
+    {
+      "path": ".agents/skills/blender-environment-kits/scripts/terrain.py",
+      "sha256": "f86d6e9132e924e7c1877845ab134317a7e77da32180bbede5fab62f2f79ba8f",
+      "bytes": 11311
+    },
+    {
+      "path": ".agents/skills/blender-export-pipelines/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-export-pipelines/SKILL.md",
+      "sha256": "b9f81c833d165d7542f76b1e49ceaca0b44823d2336e7c4f821b1d50659a1355",
+      "bytes": 6990
+    },
+    {
+      "path": ".agents/skills/blender-export-pipelines/references/godot-web.md",
+      "sha256": "67d2f57f75c40466039346d770ff8e622844c1f2d171d98fdef2ed300d2c2dfd",
+      "bytes": 3025
+    },
+    {
+      "path": ".agents/skills/blender-export-pipelines/references/roblox.md",
+      "sha256": "9079cd534349ce5ea0034abd983cf849a19c0a08676b88486393fe8caab7e263",
+      "bytes": 3995
+    },
+    {
+      "path": ".agents/skills/blender-export-pipelines/references/unity.md",
+      "sha256": "6ed7fbaa57f6d8d0bdf87438bfc442bb536465b05459ffebf72b75dfa238d080",
+      "bytes": 2354
+    },
+    {
+      "path": ".agents/skills/blender-export-pipelines/references/unreal.md",
+      "sha256": "377e784aa26bf0f634039f31d33b8d47800708f5d280cc518030db4e0d7005bc",
+      "bytes": 3200
+    },
+    {
+      "path": ".agents/skills/blender-export-pipelines/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-export-pipelines/scripts/export_asset.py",
+      "sha256": "7eb97e2f25a328c3044a00c9882eb0ea199993d581a0c623a0408e51285abf48",
+      "bytes": 10181
+    },
+    {
+      "path": ".agents/skills/blender-facial-shapekeys/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-facial-shapekeys/SKILL.md",
+      "sha256": "4ca69be60c03e4ca06ffaa796a87d1b8018a4eaeab2cc21c09dceec92b4c6c39",
+      "bytes": 6473
+    },
+    {
+      "path": ".agents/skills/blender-facial-shapekeys/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-facial-shapekeys/scripts/shapekeys.py",
+      "sha256": "66a0d851f91af945643b0773e5f89f85aade01be6efcabe21ef1193298df78ad",
+      "bytes": 6417
+    },
+    {
+      "path": ".agents/skills/blender-game-optimization/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-game-optimization/SKILL.md",
+      "sha256": "afa01a2614ee35388caf3647638427f76eeb8df87da5ca1c75c2730a197e70f3",
+      "bytes": 7576
+    },
+    {
+      "path": ".agents/skills/blender-game-optimization/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-game-optimization/scripts/make_lods.py",
+      "sha256": "61076e02df93cfa8126a54466540db5a87d763a9910c9e650d441608678c15de",
+      "bytes": 3956
+    },
+    {
+      "path": ".agents/skills/blender-game-optimization/scripts/mesh_stats.py",
+      "sha256": "6f48790b87b90cd15d4c20e6884dcfedf9aa65292f4afcc7fad9fcf7eb8216bc",
+      "bytes": 3920
+    },
+    {
+      "path": ".agents/skills/blender-geometry-nodes/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-geometry-nodes/SKILL.md",
+      "sha256": "32ac26d63012dae82c35dc6c481c469bbb167793c54dcfc6cd2633186f5b6eb3",
+      "bytes": 8118
+    },
+    {
+      "path": ".agents/skills/blender-geometry-nodes/references/recipes.md",
+      "sha256": "9c2438db79ca4bcab6a89b62ef0e65868ccf140b4ffc7a7fb42d3ee0265cf976",
+      "bytes": 3938
+    },
+    {
+      "path": ".agents/skills/blender-geometry-nodes/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-geometry-nodes/scripts/gn_builder.py",
+      "sha256": "6dcdd041451d99037b095f1de71356307a02959ab794d01e48a27fbf5aba139a",
+      "bytes": 9377
+    },
+    {
+      "path": ".agents/skills/blender-hair-grooming/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-hair-grooming/SKILL.md",
+      "sha256": "3b7568eb27f808210139429acc0be7da82204a9c0de3f09e1aab9abb763a7e36",
+      "bytes": 7084
+    },
+    {
+      "path": ".agents/skills/blender-hair-grooming/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-hair-grooming/scripts/groom.py",
+      "sha256": "d4c7789d1fa67c436c6f74a50c56b76585a812b7cb9dc7dac38235f579cfee0f",
+      "bytes": 16673
+    },
+    {
+      "path": ".agents/skills/blender-hardsurface-modeling/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-hardsurface-modeling/SKILL.md",
+      "sha256": "5767272176f25d95473ca677243a01cf022a23449caf176e974834c1e270e353",
+      "bytes": 7522
+    },
+    {
+      "path": ".agents/skills/blender-hardsurface-modeling/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-hardsurface-modeling/scripts/apply_stack.py",
+      "sha256": "3ec1ca458e5f5cd2d1318a4fedd7b25f3a09ab6e58391b0b189bc221914f5aea",
+      "bytes": 5108
+    },
+    {
+      "path": ".agents/skills/blender-lighting-lookdev/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-lighting-lookdev/SKILL.md",
+      "sha256": "4c6fb0ccd14e48d07fb2537ad310b9696900c9e7f6936a02a680cb9507821d2f",
+      "bytes": 7016
+    },
+    {
+      "path": ".agents/skills/blender-lighting-lookdev/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-lighting-lookdev/scripts/turntable.py",
+      "sha256": "a12ee7be3fcf8bd9653f285932286dfe71f6534668d9cf3a52e63234ee972483",
+      "bytes": 7786
+    },
+    {
+      "path": ".agents/skills/blender-pbr-materials/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-pbr-materials/SKILL.md",
+      "sha256": "58bad9166897f2ea483e73bf6a0c7b0f62d92cba21b58fa21bc38cd9fa5b5977",
+      "bytes": 7724
+    },
+    {
+      "path": ".agents/skills/blender-pbr-materials/references/pbr-values.md",
+      "sha256": "d92f53568ea1525c84d68fc7077abfa9cc64a517ac9472fdc18b873784b84d40",
+      "bytes": 2645
+    },
+    {
+      "path": ".agents/skills/blender-pbr-materials/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-pbr-materials/scripts/build_pbr_material.py",
+      "sha256": "c8dfd0487b4cd73b42e24de3c14da5a26979bc5ea8bfea59c8f45fcc545a4400",
+      "bytes": 12074
+    },
+    {
+      "path": ".agents/skills/blender-pipeline-automation/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-pipeline-automation/SKILL.md",
+      "sha256": "ad90667df6256f5d0f49719d78ecab1f74c50ee73115c1216b071af67e8f87ca",
+      "bytes": 6606
+    },
+    {
+      "path": ".agents/skills/blender-pipeline-automation/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-pipeline-automation/scripts/batch_process.py",
+      "sha256": "baedf17711a939981f3796879e1f32be3203c197c41d9dc3fad8a104b82bfe8e",
+      "bytes": 6833
+    },
+    {
+      "path": ".agents/skills/blender-rendering/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-rendering/SKILL.md",
+      "sha256": "5da3a67036d08fd928b54b51c55ced27f21e9c2d713add2939de820bbac02b30",
+      "bytes": 7485
+    },
+    {
+      "path": ".agents/skills/blender-rendering/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-rendering/scripts/render_batch.py",
+      "sha256": "2ee9043b297148b9d76b54fc22390e1e6062e2e27c33ab0386dcfa2fdb59c432",
+      "bytes": 6960
+    },
+    {
+      "path": ".agents/skills/blender-retopology-uv/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-retopology-uv/SKILL.md",
+      "sha256": "d073dbec7b695dd87cff1632860ebb8006fc6628b3204929bcd3d71640308969",
+      "bytes": 6865
+    },
+    {
+      "path": ".agents/skills/blender-retopology-uv/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-retopology-uv/scripts/auto_retopo.py",
+      "sha256": "1690a3d9478111e45fe6b1d5f4453b893f82264ded8c95b46650cfc5a8f7d549",
+      "bytes": 4834
+    },
+    {
+      "path": ".agents/skills/blender-retopology-uv/scripts/texel_density.py",
+      "sha256": "9fd15366aa20aa3005163745b12aae216c0b23a5fdafa0bbec98c1786f0c3cd6",
+      "bytes": 4693
+    },
+    {
+      "path": ".agents/skills/blender-retopology-uv/scripts/uv_pack.py",
+      "sha256": "863fd392d1eecb79f4ca918deb12de5a3e58561de3795b07b5a4936794de855b",
+      "bytes": 5243
+    },
+    {
+      "path": ".agents/skills/blender-scene-setup/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-scene-setup/SKILL.md",
+      "sha256": "64cdf38b18c909f35271fed50b54873f74b06d0ab25c086711d478bb67d2c092",
+      "bytes": 7210
+    },
+    {
+      "path": ".agents/skills/blender-scene-setup/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-scene-setup/scripts/scene_audit.py",
+      "sha256": "a7baf10fb5a25acaf87d1024e5ec5fb89aee43b7ebff0f8598c4667cef64ae5b",
+      "bytes": 5041
+    },
+    {
+      "path": ".agents/skills/blender-sculpting/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-sculpting/SKILL.md",
+      "sha256": "dcaa2b60c86c714721a3d0fee986a4aa09739746afd60a42bff43e479bd2121e",
+      "bytes": 6720
+    },
+    {
+      "path": ".agents/skills/blender-sculpting/references/forms-and-bake-sources.md",
+      "sha256": "e55ecdd43201ec1bc530e0a8529c405ea53b94e79bf0dfde8b67d9995f52815e",
+      "bytes": 4455
+    },
+    {
+      "path": ".agents/skills/blender-sculpting/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-sculpting/scripts/sculpt_ops.py",
+      "sha256": "6adb0bcb4322900dad1b6f00c17c0f14507085e44017a3c162e26f29bcf8c7aa",
+      "bytes": 4160
+    },
+    {
+      "path": ".agents/skills/blender-simulation/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-simulation/SKILL.md",
+      "sha256": "8d326ad408af9ac9b5b644bf44de3dfe29e6f16150e6ee96234e515f8542f4c9",
+      "bytes": 7481
+    },
+    {
+      "path": ".agents/skills/blender-simulation/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-simulation/scripts/sim_setup.py",
+      "sha256": "8c9f7cf99b4539343873caf707dd1b8eff8d78c55ccd19f9aa2dae26ef7150f2",
+      "bytes": 10097
+    },
+    {
+      "path": ".agents/skills/blender-stylized-npr/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-stylized-npr/SKILL.md",
+      "sha256": "ea9af0e2397f0e1c8743880a2d7aec040510a9e560d142ddef8b2a225257a358",
+      "bytes": 7441
+    },
+    {
+      "path": ".agents/skills/blender-stylized-npr/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-stylized-npr/scripts/toon_setup.py",
+      "sha256": "03272a542900ae68207b8dc809d028393f294ad9fc3250e929f718f273145c3a",
+      "bytes": 17317
+    },
+    {
+      "path": ".agents/skills/blender-texture-baking/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-texture-baking/SKILL.md",
+      "sha256": "5c9e3595c0310ca214700316b6fae2a96345562c87990218cf2fdb7e87ef5f0e",
+      "bytes": 7311
+    },
+    {
+      "path": ".agents/skills/blender-texture-baking/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-texture-baking/scripts/bake_maps.py",
+      "sha256": "16b27115c8bb19f9d4b2162a67467df9b3f9f720dcc365497a7443be9cab5e0a",
+      "bytes": 11253
+    },
+    {
+      "path": ".agents/skills/blender-texturing/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-texturing/SKILL.md",
+      "sha256": "372d6c3af5f46bb9cefac1cbdc8433056c0c493f313268aaf7602903c376cabc",
+      "bytes": 7125
+    },
+    {
+      "path": ".agents/skills/blender-texturing/references/trims-tiling-painting.md",
+      "sha256": "f5e17afe945dd3b489416ed9c1a7d2a0cd9e19b7f84920fcf0c9689275d0663f",
+      "bytes": 3780
+    },
+    {
+      "path": ".agents/skills/blender-texturing/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-texturing/scripts/decal.py",
+      "sha256": "46ce5673b4138087b74d04f8b254bdbd5f804698ed8885c055b2c25287fc1e2c",
+      "bytes": 6447
+    },
+    {
+      "path": ".agents/skills/blender-texturing/scripts/smart_material.py",
+      "sha256": "4ace4d3820c042c6ee60223eb2d4e0a7d4151f9af0334724e1c2cda0c57d3cdb",
+      "bytes": 16244
+    },
+    {
+      "path": ".agents/skills/blender-time-of-day/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-time-of-day/SKILL.md",
+      "sha256": "baa90e961fe7447fb9a5e4b91b5d23582cda000de738d9efb8ef2061c56e4fd1",
+      "bytes": 8439
+    },
+    {
+      "path": ".agents/skills/blender-time-of-day/references/fog-volumetrics.md",
+      "sha256": "8371b4b7517363b97e8b023611a5ea8351c913d60205a09805bb47f76d62320c",
+      "bytes": 3124
+    },
+    {
+      "path": ".agents/skills/blender-time-of-day/references/light-values.md",
+      "sha256": "21569a5d3c92271f6e219ee77cf3982c9cde59d4d1f3090528086d608030a3a8",
+      "bytes": 2884
+    },
+    {
+      "path": ".agents/skills/blender-time-of-day/references/night-and-moods.md",
+      "sha256": "662299d09b341c70488a1e934ce07437610c2ad0dddc92bed93b348e94a76442",
+      "bytes": 4075
+    },
+    {
+      "path": ".agents/skills/blender-time-of-day/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-time-of-day/scripts/scene_mood.py",
+      "sha256": "c82cd0a010ac657df727301a89403cc9f5c599bda84349e2e80ed3c2f6d0b134",
+      "bytes": 22978
+    },
+    {
+      "path": ".agents/skills/blender-video-editing/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-video-editing/SKILL.md",
+      "sha256": "aa6a06c310529b79e521b102f94ac48cab3d145eae8e180dcd6b20ed93327e3b",
+      "bytes": 6894
+    },
+    {
+      "path": ".agents/skills/blender-video-editing/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-video-editing/scripts/track_camera.py",
+      "sha256": "0643bf9d1a258596bcb8f209c23526d5bb71c59b0c38bfffdd7dba7e05447b83",
+      "bytes": 5293
+    },
+    {
+      "path": ".agents/skills/blender-video-editing/scripts/vse_edit.py",
+      "sha256": "ec7897c62a48568ab18e266b9223a87e4463bafe0b5b92efba9fe6370fdd133d",
+      "bytes": 7777
+    },
+    {
+      "path": ".agents/skills/blender-weather-fx/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-weather-fx/SKILL.md",
+      "sha256": "dede841f822362b1b524086ddc48fe419daa722b3235450762e8150d00b2ad68",
+      "bytes": 8247
+    },
+    {
+      "path": ".agents/skills/blender-weather-fx/references/realtime-engines.md",
+      "sha256": "c7584f496ba56c115ab809034cbabee41afa008236553c9436f814c7341d78ec",
+      "bytes": 2659
+    },
+    {
+      "path": ".agents/skills/blender-weather-fx/references/weather-values.md",
+      "sha256": "c8be7c985f3d28833b075e71257dd5130d8487ce0b63716a9f237f76592295c3",
+      "bytes": 3142
+    },
+    {
+      "path": ".agents/skills/blender-weather-fx/scripts/_bpyx.py",
+      "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+      "bytes": 4524
+    },
+    {
+      "path": ".agents/skills/blender-weather-fx/scripts/lightning.py",
+      "sha256": "68177d83b754e8140ea8807962c8d3c984667c32332ed6a258c15d271750854e",
+      "bytes": 7844
+    },
+    {
+      "path": ".agents/skills/blender-weather-fx/scripts/precipitation.py",
+      "sha256": "063fde91806f683b01172a1478c946a6bf8fd7b7f451f76111017766873f047b",
+      "bytes": 19038
+    },
+    {
+      "path": ".agents/skills/blender-weather-fx/scripts/surface_weather.py",
+      "sha256": "9ab45b1e6b668d25956296595e4d617dbf553af2af1bd0523bf0cccb40baea77",
+      "bytes": 17896
+    },
+    {
+      "path": ".agents/skills/blender-workflow-recipes/LICENSE",
+      "sha256": "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+      "bytes": 1064
+    },
+    {
+      "path": ".agents/skills/blender-workflow-recipes/SKILL.md",
+      "sha256": "7769a29c52e38d186c79972ac9312512bd3407e06a1773dbc2ef60cafbbbcba7",
+      "bytes": 9824
+    }
+  ],
+  "local_changes": [
+    "Added StockVideoStudio guard/MCP/manual-upload boundary after each Skill frontmatter",
+    "Included upstream MIT LICENSE in each installed skill"
+  ],
+  "executed_vendor_code": false,
+  "blender_or_mcp_installed": false,
+  "real_compatibility_verified": false
+}

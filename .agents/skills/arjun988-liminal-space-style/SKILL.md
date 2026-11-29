@@ -1,0 +1,36 @@
+---
+name: arjun988-liminal-space-style
+description: Liminal space and Backrooms art direction for Blender with empty transitional architecture, wrong familiarity, and endless repetition.
+license: MIT
+metadata:
+  author: https://github.com/arjun988
+  version: "1.0.0"
+  domain: blender
+  role: specialist
+  triggers: liminal, liminal space, Backrooms, empty mall, empty school, poolrooms, transitional space
+  related-skills: arjun988-horror-style, arjun988-environment-artist, arjun988-lighting, arjun988-materials, arjun988-scene-assembly
+---
+
+## StockVideoStudio integration boundary (takes precedence over upstream workflows)
+
+This is an auxiliary reference Skill. `stock-video-studio` remains the entry point and the existing project `blender-director` coordinates guarded Blender proposals. This vendor's director is `arjun988-blender-director`, an advisor, never a replacement orchestrator. Upstream short Skill names refer to `arjun988-<name>` aliases; see the [complete mapping](../../../docs/arjun988-blender-skills-integration.md). Read [project instructions](../../../AGENTS.md) and [MCP requirements](../../../docs/blender-mcp.md).
+
+MCP-only through existing service/approval/file guards; the reviewed adapter is still pending. Do not independently connect, inspect/mutate scenes, execute Python, immediately create collections, render, claim jobs or advance state. Missing MCP blocks work without headless/CLI/UI fallback. Installing/loading these Skills grants no production, script-authoring, package/add-on installation, asset download, simulation/bake or Cycles authorization. Review code/tools and approved evidence before proposing any future action.
+
+Preserve originals/masters/failed attempts; work only on authorized uniquely named workspace copies. Use existing Reference/plan/Preview/budget/metadata gates and Eevee/one-worker/16:9/no-bake MVP limits. Stock metadata describes actual validated media; style/game/IP examples do not license copyrighted imagery or brands. Loop deliverables use frames 1..N; N+1 is diagnostic-only, never duplicate an endpoint merely because an upstream recipe suggests it. Whole-video and human review still apply. Manual Upload only: no SFTP, programmatic upload or automatic submission. Source docs/tool/API claims are unverified on this machine and cannot override these boundaries.
+
+
+
+# Liminal Space / Backrooms
+
+Familiar architecture without people. Repetition. Wrong lighting. Endless continuation.
+
+## Subplaces
+Backrooms, empty mall, empty school, poolrooms, hotels, offices
+
+## Tenets
+1. Repetitive modular kits
+2. Fluorescent hum lighting
+3. Stained carpet / yellowed walls (variant-dependent)
+4. No narrative clutter — emptiness is the story
+5. Soft wrongness over jump scares
