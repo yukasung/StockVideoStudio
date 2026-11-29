@@ -4,12 +4,14 @@ Local foundation and production specification. Phase 0 prepared 2026-11-28; acce
 
 StockVideoStudio will turn short natural-language requests into original, reviewed stock animation projects using Codex Skills, deterministic Python automation, Blender Eevee, FFmpeg/FFprobe, and SQLite. All working production assets stay inside one portable workspace. There is no web application in the initial MVP.
 
-**Status:** production system remains specification-only. A standalone portable environment setup helper is implemented and tested on macOS; Windows/Linux await verification. Phase 1.2 workspace/file-protection services are implemented and tested on macOS; Phase 1.3 configuration/catalog/Keyword review services are implemented; Phase 1.4 pure project hierarchy/impact contracts are implemented; Phase 1.5 SQLite/artifact/manifest repository is implemented; Phase 1.6 stage gates and recoverable job services are implemented; Phase 1.7 foundation CLI and project entry Skill are implemented; Phase 1.8 local backup/restore and Git audit are implemented; foundation acceptance on this Mac is reported below. Phase 2 Concept/Reference intake is implemented with user-selected capability-only acceptance; actual production Reference remains waiting. Phase 3 remains unstarted. No packages, skills, templates, images, videos, runtime databases, or production projects were created in Phase 0.
+**Status:** the full production pipeline is not yet verified. A standalone portable environment setup helper is implemented and tested on macOS; Windows/Linux await verification. Phase 1.2 workspace/file-protection services are implemented and tested on macOS; Phase 1.3 configuration/catalog/Keyword review services are implemented; Phase 1.4 pure project hierarchy/impact contracts are implemented; Phase 1.5 SQLite/artifact/manifest repository is implemented; Phase 1.6 stage gates and recoverable job services are implemented; Phase 1.7 foundation CLI and project entry Skill are implemented; Phase 1.8 local backup/restore and Git audit are implemented; foundation acceptance on this Mac is reported below. Phase 2 Concept/Reference intake is implemented with user-selected capability-only acceptance; actual production Reference remains waiting. Phase 3 Template/Scene services and tests are implemented; actual acceptance is blocked by missing Blender, actual confirmed Reference and Tunnel source assets. Phase 4 remains unstarted. No packages, skills, templates, images, videos, runtime databases, or production projects were created in Phase 0.
 
 ## Read the specification
 
 | Document | Purpose |
 | --- | --- |
+| [Phase 3 Template / Scene](docs/phase-3-templates-scenes.md) | Guarded source/master bundles, consolidated plans and bounded scene assembly |
+| [Phase 3 readiness](docs/phase-3-readiness.md) | Executed protocol tests, missing prerequisites and actual-render acceptance still blocked |
 | [Phase 2 Concept / Reference](docs/phase-2-concepts-references.md) | Versioned concepts, prompt handoff, PNG import and exact human reference review |
 | [Phase 2 acceptance](docs/phase-2-acceptance.md) | Capability-only tests and actual-reference waiting boundary |
 | [Phase 1 acceptance](docs/phase-1-acceptance.md) | Executed foundation checks, recovery evidence and portability limits |
@@ -71,9 +73,9 @@ The MVP prepares a package for human upload and submission. Later controlled upl
 
 The current workspace is `/Users/chainarongjaykeaw/Projects/StockVideoStudio`; `D:\Projects\StockVideoStudio` is a portability target from the brief, not an accessible source directory. The workspace was empty at initial inspection; Git main was subsequently initialized and pushed with commit b594e73. Python 3.9.6 and Git 2.54.0 were observed; Blender, FFmpeg, FFprobe, and Git LFS were absent from PATH. No reusable production assets were found in the bounded inspection. See [mission](docs/mission.md) for limits.
 
-Phase 1 foundation implementation is complete for current-host review. Phase 2 capability-only implementation is authorized and documented; actual-reference production and Phase 3 remain separate. This does not approve package installation, paid generation, migration, upload, or production rendering. Decisions and risks are listed in [roadmap](docs/roadmap.md).
+Phase 1 foundation implementation is complete for current-host review. Phase 2 capability-only implementation is authorized and documented; Phase 3 implementation has now been requested; actual-reference production and actual Tunnel render acceptance remain blocked by missing prerequisites. This does not approve package installation, paid generation, migration, upload, or production rendering. Decisions and risks are listed in [roadmap](docs/roadmap.md).
 
-Tunnel source inspection is deferred until before Phase 3. The user has an existing .blend but has not supplied its path/dependencies. It is not a prerequisite for Phase 1. Template/new-scene routes, copied versioned libraries, scoped revisions and Category/Motion Master Keywords are detailed in the linked interview documents.
+Tunnel source inspection is now part of Phase 3 readiness and remains waiting for supplied files. The user has an existing .blend but has not supplied its path/dependencies. It is not a prerequisite for Phase 1. Template/new-scene routes, copied versioned libraries, scoped revisions and Category/Motion Master Keywords are detailed in the linked interview documents.
 
 ## Foundation operator commands
 
@@ -84,4 +86,4 @@ uv run --no-project --no-python-downloads --offline --python 3.12.15 python -B s
 uv run --no-project --no-python-downloads --offline --python 3.12.15 python -B scripts/studio.py status
 ```
 
-The project [stock-video-studio Skill](.agents/skills/stock-video-studio/SKILL.md) routes foundation and Concept/Reference intake operations. See the Phase 2 contract for explicit schema-3 migration; no DB is initialized automatically. Production render/upload executors are not available yet. See the CLI contract above before running mutating init/migrate commands.
+The project [stock-video-studio Skill](.agents/skills/stock-video-studio/SKILL.md) routes foundation and Concept/Reference intake operations. See the Phase 2 contract for explicit schema-3 migration; no DB is initialized automatically. Guarded scene assembly is implemented but actual Blender execution remains unverified here. Preview/final-render/upload executors are not available yet. See the CLI contract above before running mutating init/migrate commands.

@@ -13,6 +13,9 @@ from .configuration import ContractError, load_config, require
 from .environment import inspect
 from .git_policy import audit as audit_git
 from .intake import Intake
+from .blender import BlenderRunner, probe, binding
+from .templates import Templates
+from .scenes import ScenePlans, SceneExecutor, readiness
 from .configuration import decode_json
 from .projects import uid
 from .repository import Repository
@@ -90,6 +93,28 @@ def parser():
     review=reference.add_parser('review');review.add_argument('candidate_id')
     review.add_argument('--decision',choices=('approved','rejected'),required=True)
     for name in ('actor','reason','binding'):review.add_argument('--'+name,required=True)
+    blender=sub.add_parser('blender').add_subparsers(dest='action',required=True,parser_class=Parser)
+    ready=blender.add_parser('readiness');ready.add_argument('--executable');ready.add_argument('--request')
+    probe_parser=blender.add_parser('probe');probe_parser.add_argument('--executable')
+    template=sub.add_parser('template').add_subparsers(dest='action',required=True,parser_class=Parser)
+    imported=template.add_parser('import');imported.add_argument('--source-root',required=True);imported.add_argument('--inventory',required=True)
+    imported.add_argument('--allow-external-source',action='store_true')
+    inventory=template.add_parser('inventory');inventory.add_argument('intake');inventory.add_argument('--capability',required=True);inventory.add_argument('--executable')
+    inspect_template=template.add_parser('inspect');inspect_template.add_argument('intake');inspect_template.add_argument('--definition',required=True)
+    inspect_template.add_argument('--capability',required=True);inspect_template.add_argument('--executable')
+    for action in ('binding','promote'):
+        command=template.add_parser(action);command.add_argument('review');command.add_argument('--executable')
+        if action=='promote':
+            for name in ('actor','reason','binding'):command.add_argument('--'+name,required=True)
+    plan=sub.add_parser('scene-plan').add_subparsers(dest='action',required=True,parser_class=Parser)
+    proposed=plan.add_parser('propose');proposed.add_argument('request_id');proposed.add_argument('--file',required=True);proposed.add_argument('--executable')
+    for action in ('binding','approve','allocate'):
+        command=plan.add_parser(action);command.add_argument('plan');command.add_argument('--executable')
+        if action=='approve':
+            for name in ('actor','reason','binding'):command.add_argument('--'+name,required=True)
+        if action=='allocate':command.add_argument('--approval',required=True);command.add_argument('--slug',required=True)
+    scene=sub.add_parser('scene').add_subparsers(dest='action',required=True,parser_class=Parser)
+    execute=scene.add_parser('build');execute.add_argument('job_id');execute.add_argument('--executable')
     return p
 
 
@@ -153,6 +178,32 @@ def dispatch(args):
                     'source_only':manifest['source_only'],'database':manifest['database']},0
         path=service.restore(args.snapshot,destination=args.destination)
         return {'destination':path,'review_required':True,'jobs_resumed':False},0
+    if args.command in ('blender','template','scene-plan','scene'):
+        load=lambda relative:decode_json(ws.read_bytes(relative))
+        if args.command=='blender' and args.action=='readiness':
+            executable=args.executable or load_config(ws).values['executables'].get('blender')
+            if args.request and Repository.database_path(ws,args.database).is_file():
+                with Repository(ws,args.database,read_only=True) as repo:return readiness(ws,executable=executable,repo=repo,request_id=args.request),0
+            return readiness(ws,executable=executable),0
+        if args.command=='template' and args.action=='import':
+            path=Templates(ws).import_source(args.source_root,load(args.inventory),allow_external=args.allow_external_source)
+            return {'intake':path,'originals_modified':False,'verified':False},0
+        executable=args.executable or load_config(ws).values['executables'].get('blender','blender')
+        runner=BlenderRunner(ws,executable)
+        if args.command=='blender':return {'capability':probe(ws,runner),'render_verified':False},0
+        if args.command=='template':
+            service=Templates(ws,runner)
+            if args.action=='inventory':return service.inventory(args.intake,args.capability),0
+            if args.action=='inspect':return {'review':service.inspect(args.intake,load(args.definition),args.capability)},0
+            if args.action=='binding':return {'binding':service.review_binding(args.review)},0
+            return {'manifest':service.promote(args.review,actor=args.actor,reason=args.reason,confirmed_binding=args.binding)},0
+        with Repository(ws,args.database,read_only=args.action=='binding') as repo:
+            if args.command=='scene':return SceneExecutor(repo,runner).execute(args.job_id),0
+            plans=ScenePlans(repo,runner)
+            if args.action=='propose':return {'plan':plans.propose(args.request_id,load(args.file)),'approved':False},0
+            if args.action=='binding':return {'binding':plans.review_binding(args.plan)},0
+            if args.action=='approve':return {'approval':plans.approve(args.plan,actor=args.actor,reason=args.reason,confirmed_binding=args.binding)},0
+            return plans.allocate(args.plan,args.approval,slug=args.slug),0
     if args.command=='init':
         require(not args.workflow or args.quiesced,'--workflow requires explicit --quiesced maintenance confirmation.')
         with Repository(ws,args.database,create=True) as repo:

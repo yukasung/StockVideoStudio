@@ -1,6 +1,6 @@
 # Architecture
 
-Status: modular monolith design. Foundation modules, CLI, entry Skill and backup/Git policy are implemented through Phase 1.8, with Phase 2 concept/reference intake added; production components below remain planned. See [acceptance](phase-1-acceptance.md).
+Status: modular monolith design. Foundation modules, CLI, entry Skill and backup/Git policy are implemented through Phase 1.8, with Phase 2 concept/reference intake and Phase 3 Template/Scene services added; production components below remain planned. See [acceptance](phase-1-acceptance.md).
 
 ## Execution model
 
@@ -42,7 +42,7 @@ All modules will live within `src/stock_video_studio/`; use functions/classes in
 
 ## Skill contracts
 
-Locations are `.agents/skills/<name>/SKILL.md`; the entry, director and reference-designer Skills are implemented, with six later production specialists still planned. Keep project-only behavior here; reuse installed capabilities instead of copying provider code. Skill routing does not bypass file guards, reference gates, or approval requirements.
+Locations are `.agents/skills/<name>/SKILL.md`; the entry, director and reference-designer Skills are implemented, with blender-director added for Phase 3 and five later production specialists still planned. Keep project-only behavior here; reuse installed capabilities instead of copying provider code. Skill routing does not bypass file guards, reference gates, or approval requirements.
 
 | Skill | Trigger / responsibility | Inputs → outputs | Boundary |
 | --- | --- | --- | --- |
@@ -135,8 +135,12 @@ Template manifest: stable ID, immutable semantic version, file SHA-256, supporte
 
 ## Deferred Tunnel inspection
 
-The user has an existing Tunnel .blend; no path/file has been supplied. Read-only inspection of the file, textures, linked libraries, license and Blender compatibility is deferred until before Phase 3. Proposed intake is assets/intake/tunnel-source-001/, preserving source layout. Phase 1 defines the template manifest only. No master is currently certified ready; a new master from scratch is not the selected default.
+No Tunnel .blend/texture path has been supplied to this checkout. Phase 3 now authorizes the [read-only intake/inspection contract](phase-3-templates-scenes.md), but actual inspection remains blocked until files and Blender are available. Proposed intake is assets/intake/tunnel-source-001/, preserving source layout. Phase 1 defines the template manifest only. No master is currently certified ready; a new master from scratch is not the selected default.
 
 ## Implemented foundation operator surface
 
 Phase 1.7 provides the [CLI and stock-video-studio Skill](phase-1-7-cli.md). Only foundation inspection and explicit maintenance/job-cancel/resume/projection operations are available. Earlier command names in the architecture are the target production design; they are not all implemented. No render/upload dummy commands were added. The shared service layer retains all guards, and the new Skill does not bypass them. Phase 1.8 remains unstarted.
+
+## Phase 3 concrete execution contracts
+
+Template sources retain original relative names under assets/intake/<attempt>/source/. Approved immutable versions live under templates/blender/<id>/<version>/source/<entrypoint> with a manifest written last; ordinary production Workspace writes remain forbidden in that tree. Scene outputs/dependencies use unique revision staging and scenes/<attempt>/ bundles, preserving relative dependencies through copy/reopen. Phase 3 has no arbitrary script runner, Preview/video/final-render/upload executor or real compatibility evidence on this host. See its readiness report.

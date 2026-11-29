@@ -288,11 +288,27 @@ class Workflow:
         require(check is not None and check['technical_pass'] == 1 and check['input_key'] == job['input_key']
                 and decode_json(check['outputs']) == outputs, 'Completion evidence mismatch.')
         self._artifact(check['report_artifact'], job)
-        require(check['visual'] == 'pass' or self._approved(job, 'artistic-exception',historical=historical), 'Visual review unresolved.')
+        require(check['visual'] == 'pass' or self._technical_scene_complete(job,check) or self._approved(job, 'artistic-exception',historical=historical), 'Visual review unresolved.')
         for gate in STAGES[job['stage']][2]:
             if gate != 'budget':
                 require(self._approved(job, gate,historical=historical), 'Required decision no longer approved.')
         return outputs
+
+    def _technical_scene_complete(self,job,check):
+        if job['stage']!='scene' or check['visual']!='review_required':return False
+        spec=decode_json(job['specification'])
+        if spec['parameters'].get('assembly_contract')!='phase-3-technical-v001':return False
+        artifact=self._artifact(check['report_artifact'],job)
+        report=decode_json(self.repo.workspace.read_bytes(artifact['path']))
+        fields(report,('schema_version','kind','proof','plan','visual','scope'))
+        require(report['kind']=='scene-assembly-technical' and report['visual']=='review_required',
+                'Missing explicit technical-only scene check scope.')
+        require(all(report['plan'][key]==spec['inputs']['plan'][key] for key in ('path','sha256')),
+                'Assembly check differs from approved plan.')
+        outputs=decode_json(check['outputs']);scene=self._artifact(outputs['scene'],job)
+        require(report['proof']['scene']['sha256']==scene['expected_sha256'] and
+                report['proof']['scene']['bytes']==scene['expected_bytes'],'Assembly scene/check mismatch.')
+        return True
 
     def _ready(self, job):
         spec = self._verify_inputs(job)
@@ -319,13 +335,15 @@ class Workflow:
             require(spec['inputs'][label] in results.get(label, []), 'Input differs from prerequisite results.')
         for gate in STAGES[job['stage']][2]: require(self._approved(job, gate), 'Required human decision missing/rejected.')
 
-    def claim(self, worker, *, process_identity, lease_seconds=60):
+    def claim(self, worker, *, process_identity, lease_seconds=60, job_id=None):
         text(worker); text(process_identity)
+        if job_id is not None:uid(job_id)
         require(type(lease_seconds) in (int, float) and 0 < lease_seconds <= 3600, 'Invalid lease duration.')
         with self.repo.transaction():
             if self.db.execute("SELECT 1 FROM workflow_jobs WHERE status='running'").fetchone(): return None
             rows = self.db.execute("SELECT id FROM workflow_jobs WHERE status IN ('queued','waiting_input') ORDER BY created_at,id").fetchall()
             for row in rows:
+                if job_id is not None and row[0]!=job_id:continue
                 job = self.job(row[0])
                 try: self._ready(job)
                 except (ValueError, OSError) as error:
@@ -433,7 +451,7 @@ class Workflow:
                     'Technical checks must pass; exceptions cannot bypass them.')
             self._artifact(check['report_artifact'],job)
             outputs=decode_json(check['outputs']);self._outputs(job,outputs)
-            require(check['visual']=='pass' or self._approved(job,'artistic-exception'), 'Human visual review required.')
+            require(check['visual']=='pass' or self._technical_scene_complete(job,check) or self._approved(job,'artistic-exception'), 'Human visual review required.')
             self.db.execute('''INSERT INTO workflow_results VALUES(?,?,?) ON CONFLICT(job_id)
                             DO UPDATE SET outputs=excluded.outputs,check_id=excluded.check_id''',
                             (job_id,encode_json(outputs),check['id']))

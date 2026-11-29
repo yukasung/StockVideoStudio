@@ -90,3 +90,7 @@ Use SQLite on a local filesystem. WAL may be enabled after tests establish it wo
 ## Implemented Phase 2 pre-project records
 
 Schema 3 reuses foundation requests, and adds concepts/signature reservations, concept_decisions, reference_prompts, reference_candidates, reference_analyses, reference_reviews, reference_selections, intake_files and intake_events. These are the implemented counterparts of the logical pre-project entities above; no duplicate production_requests authority is created. Current request state is derived from immutable records/current concept and selected-reference pointer. All files are hash-registered under runtime/intake before project allocation. See the Phase 2 report for exact contracts and trusted-local review limitations.
+
+## Phase 3 scene plans and assembly
+
+No schema 4 is introduced. Immutable scene plans/combined approvals use schema-3 intake_files/intake_events; template versions use concrete immutable execution manifests. Allocation registers the existing Project/Revision/Shot/Presentation/planned Output hierarchy only after current Reference/plan confirmation. Variants freeze source revision/collection linkage. A technical scene job records known output copies through existing artifact intents, checks and results; its explicit phase-3-technical-v001 report can retain visual=review_required for later Preview validation. Other jobs do not inherit that exemption. See [contracts](phase-3-templates-scenes.md).

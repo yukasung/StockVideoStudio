@@ -46,3 +46,7 @@ Existing schema-1/2 data remains readable. After migration to schema 3, scene ga
 Executed evidence is macOS arm64 only; Windows/Linux and the skipped Windows junction case require actual host runs. Local backups share the source disk and do not establish offsite disaster recovery. No new dependency/tool installation, live DB migration, production image/master/scene changes, Phase 3, Git commit or push was performed.
 
 The system is ready for capability-only review. When separately requested, the next permitted production action is proposing the actual Cybersecurity concept and collecting/reviewing its real reference through these gates. Phase 3 requires its own authorization and that actual verified reference, plus compatible Blender and supplied template assets.
+
+## Subsequent authorized work
+
+Phase 3 Template/Scene service development was later explicitly requested. Its [readiness report](phase-3-readiness.md) keeps actual Blender/Tunnel acceptance blocked; this Phase 2 report retains the capability-only baseline and does not supply a real production reference.

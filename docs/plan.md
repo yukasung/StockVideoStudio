@@ -30,7 +30,7 @@ The ordered implementation backlog is [Phase 1 steps 1.1–1.8](phase-1.md). It 
 
 ## Phase 2 — concepts and verified references
 
-Implemented under explicit authorization; the user selected capability-only acceptance with fixtures and actual production Reference still waiting. See [contracts](phase-2-concepts-references.md) and [acceptance](phase-2-acceptance.md). Phase 3 remains unstarted.
+Implemented under explicit authorization; the user selected capability-only acceptance with fixtures and actual production Reference still waiting. See [contracts](phase-2-concepts-references.md) and [acceptance](phase-2-acceptance.md). Phase 3 service implementation was subsequently authorized; its actual Blender/Tunnel acceptance remains blocked.
 
 - **Objective:** Produce original, reproducible concepts with a verified practical reference before Blender.
 - **Scope:** Director and reference-designer skills, exact/structured similarity checks, prompt recipes, manual import, optional interactive provider adapter, provenance, reference review gate. API/ComfyUI contract defined; concrete integrations only when configured and authorized.
@@ -43,6 +43,8 @@ Implemented under explicit authorization; the user selected capability-only acce
 - **Exit criteria:** An authorized actual MVP reference is verified, or the phase is explicitly accepted as capability-only with production still waiting; Blender production requires the verified actual reference regardless.
 
 ## Phase 3 — tunnel master and scene construction
+
+Implementation/readiness was explicitly requested. [Template/Scene services](phase-3-templates-scenes.md) and protocol tests are implemented; [actual acceptance remains blocked](phase-3-readiness.md) because Blender, actual confirmed Reference and supplied source assets are unavailable. Do not mark the real-render exit criteria below complete or start Phase 4.
 
 - **Objective:** Create a reproducible original Eevee tunnel scene without altering masters.
 - **Scope:** Inspect the user-supplied existing Tunnel .blend read-only before this phase, preserving source layout/rights/dependencies; adapt only an authorized copy and register a new immutable master version, template manifest/parameter schema, compatibility smoke test, project allocation, copied scene, deterministic periodic animation and dependency packaging.

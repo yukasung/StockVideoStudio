@@ -92,3 +92,7 @@ Generic metadata has its own human approval gate as specified in [metadata](meta
 ## Phase 2 implementation status
 
 [Concept/Reference intake](phase-2-concepts-references.md) implements pre-project concept versions, exact reservations/structured similarity, persisted provider waiting/handoff, copied reference attempts, analysis and hash-bound human review in schema 3. Actual production Reference remains waiting under user-selected capability-only acceptance. reference_verified does not execute a scene or authorize Phase 3. Existing foundation register/scene guards recheck selected intake evidence.
+
+## Phase 3 technical assembly boundary
+
+[Phase 3 services](phase-3-templates-scenes.md) add combined-plan confirmation, immutable master publication and one explicitly targeted scene-job claim. Only the bound phase-3-technical-v001 scene assembly contract can complete mandatory technical checks with visual=review_required. It does not create a human visual approval or waive Preview/render gates; all other stages retain their existing rules. Actual Blender/Tunnel acceptance remains blocked; no Phase 4 starts automatically.
