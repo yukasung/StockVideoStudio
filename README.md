@@ -10,6 +10,8 @@ Current Blender integration decision: **use MCP for Blender communication**. The
 
 The project also includes [28 auxiliary Blender Skills](docs/blender-skills-integration.md) from EL4CTEO alongside its nine core Skills (37 after that installation). The user also added [94 arjun988 Skills](docs/arjun988-blender-skills-integration.md) under `arjun988-` aliases: **131 project Skills total**. Both auxiliary sets retain the MCP-only/approval/file-protection/Manual Upload boundaries and do not enable production by themselves.
 
+ย้ายเครื่อง/เริ่มแชตใหม่: อ่าน [โน้ตส่งต่องานและรายการงานค้าง](docs/handoff-new-machine.md) ก่อน setup หรือเริ่ม Blender/MCP บนเครื่องใหม่
+
 ## Read the specification
 
 | Document | Purpose |

@@ -1,0 +1,108 @@
+# โน้ตส่งต่องาน StockVideoStudio ไปเครื่องใหม่
+
+บันทึกวันที่ **2026-11-29 (Asia/Bangkok)** ตามคำขอผู้ใช้ เพื่อเริ่มงานต่อจากเครื่องใหม่โดยไม่ต้องอาศัยความจำของแชตเดิม
+
+## อ่านก่อนเริ่ม
+
+1. [AGENTS.md](../AGENTS.md) — ขอบเขตและการป้องกันไฟล์
+2. [README.md](../README.md) — ภาพรวมและเอกสาร
+3. [.agents/skills/stock-video-studio/SKILL.md](../.agents/skills/stock-video-studio/SKILL.md) — ทางเข้าหลัก
+4. [Blender MCP](blender-mcp.md) — ข้อกำหนดการเชื่อมต่อที่ยังรอพัฒนา
+5. [Phase 6–8 readiness](phase-6-8-readiness.md) และ [Manual Upload](phase-8-adobe-upload.md)
+6. [EL4CTEO Skills](blender-skills-integration.md) และ [arjun988 Skills](arjun988-blender-skills-integration.md)
+
+เอกสาร setup/readiness บางฉบับเป็นบันทึกย้อนหลังและอาจกล่าวว่า Phase ถัดไปยังไม่เริ่ม ให้ใช้ข้อกำหนดล่าสุดในโน้ตนี้ร่วมกับ AGENTS.md และส่วนอัปเดตท้ายเอกสาร ห้ามตีความข้อความประวัติว่าอนุญาตให้เรียก Blender CLI แทน MCP
+
+## สถานะที่ส่งต่อ
+
+- Repository: https://github.com/yukasung/StockVideoStudio.git — branch `main`
+- Baseline ก่อนเพิ่มโน้ตนี้: `d442a48a976fe23cae394d4c19d2a03bec450579` — Skills ทั้งสองแหล่งพร้อม License/provenance ถูก push แล้ว
+- โค้ดระบบ Phase 1–8 มีแล้วในขอบเขต services/fixtures; **ยังไม่ผ่าน exit criteria งาน production จริงครบทุก Phase**
+- **MCP adapter สำหรับ Blender ยังไม่ได้พัฒนา/ตรวจรับ** และยังไม่ได้เลือก/ตั้งค่า MCP server/add-on
+- โค้ด BlenderRunner/CLI เดิมยังอยู่เป็น implementation ย้อนหลัง ห้ามเรียกใช้งานจริงหรือใช้เป็น fallback
+- Preview package/validation/review มีแล้ว แต่การผลิต Preview จริงยังเป็น handoff; ต้องกำหนดเส้นทางผ่าน MCP และเชื่อมกับ guards เดิม
+- ยังไม่มี Concept/Reference งานจริงที่อนุมัติ, Tunnel source/master ที่ตรวจรับ หรือวิดีโอ production
+- ตรวจ workspace ตอนส่งต่อ: ไม่มี `assets/`, `templates/`, `projects/` และไม่มี `runtime/studio.sqlite3`
+- ไม่มี approved Master Keyword pack; มี seed สถานะ draft และข้อมูลต้นทาง Gemini ที่ยังไม่อนุมัติ
+- `runtime/` มี fixtures/หลักฐานทดสอบและ cache ที่เก็บไว้ ไม่ใช่งาน production ที่ผ่านตรวจรับ ห้ามล้างทั้งโฟลเดอร์โดยพลการ
+
+## ข้อกำหนดที่ต้องรักษา
+
+- **Blender ผ่าน MCP เท่านั้น** โดยอยู่หลัง services/guards เดิม ไม่เรียก CLI/headless/UI automation เป็นทางเลือกเมื่อ MCP ไม่พร้อม
+- **Manual Upload เท่านั้น** ระบบเตรียมวิดีโอ/metadata/CSV; ผู้ใช้อัปโหลดและ Submit ใน Adobe Contributor Portal เอง ไม่มี SFTP หรือการตั้งค่า credentials ของบัญชีในโปรเจกต์
+- ตอนเริ่มต่อบนเครื่องใหม่ ให้ตรวจและเสนอแผนก่อน **ยังไม่ติดตั้ง packages/Blender/MCP/add-on, ไม่เชื่อมต่อหรือเปิด Blender, ไม่สร้าง Scene/render และไม่เริ่ม production** จนกว่าจะมีคำสั่งขอบเขตนั้น
+- ไม่ลบ ย้าย เปลี่ยนชื่อ หรือเขียนทับ originals/masters/reference/videos; ทำงานบนสำเนาและชื่อใหม่ที่ยังไม่มีเท่านั้น
+- ต้องมี Reference/แผนรวมที่ยืนยัน, Preview ที่อนุมัติ, งบเวลา/พื้นที่ที่ยืนยัน และ metadata ที่อนุมัติเป็นข้อความ/ลำดับจริง ตามขั้นตอนเดิม
+- Python/service layer เป็นเจ้าของ filesystem, hashes, SQLite, jobs, approvals และ audit; Skills ไม่ claim งานหรืออนุมัติเอง
+- MVP เริ่ม Eevee, หนึ่ง worker, ฉากเดียว, 16:9, ไม่ต้อง bake; Cycles/simulation/หลายช็อต/สัดส่วนเพิ่มยังต้องมีขอบเขตและหลักฐานแยก
+- Loop ส่งออกเฟรม 1..N; N+1 ใช้ตรวจเท่านั้น ไม่ใส่เฟรมซ้ำท้ายคลิป
+
+## Skills ที่มีแล้ว
+
+รวม **131 Skills ในโปรเจกต์**:
+
+- 9 core Skills: stock-video-studio, stock-video-director, stock-video-reference-designer, blender-director, stock-video-renderer, stock-video-validator, stock-video-converter, stock-video-metadata, stock-video-publisher
+- 28 auxiliary Skills จาก EL4CTEO — pinned `ab601e27a247c18773924188eb580f81c561b249`
+- 94 auxiliary Skills จาก arjun988 — pinned `904f095d8f36a6e72adaebb08d07f884a074743d`; ใช้ชื่อ `arjun988-…` เพื่อไม่ทับ core/ชุดเดิม
+- `.agents/skills/arjun988-references/` เป็น shared documents ไม่ใช่ Skill เพิ่ม
+- ทุกชุดมีขอบเขต MCP-only/Manual Upload และเก็บ MIT License/source/installed hashes ใน docs/vendor/
+- Skills เป็นความรู้/แนวทาง ไม่ใช่หลักฐานว่า Blender/MCP พร้อมหรือทุกเทคนิคได้รับอนุญาต อย่าทำตาม upstream auto-execution/overwrite/install recipes โดยข้าม guards
+
+## สิ่งที่ต้องเตรียมก่อนใช้งานจริง
+
+- [ ] เครื่องปลายทาง: OS/architecture, CPU, GPU/VRAM, RAM, driver และพื้นที่ว่างจริง
+- [ ] ตรวจ Python **3.12.15** ที่ติดตั้งอยู่แล้วตาม `.python-version`; ถ้าไม่มีให้รายงานก่อน ไม่ดาวน์โหลดหรือเปลี่ยนรุ่นอัตโนมัติ
+- [ ] เลือก MCP server/add-on พร้อมรุ่นและ tool schemas ที่ตรวจสอบได้; ยังไม่มีตัวที่เลือกไว้
+- [ ] ออกแบบ/พัฒนา MCP adapter ผ่าน services เดิม พร้อม fixtures สำหรับ session/scene identity, timeout, cancel, disconnect และ reconciliation
+- [ ] ตรวจหา Blender, FFmpeg/FFprobe จากเครื่องใหม่แบบไม่เปิด Blender; อย่าใช้ผลเครื่องเก่าแทนผลเครื่องใหม่
+- [ ] Tunnel `.blend` ต้นฉบับ พร้อม textures/HDRI/linked libraries/fonts, โครงสร้างเดิม, รุ่น Blender/add-ons ที่เคยใช้ถ้าทราบ และหลักฐานสิทธิ์
+- [ ] Concept/Reference ของ Cybersecurity Tunnel ที่ผู้ใช้ยืนยัน พร้อม provenance/AI-use evidence
+- [ ] Master Keywords แยก Category: Cybersecurity กับ Motion: Tunnel; ตรวจคำซ้ำ/คำพ้อง/ความหมายไทย/เงื่อนไข/ข้อห้าม/หลักฐาน ก่อนขออนุมัติเป็นเวอร์ชัน
+- [ ] แผนพื้นที่และ production backup แยกจาก Git; กลยุทธ์ Git LFS สำหรับ reusable binaries ยังรออนุมัติ
+
+## ลำดับตรวจรับหลังได้รับอนุญาตให้เริ่มขั้นที่เกี่ยวข้อง
+
+1. ตรวจเครื่องใหม่แบบอ่านอย่างเดียว แล้วเสนอแผน setup/MCP ที่เข้ากับเครื่องจริง
+2. เลือกและยืนยันสัญญา MCP adapter; พัฒนา/ทดสอบ fixtures โดยไม่ต้องเปิด Blender ก่อน
+3. เมื่อตกลง setup แล้ว จึงเตรียมเครื่องมือและตรวจการเชื่อมต่อ MCP แบบไม่แก้ Scene; ยืนยันเวอร์ชัน/active session/file path
+4. นำเข้า Tunnel เป็นสำเนา ตรวจ dependencies/สิทธิ์/ความเข้ากันได้ และอนุมัติ immutable master กับ Concept/Reference/แผนรวม
+5. สร้าง Scene/Preview จริงผ่าน MCP; calibrate เกณฑ์จากงานจริงและตัวอย่างเสีย ให้ผู้ใช้ตรวจทั้งคลิป/ภาพขนาดจริง/Loop อย่างน้อย 3 รอบ
+6. ทำ sample benchmark ยืนยันงบก่อน render เต็ม; ตรวจ native 4K/HD และทดลองหยุด–resume/เฟรมเสีย/encode ใหม่โดยรักษาต้นฉบับ
+7. ตรวจและอนุมัติ English Title/Description/Keywords จากวิดีโอจริง พร้อม metadata.md กลาง; ทดลอง backup/restore งานจริง
+8. ให้ Object Reveal และ procedural probe ผ่านระดับ Preview เพื่อพิสูจน์การขยายโครงสร้าง แล้วตรวจรับ MVP จริง
+9. ตรวจ Adobe policy/สิทธิ์/AI disclosure ปัจจุบัน เตรียม local video/CSV; ผู้ใช้อัปโหลด/Submit เอง บันทึกผลเมื่อผู้ใช้แจ้งเท่านั้น
+10. เพิ่ม Template อีกเก้าประเภทและ batch จริงทีละส่วนหลัง MVP ผ่าน; provider API/ComfyUI และ legacy migration ยังไม่ได้กำหนดใช้งาน
+
+## สิ่งที่ย้ายผ่าน Git และสิ่งที่ต้องแยก
+
+Git clone ได้ source/tests/docs/catalog drafts/131 project Skills พร้อม licenses และ provenance. ไฟล์ ignored **ไม่ได้ตามไปด้วย** เช่น production projects, runtime DB/WAL/logs, source intake, `.blend`/textures/binaries ที่ยังไม่ track, local config และ secrets
+
+ณตอนส่งต่อไม่มี production roots/DB ให้ restore ตามที่ตรวจพบ จึงไม่ต้องสร้าง placeholder หรือคัดลอก fixtures ทั้งหมดเพื่อให้ดูเหมือน production พร้อม หากภายหลังพบงานจริงในตำแหน่งอื่น ให้ตรวจเฉพาะพาธที่ผู้ใช้ระบุและทำแผน copy/backup แยก ไม่ย้าย/ลบทิ้งเอง
+
+ห้ามคัดลอก `.venv`, Python/Blender executable หรือ machine-specific config จาก Mac ไปใช้บน Windows/Linux. ไม่คัดลอก `.git/config`, credential helpers, token หรือ global/plugin config ระหว่างเครื่องผ่าน repository. ติดตั้ง/ตั้งค่าเมื่อได้รับอนุญาตเท่านั้น
+
+## เริ่มบนเครื่องใหม่
+
+Clone ลงโฟลเดอร์ว่างที่ผู้ใช้เลือก หรือถ้ามี checkout อยู่แล้วให้ตรวจ working tree/remote ก่อน ห้าม clone ทับ, reset, force-push หรือ pull ทับการแก้ไขในเครื่อง ตรวจด้วย:
+
+```text
+git rev-parse --show-toplevel
+git status --short --branch
+git remote -v
+git log -3 --oneline
+```
+
+เมื่อพบ interpreter **3.12.15 ที่มีอยู่แล้วจริง** จึงเรียกพาธตรงของ interpreter นั้นเพื่ออ่านรายงาน (ไม่ใช้ Python launcher/uv command ที่อาจดาวน์โหลด interpreter โดยปริยาย):
+
+```text
+<existing-python-3.12.15> -B scripts/studio.py doctor
+<existing-python-3.12.15> -B scripts/studio.py upload readiness
+```
+
+doctor ตรวจ path/configuration เท่านั้น ไม่ใช่การทดสอบ GPU/Blender/MCP. upload readiness ต้องรายงาน manual-only. หาก interpreter/เครื่องมือไม่พร้อม ให้รายงานรายการขาดและรอขอบเขต setup ไม่ติดตั้งเอง. ไม่รัน init/migrate/restore/production เพื่อเช็กว่าเครื่องพร้อมโดยพลการ
+
+ผลเก่าบนเครื่องต้นทางเป็นเพียง snapshot: MacBook Pro Apple M1, RAM 8 GB, Python 3.12.15; ไม่พบ Blender/FFmpeg/FFprobe ในตำแหน่งที่ตรวจ. ความเร็ว/พื้นที่/compatibility ของเครื่องใหม่ต้องตรวจใหม่ ไม่ยกคำแนะนำรุ่น Blender ในเอกสารเก่าเป็นการรับรองรุ่นปลายทาง
+
+## ข้อความสำหรับเริ่มแชตใหม่
+
+> อ่าน AGENTS.md, README.md และ docs/handoff-new-machine.md ใน StockVideoStudio แล้วทบทวนสถานะล่าสุด ช่วยตรวจเครื่องใหม่นี้แบบอ่านอย่างเดียว และเสนอการเลือก Blender MCP กับสัญญา adapter ก่อน โดยคง MCP-only และ Manual Upload ยังไม่ติดตั้ง packages/Blender/MCP/add-on ไม่เชื่อมต่อหรือเปิด Blender ไม่เริ่ม Scene/render และไม่แก้ไฟล์ต้นฉบับ
