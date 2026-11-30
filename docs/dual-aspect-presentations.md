@@ -1,17 +1,95 @@
 # Landscape 4K and portrait Full HD in one project
 
-Accepted planning revision, **2026-11-30 (Asia/Bangkok)**. One animation project
-now has two separately saved render-ready Blender files derived from the same
-reviewed source revision: landscape 4K and portrait Full HD. This **supersedes
+Accepted planning revision, **2026-11-30 (Asia/Bangkok)**. For an animation approved for both separately rendered aspects, the project
+has two saved render-ready Blender files from the same reviewed source revision:
+landscape 4K and portrait Full HD. Aspect selection is per job, not mandatory for all files. This **supersedes
 portrait 4K→HD and the blanket prohibition on HD rendering** in earlier plans.
 Landscape HD still comes exclusively from its accepted encoded landscape 4K.
 This is documentation only: no configuration, runtime guard or capability is
 changed, no dependencies/MCP connection/Blender launch or actual render occurs.
 MCP-only and manual website upload one file at a time without CSV remain.
 
+## Per-job aspect selection and portrait suitability
+
+Clarified user requirement, 2026-11-30: **the stock buyer**, not the operator,
+may rotate a purchased landscape video to use it vertically. If our review
+confirms this works and the operator accepts the assessment, omit a separate
+portrait deliverable. No rotated video is requested back from the buyer, and no
+portrait file/job is required merely to demonstrate this downstream use.
+Assess each Template/source and actual video separately from the delivery scope.
+
+| Selected route | Required Blender files | Portrait treatment |
+| --- | --- | --- |
+| Landscape only | One landscape-4K ready file | No portrait deliverable requested |
+| Portrait only | One approved portrait-FHD ready file | Requires reviewed portrait composition |
+| Both, independently framed | Landscape-4K and portrait-FHD files in one project | Separate file/camera/Preview approvals |
+| Landscape, buyer rotation sufficient | One landscape-4K ready file only | Review proves buyer can rotate it; operator confirms no separate portrait product is needed |
+| Undecided or unsuitable for rotation | Only independently approved ready work may proceed | Show alternatives; never omit requested portrait or force a rotation automatically |
+
+Proposed fields (not implemented schema): selected_aspects, per-aspect suitability
+(unknown/suitable/reframe_required/unsuitable), buyer_rotation_assessment
+(pending/suitable/unsuitable), tested direction(s), full-video evidence/hash,
+reasons/limits, operator decision and required-output list. A selected portrait
+strategy may be not_requested, separate_render, buyer_rotation_sufficient or
+undecided. Keep Template supported-aspect declarations separate: suitability of
+one animation does not certify every future file using that Template.
+
+For the buyer-rotation assessment, examine the full actual animation as rotated
+90° and/or 270°, recording which directions are usable. A viewer rotation or
+separately authorized diagnostic preview is review evidence, not a new deliverable
+or default production job. Never transform source videos in place. Inspect text,
+logos, upright subjects, gravity/horizon cues, framing, motion direction, gradients
+and loop transitions. Abstract appearance or a single still does not prove the
+whole animation works sideways. Unknown inspection coverage stays pending; the
+operator must confirm the evidence and any visual limits before cancelling a
+previously requested portrait scope. Frame/scene changes invalidate affected
+rotation suitability and require reassessment.
+
+Rotation means turning the full landscape image 90°/270°, not mirroring, cropping,
+stretching or generating a new camera view. Landscape HD 1920×1080 becomes a
+1080×1920 display when correctly rotated; the buyer performs that choice outside
+our workflow. Landscape 4K has different rotated dimensions and is not a native
+PortraitCam render. Do not promise every buyer's editing app will handle display
+rotation identically; verify actual media properties and describe only supported
+facts if such a statement is ever proposed. No crop/upscale or native-portrait
+render claim is inferred.
+
+Once buyer rotation is accepted as sufficient, the selected delivery set is
+landscape 4K plus its converted landscape HD, with no portrait `.blend`, portrait
+render/encode/upload product or pending buyer-return task. Completing this route
+requires the usual landscape/video/metadata gates and a current bound suitability
+decision; it never requires evidence that a buyer actually purchased/rotated it.
+Do not generate portrait-specific Title/Keywords or advertise a supplied vertical
+file when only landscape is sold. Any mention of rotation suitability is a
+separate exact-text human-reviewed claim, not an automatic keyword addition.
+
+### Two review checkpoints for buyer rotation
+
+Accepted timing, 2026-11-30: first review the **full motion Preview before final
+render authorization**, in normal orientation and the proposed 90°/270° directions.
+The operator uses that evidence to select landscape-only/buyer-rotation-sufficient
+or request separate portrait planning and review. A still may screen composition,
+but cannot approve temporal/loop suitability. Preview acceptance binds the exact
+scene/Preview/profile scope; it is a provisional production-scope decision, not
+final-delivery rotation acceptance.
+
+After final landscape render and HD conversion, **recheck the actual final 4K
+and delivered HD clips before metadata approval/local preparation**. Record
+direction-specific visual/motion/loop evidence and operator confirmation against
+those exact file hashes. Preview approval cannot substitute for this final check.
+If final checks fail, preserve files and pause the rotation suitability claim and
+affected preparation; propose revised scope or corrections without automatically
+starting a portrait render. A valid landscape-only alternative requires the
+operator's explicit decision, not a silent waiver of the failed assessment.
+
+For already rendered videos, perform the equivalent full-video rotation assessment
+during existing-render intake/review, and review any subsequently created HD before
+final preparation. No new Blender render is required to perform that inspection.
+These are planned review checkpoints, not executed inspections or implemented gates.
+
 ## Files, profiles and provenance
 
-Keep project → shared revision → one shot → two Presentations → outputs. Do not
+Keep project → shared revision → one shot → selected Presentations → outputs. Do not
 split one animation into unrelated projects. Preserve the Template/master and
 reviewed shared source. Example absent filenames for a render-ready snapshot:
 
@@ -20,7 +98,7 @@ reviewed shared source. Example absent filenames for a render-ready snapshot:
 | Landscape 16:9 | scene-r003-16x9-4k.blend | LandscapeCam, X=3840, Y=2160, Percentage=100% | Render 3840×2160; convert that accepted video to 1920×1080 |
 | Portrait 9:16 | scene-r003-9x16-fhd.blend | PortraitCam, X=1080, Y=1920, Percentage=100% | Render 1080×1920 directly; no portrait 4K or downscale job required |
 
-Camera/file names are examples, not names to overwrite. Save both as new unique
+Camera/file names are examples, not names to overwrite. For the independent-both route save both as new unique
 artifacts within the same project revision/attempt hierarchy; never resave the
 Template, shared source or previous reviewed files. Record source revision/hash,
 Template/component/animation versions and each derived file's own hash, camera,
@@ -39,7 +117,7 @@ new versioned artifacts as needed.
 ## Saved-file and queue contract
 
 1. Confirm source/Template/reference plan, selected Presentations and exact
-   profiles. Save the landscape and portrait render-ready files separately
+   profiles and portrait suitability/method. Save only selected render-ready files; when both are independently rendered, save them separately
    through the reviewed MCP adapter on copies, with explicit absent destinations.
 2. Render actual camera still Previews for each Presentation. User reviews each
    composition before affected animation work. Produce/review full-motion
@@ -137,7 +215,7 @@ Start offline tests, then separately authorized real single-item and batch tests
 
 | ID | Planned acceptance case (not executed) |
 | --- | --- |
-| A01 | One project/revision/shot links two distinct ready `.blend` files and cameras to the same reviewed source; originals/Template unchanged |
+| A01 | An independent-both project/revision/shot links two distinct ready `.blend` files and cameras to the same reviewed source; originals/Template unchanged |
 | A02 | Saved landscape 3840×2160/100% and portrait 1080×1920/100%, exact camera/profile/hash must match before dispatch; mismatch blocks without silent override |
 | A03 | Independent still/motion/final/budget approvals release only explicitly selected file/Presentation rows; partial readiness stays explicit |
 | A04 | One worker, isolated frame/cache/attempt paths and bounded run budgets; no automatic portrait 4K or second Blender instance |
@@ -148,6 +226,9 @@ Start offline tests, then separately authorized real single-item and batch tests
 | A09 | Timeout/cancel/restart reconciles exact file/camera/profile/frame ownership without duplicate render, silent resume or overwritten output |
 | A10 | Existing portrait FHD can be reviewed without invented 4K/native history; landscape HD-only reports missing 4K without automatic upscale/rerender |
 | A11 | Backup/restore retains shared source plus both saved files, output-type lineage and approval bindings; restored jobs never auto-run |
-| A12 | Legacy/new mixed batches report only three planned deliveries per complete animation: landscape 4K, converted landscape HD and directly rendered portrait FHD |
+| A12 | Independent-both jobs have three selected deliveries; landscape-only/portrait-only/buyer-rotation-sufficient jobs use their own explicit required-output list without dummy files or unnecessary renders |
+| A13 | Suitability and selected delivery aspects are distinct; unknown/unsupported portrait waits for a user decision and no default forces two files/cameras |
+| A14 | Review full motion Preview/directions before render-scope authorization, then recheck actual final 4K and HD before metadata/preparation; exact operator decisions cannot be inherited from Preview to final files; no buyer-return or unsupplied-portrait claim |
+| A15 | Completion follows selected required files and bound buyer-rotation decision, never buyer behavior; scene/video changes stale suitability, while a separately selected missing/rejected portrait stays pending |
 
-A01–A12 are planned requirements, not completed tests or real Blender capability.
+A01–A15 are planned requirements, not completed tests or real Blender capability.

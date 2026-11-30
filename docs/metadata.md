@@ -125,3 +125,7 @@ Follow [dual-aspect presentations](dual-aspect-presentations.md): one project me
 ## Revised portrait Full HD target (2026-11-30)
 
 The [latest output profiles](dual-aspect-presentations.md) provide landscape 4K plus derived landscape HD and directly rendered portrait 1080×1920. Portrait FHD is not a converted 4K derivative; record its actual saved scene/camera/render evidence (or honest imported provenance), with no fabricated 4K/convert record. One metadata.md still covers all selected files, with common visible content and explicit aspect overrides; never describe portrait as 4K merely because landscape is 4K. Delivery names use 16x9-4k, 16x9-hd and 9x16-fhd. Per-animation Category/Title/Keywords approval, source preservation and manual website entry without CSV remain unchanged.
+
+## Optional portrait and buyer rotation
+
+Common metadata covers actual selected delivery files. A landscape animation reviewed as suitable for stock buyers to rotate still supplies only landscape files when the operator confirms separate portrait production is unnecessary. No portrait-specific metadata/file claim is inferred, no buyer-return video is requested, and rotation suitability is not automatically a Keyword. If proposing any buyer-rotation usage statement, ground it in full-clip direction-specific evidence and obtain exact English-text approval per animation. Source/video changes require affected assessment and text review. Keep ordinary Category/Title/Keywords gates, source preservation and no-CSV manual website upload.

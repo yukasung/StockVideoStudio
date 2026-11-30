@@ -112,3 +112,7 @@ Use [B01–B10](batch-template-production.md#planned-acceptance-cases-not-execut
 ## Revised two-file/asymmetric profile acceptance
 
 Use the revised [A01–A12](dual-aspect-presentations.md#implementation-backlog-and-planned-acceptance): two distinct ready `.blend` snapshots share source-revision provenance, but each saved camera/dimensions/100% scale/hash must match its job before dispatch. Landscape HD derives only from accepted encoded landscape 4K; portrait 1080×1920 is directly rendered with no required 4K/conversion job. Test independent approvals, one-file/manual edit impacts, frame/path isolation, all three deliverables and truthful imported provenance. Earlier all-aspect HD-from-4K acceptance applies only to derivatives/landscape and is superseded for portrait. These are unexecuted planning checks; no runtime test results or portrait capability is claimed.
+
+## Optional aspect/buyer-rotation acceptance amendment
+
+[A13–A15](dual-aspect-presentations.md#implementation-backlog-and-planned-acceptance) distinguish source capability, selected products and full-animation buyer-rotation suitability. Check usable direction(s), upright/text/gravity/motion/loop limits, evidence hashes and operator decision; unknown/failed assessment cannot silently drop portrait. Accepted buyer-rotation-sufficient produces only landscape 4K→HD and no portrait/return-video job or buyer-action dependency. Changes stale suitability; metadata must not advertise an unsupplied vertical file. These are unexecuted planning checks, not proof any current animation is rotatable.
