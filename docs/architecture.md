@@ -175,3 +175,7 @@ The user selected [MCP communication](blender-mcp.md) on 2026-11-29. It supersed
 ## Planned existing-render entry
 
 [Existing-render intake](existing-render-intake.md) is independent of scene construction: inspect and register finished-video evidence through future Python intake/review services, reuse media validation/conversion, and leave Blender unopened. Optional scene links carry provenance only. An import-specific review contract must integrate with current Scene/Delivery/Metadata dependencies without forged jobs or loosened normal production guards. Blender operations remain MCP-only if separately needed; FFmpeg/FFprobe do not need Blender MCP. HD consumes the validated encoded 4K source and final text is reviewed per animation. No runtime service/route is added by this plan.
+
+## Separate ready files and asymmetric output profiles
+
+Latest [dual-aspect design](dual-aspect-presentations.md): one shared reviewed scene/revision generates two absent, independently hashed `.blend` snapshots inside one project: landscape 3840×2160/100% and portrait 1080×1920/100%, each with its own active camera and bound profile. The one MCP worker opens the selected exact file; direct portrait FHD has render lineage while landscape HD has encoded-landscape-4K conversion lineage. No automatic edit propagation between files, no required portrait 4K, and no metadata-only rerender. This supersedes earlier same-aspect 4K→HD requirements for portrait; no runtime backend/config/schema is changed here.

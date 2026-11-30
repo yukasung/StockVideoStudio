@@ -101,7 +101,7 @@ Next proposed step is read-only adapter parsing/capability validation with fake
 transport and explicit fixture-only readiness, after further authorization.
 Actual SDK transport, upstream schema capture, connection/installation, backend
 integration, still approval gates, persistent queues and real Blender tests remain
-separate work. Existing historical CLI adapters are not a fallback. HD must still
-come from validated encoded 4K; Title/Keywords review remains per animation and
+separate work. Existing historical CLI adapters are not a fallback. Landscape HD must still
+come from accepted encoded landscape 4K; the [latest planned profile](dual-aspect-presentations.md) adds a separate direct portrait FHD target without changing these offline contracts; Title/Keywords review remains per animation and
 all upload/submission remains manual. This implementation adds no operator route
 that can select a fake or launch any production backend.

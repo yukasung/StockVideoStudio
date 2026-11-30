@@ -62,3 +62,7 @@ The [existing-render intake plan](existing-render-intake.md) proposes receiving 
 ## Planned same-project dual-aspect delivery extension
 
 The [dual-aspect plan](dual-aspect-presentations.md) adds proposed landscape 3840×2160→1920×1080 and portrait 2160×3840→1080×1920 delivery profiles. Each HD is converted only from its own accepted encoded 4K video. Final render authorization, native/full-size proof, frame recovery and final reviews are per Presentation with aggregate run budgets. Historical subprocess/PID behavior above is not an MCP capability claim, and current 16:9 guards remain unchanged. No portrait support, crop/upscale substitute, dependency installation or actual render is enabled by this planning update.
+
+## Latest profile amendment: direct portrait FHD
+
+The [revised two-file plan](dual-aspect-presentations.md) uses landscape 4K→HD and direct portrait 1080×1920/100%, not portrait 4K→HD. Future services must distinguish direct rendered targets from converted derivatives, bind the exact saved `.blend` camera/profile/hash, and preserve independent approval/frame recovery. No fake converted state/source-4K record and no blanket bypass of human delivery review. Current implementation and historical 16:9/process contracts above are unchanged; this is not an enabled profile or authorized Blender operation.

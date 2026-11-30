@@ -149,4 +149,10 @@ Category และ Title/Description/Keywords ตรวจยืนยันท�
 
 อ่าน [Dual-aspect presentations](dual-aspect-presentations.md) แผนขยายให้หนึ่ง animation มีฉาก/การเคลื่อนไหวร่วม แต่แยกกล้อง ภาพนิ่ง/วิดีโอ Preview และการอนุมัติตามสัดส่วน เลือก render แนวนอน/แนวตั้งแยกได้เมื่อผ่าน gate และงบแล้ว สร้าง HD จากวิดีโอ 4K ของสัดส่วนนั้นเท่านั้น ไม่ render HD ใหม่หรือใช้ 4K อีกสัดส่วนแทน
 
-โมเดล Presentation รู้จัก 9:16 แล้ว แต่ config/Scene/Preview/Delivery ปัจจุบันยังจำกัด 16:9 ต้องพัฒนาและตรวจรับ A01–A11 ก่อนใช้จริง คำขอนี้ปรับเฉพาะแผน ไม่เปลี่ยน defaults/guards ไม่ติดตั้ง เชื่อมต่อ หรือเปิด Blender ข้อมูล 16:9-only ในเอกสารเก่าเป็นสถานะ implementation ไม่ใช่ขอบเขตแผนใหม่ เก็บ exports ร่วมกันโดยชื่อแยก aspect/resolution ตรวจ metadata ทีละ animation โดยแยกข้อความเฉพาะสัดส่วนเมื่อจำเป็น คง MCP-only และ Manual Upload ไม่ใช้ CSV; 1:1/หลายช็อตยังรอ
+โมเดล Presentation รู้จัก 9:16 แล้ว แต่ config/Scene/Preview/Delivery ปัจจุบันยังจำกัด 16:9 ต้องพัฒนาและตรวจรับ A01–A12 ก่อนใช้จริง คำขอนี้ปรับเฉพาะแผน ไม่เปลี่ยน defaults/guards ไม่ติดตั้ง เชื่อมต่อ หรือเปิด Blender ข้อมูล 16:9-only ในเอกสารเก่าเป็นสถานะ implementation ไม่ใช่ขอบเขตแผนใหม่ เก็บ exports ร่วมกันโดยชื่อแยก aspect/resolution ตรวจ metadata ทีละ animation โดยแยกข้อความเฉพาะสัดส่วนเมื่อจำเป็น คง MCP-only และ Manual Upload ไม่ใช้ CSV; 1:1/หลายช็อตยังรอ
+
+## ล่าสุด: แยกไฟล์แนวนอน 4K / แนวตั้ง Full HD (2026-11-30)
+
+[แผนที่แก้ล่าสุด](dual-aspect-presentations.md) ใช้โปรเจกต์เดียวและรอบต้นทางร่วม แต่บันทึกไฟล์พร้อม render แยก เช่น scene-r003-16x9-4k.blend (3840×2160/100%) กับ scene-r003-9x16-fhd.blend (1080×1920/100%) ใช้กล้อง/Preview/การอนุมัติ/hash ของแต่ละไฟล์ ห้ามแก้ไฟล์หนึ่งแล้วถือว่าอีกไฟล์แก้ตามเอง
+
+แนวนอนยังต้องสร้าง HD 1920×1080 จากวิดีโอ 4K ที่ตรวจผ่าน ส่วนแนวตั้ง render Full HD โดยตรง ไม่ต้องมีต้นทาง 4K หรือ job แปลง ข้อนี้แทนกฎ HD-from-4K แบบครอบจักรวาลและแผน portrait 4K เดิม ผลส่งครบหนึ่ง animation จึงเป็นแนวนอน 4K + แนวนอน HD + แนวตั้ง FHD ตรวจ saved camera/resolution/percentage ให้ตรงแผนก่อน render ตรวจ metadata ทีละงาน คง MCP-only และ Manual Upload ไม่ใช้ CSV A01–A12 ยังเป็นแผน ไม่ได้แก้โค้ด/config ติดตั้ง เชื่อมต่อ หรือเปิด Blender

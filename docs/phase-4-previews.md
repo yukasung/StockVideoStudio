@@ -104,3 +104,7 @@ The process options were checked against official [FFprobe](https://ffmpeg.org/f
 ## Planned landscape/portrait Preview extension
 
 The [dual-aspect plan](dual-aspect-presentations.md) adds two cameras/Presentations within a single project, independent camera-rendered stills before animation, then per-aspect full-motion Preview and exact human decisions. The 16:9 request limits documented above remain current implementation, not portrait acceptance. Extend capability/profile checks and preserve per-Presentation hash/approval bindings in a future authorized implementation; no actual Preview or code change occurs here.
+
+## Separate render-ready file amendment
+
+Under the [latest plan](dual-aspect-presentations.md), landscape 4K and portrait FHD use two separately saved `.blend` files inside the same project/reviewed source revision. Each still/motion Preview and decision binds the exact file/camera/profile/hash; portrait profile is 1080×1920/100%, not a 4K proxy or inherited landscape setting. Any changed saved snapshot needs impact evaluation before reuse. This adds planning requirements only, not runtime profile support.

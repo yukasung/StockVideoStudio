@@ -42,7 +42,7 @@ requested → concept_ready → awaiting_reference → awaiting_reference_review
 → validated → prepared
 ```
 
-`requested` through `awaiting_plan_approval` belong to the production request/intake. `project_ready` onward belong to the project, linked to that request. The accepted Template-batch workflow requires validated 4K followed by HD derived from that encoded 4K video; HD-only Blender rendering is not an allowed substitute. Earlier HD-only design options do not apply to this workflow.
+`requested` through `awaiting_plan_approval` belong to the production request/intake. `project_ready` onward belong to the project, linked to that request. The latest planned delivery profiles require landscape 4K followed by its converted HD, plus directly rendered portrait 1080×1920 from a separate ready file in the same project. Portrait conversion is not applicable by approved profile, not a fabricated completed job. Existing state/runtime guards have not been extended to this path; see [profile contract](dual-aspect-presentations.md).
 
 Pending stage behavior:
 
@@ -129,3 +129,7 @@ Use the [legacy intake/classification workflow](legacy-blender-intake.md) for su
 ## Dual-aspect review and delivery workflow
 
 [16:9 and 9:16 in one project](dual-aspect-presentations.md) is the new planned delivery extension. Plan both camera compositions; generate/approve stills per Presentation before affected animation work, then full-motion Previews, per-aspect sample/budget decisions and exact render selections. Each full-size video/HD review binds the same Presentation's lineage. One approved aspect can proceed while another waits; project/batch summaries must show partial readiness. Shared edits re-evaluate both scopes, while camera-only reuse requires verified equivalence. Metadata review remains per animation with explicit common/aspect overrides; manual website upload without CSV. No runtime state/guard change is implemented in this documentation update.
+
+## Direct portrait FHD workflow revision
+
+Save two immutable render-ready file selections per reviewed source revision: landscape 4K and portrait FHD, with independent camera/Preview/budget/final review hashes. Dispatch the exact saved camera and effective dimensions/percentage; a profile mismatch blocks rather than silently changing the file. Landscape 4K→HD still requires source approval and conversion comparison. Portrait directly rendered FHD is the native target with no 4K/converted prerequisite. A future implementation must model this branch coherently without bypassing existing guards. See [latest dual-aspect plan](dual-aspect-presentations.md), including A01–A12.

@@ -80,3 +80,7 @@ The [Template-batch contract](batch-template-production.md) extends R09/R12/R14�
 ## Dual-aspect requirement extension (planned, 2026-11-30)
 
 R09–R16 additionally cover [same-project 16:9/9:16 Presentations](dual-aspect-presentations.md): shared shot/motion, separate cameras/Previews and hash-bound human decisions, aspect-specific render budgets/queues and HD derived exclusively from validated encoded 4K of the same aspect. Common/aspect metadata is reviewed per animation; all outputs remain together with collision-safe aspect/resolution names. A01–A11 are planned evidence, not implementation results. 1:1 and multi-shot remain deferred; MCP-only and manual website upload without CSV are unchanged.
+
+## Revised ready-file and resolution requirements (2026-11-30)
+
+R09–R16 now plan two render-ready `.blend` files in one animation project: landscape 3840×2160/100% and portrait 1080×1920/100%, each with its own camera/profile/hash/Preview and approvals. Landscape HD must derive from accepted encoded landscape 4K; portrait FHD is directly rendered with no 4K/conversion dependency. Reconcile shared-source/manual-edit changes; no automatic synchronization or extra render targets. See revised [A01–A12](dual-aspect-presentations.md). This supersedes the blanket HD-from-4K/portrait-4K planning rule, not existing guard implementation; no installation or production is authorized.

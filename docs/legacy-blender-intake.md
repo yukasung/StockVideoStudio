@@ -1,5 +1,8 @@
 # Legacy Blender intake and category review
 
+Latest profile amendment (2026-11-30): [separate ready files](dual-aspect-presentations.md) use landscape 4K→HD and direct portrait 1080×1920. References below to required 4K/derived HD apply to landscape/conversion profiles, not an approved portrait FHD target. Existing portrait FHD can be reviewed without invented 4K/native-render history. Originals, per-animation approvals and no-CSV Manual Upload are unchanged.
+
+
 Accepted planning update, 2026-11-29 (Asia/Bangkok). Support older user-created
 Blender animations alongside new Template-based batches. This is a specification,
 not an implemented importer, database migration or authorization to inspect/copy
@@ -100,9 +103,10 @@ After explicit project/revision and render-set approval, eligible legacy project
 can join the same one-worker guarded MCP render queue as new work. Each retains
 its own gates/budget; a proposed Category is not render authorization. Continue
 only when the session and job are known safe; uncertain native operations pause
-for reconciliation under the existing batch contract. HD is derived exclusively
-from the validated encoded 4K video, never a new Blender HD render. Missing 4K
-remains blocking; an old HD video must not be upscaled to claim native 4K.
+for reconciliation under the existing batch contract. Landscape HD is derived exclusively
+from validated encoded landscape 4K, never a separate landscape HD render. Portrait
+FHD is directly rendered at 1080×1920 from its own approved ready file. Missing
+landscape 4K remains blocking for that delivery set; never upscale old HD to claim native 4K.
 
 Generate Title/Description/Keywords from the actual final validated video and
 approved relevant Master terms, not just the legacy filename/Category. Verified
@@ -138,7 +142,7 @@ bindings; no CSV. The user uploads, enters fields and submits on the website.
 | L06 | Propose IDs/reasons, accept/reject/defer per animation; one member's confirmation cannot approve another or auto-enable a new Category/Master |
 | L07 | Scene/evidence/catalog changes stale relevant decisions; a metadata-only reclassification preserves scene/video bytes and paths without render |
 | L08 | Legacy project adoption does not fabricate historical Reference/Template lineage or waive production gates; Template promotion remains separate |
-| L09 | Only approved exact revisions join render; shared uncertainty pauses safely; HD must trace to validated encoded 4K and final text still requires per-animation approval |
+| L09 | Only approved exact ready-file revisions join render; uncertainty pauses safely; landscape HD traces to encoded landscape 4K and direct portrait FHD needs no conversion; final text review remains per animation |
 | L10 | Intake/decisions/copies survive verified backup/restore with source provenance; restored jobs do not auto-run; local metadata preparation generates no CSV or external upload |
 
 These cases do not claim existing importer, schema, CLI, AI classifier or real
@@ -146,8 +150,8 @@ Blender capability. This update changes planning documents only.
 
 ## Companion path for animations already rendered
 
-If finished videos already exist, use [existing-render intake](existing-render-intake.md) first rather than opening/rebuilding the Blender scene. Inspect and review the original video, preserve optional source-scene links as provenance, derive HD only from accepted validated encoded 4K, and confirm Category/Title/Keywords per animation. No automatic rerender is required or authorized. Missing historical evidence stays unknown; the future video-import path must not fabricate jobs/approvals to satisfy current production APIs. Both paths preserve originals, MCP-only for Blender and Manual Upload without CSV.
+If finished videos already exist, use [existing-render intake](existing-render-intake.md) first rather than opening/rebuilding the Blender scene. Inspect and review the original video, preserve optional source-scene links as provenance, derive landscape HD only from accepted encoded landscape 4K or review an existing portrait FHD target without demanding 4K, and confirm Category/Title/Keywords per animation. No automatic rerender is required or authorized. Missing historical evidence stays unknown; the future video-import path must not fabricate jobs/approvals to satisfy current production APIs. Both paths preserve originals, MCP-only for Blender and Manual Upload without CSV.
 
 ## Dual-aspect legacy project proposal
 
-For an older scene that should deliver landscape and portrait, follow the [dual-aspect plan](dual-aspect-presentations.md): inspect via MCP only when authorized, preserve the original, then propose two cameras on new working copies within one project. Keep still/motion/approval/budget and 4K→HD evidence per Presentation. Category confirmation alone does not approve the added portrait composition, production or Template publication. This is a plan, not an executed migration.
+For an older scene that should deliver landscape and portrait, follow the [dual-aspect plan](dual-aspect-presentations.md): inspect via MCP only when authorized, preserve the original, then propose two cameras on new working copies within one project. Save separate landscape-4K and portrait-FHD ready files with still/motion/approval/budget evidence per Presentation. Only landscape HD has a 4K→HD conversion dependency. Category confirmation alone does not approve the added portrait composition, production or Template publication. This is a plan, not an executed migration.

@@ -1,5 +1,8 @@
 # Existing rendered video intake without rerendering
 
+Latest profile amendment (2026-11-30): [separate ready files](dual-aspect-presentations.md) use landscape 4K→HD and direct portrait 1080×1920. References below to required 4K/derived HD apply to landscape/conversion profiles, not an approved portrait FHD target. Existing portrait FHD can be reviewed without invented 4K/native-render history. Originals, per-animation approvals and no-CSV Manual Upload are unchanged.
+
+
 Accepted planning update, 2026-11-29 (Asia/Bangkok). Receive animations already
 rendered by the user, validate the existing video, derive HD from approved 4K
 and review Category/Title/Keywords one animation at a time. Preserve originals.
@@ -81,10 +84,10 @@ inspect a detail, record it as requiring human review rather than automated pass
 | --- | --- |
 | 4K only | Verify the existing video, obtain delivery/conversion scope and derive HD from that encoded 4K; do not rerender Blender |
 | 4K plus HD | Validate both; reuse HD only with verified relationship evidence and human comparison, not just similar names/duration. If lineage is missing, propose a new HD conversion from the accepted 4K; retain the old HD |
-| HD only | Retain as an HD-only intake item; report missing 4K. This route cannot satisfy the required 4K→HD workflow until suitable 4K is supplied; no upscale/native-4K claim or automatic rerender |
+| HD only | An existing portrait 1080×1920 can be reviewed as the approved portrait FHD target without 4K. Landscape HD-only cannot satisfy landscape 4K→HD; report missing 4K. No upscale/native-4K claim or automatic rerender |
 | Invalid/incomplete video | Preserve original and inspection evidence, mark blocked, and propose repair/re-encode/rerender options for separate authorization; never run those actions automatically |
 
-HD must be a downscale/transcode of the **validated encoded 4K video file**, not
+Converted HD must be a downscale/transcode of the **validated encoded 4K video file**, not
 a Blender render or an encode directly from source frame caches. Record source
 4K artifact ID/hash, exact conversion settings/tool versions, new HD hash,
 frame timing/count/content comparisons and human delivery decision. This route
@@ -128,7 +131,7 @@ LFS strategy; include real intake/evidence in the production backup plan.
 | V06 | Category proposal/confirm/reject/defer is per animation and independent of metadata approval; null Category never creates an invalid Project |
 | V07 | HD converter consumes accepted encoded 4K only and writes an absent output; source bytes unchanged, timing/content/full decode and human comparison required |
 | V08 | Existing HD without verified lineage stays unselected for the derived-HD requirement; replacement conversion is proposed, never silently run or overwritten |
-| V09 | HD-only input never triggers automatic 4K upscale, Blender rerender or native-4K readiness |
+| V09 | Accepted portrait FHD needs no invented 4K source; landscape HD-only reports missing 4K; neither triggers automatic upscale/rerender or false native-4K readiness |
 | V10 | Exact Title/Keywords approval precedes Title-based delivery copies; per-animation review, 3D/VJ evidence rules and no CSV/manual website upload remain |
 | V11 | Category/text-only changes preserve scene/video bytes and require only affected review/package updates, not render |
 | V12 | Intake, reports, variant lineage and decisions survive verified backup/restore without auto-running jobs; no tool/API/user credentials in shared artifacts |
@@ -138,4 +141,4 @@ working import CLI. Existing MCP/production readiness limitations remain.
 
 ## Landscape/portrait extension for existing videos
 
-See [dual-aspect scope](dual-aspect-presentations.md). Register existing landscape and portrait video variants under the same animation only with verified content/source relationships and separate file/review bindings; similar names alone do not prove they are the same work. HD comes from accepted encoded 4K of the same aspect. A crop/reframe is separately proposed and reviewed, never automatic or proof of native portrait 4K. Do not open Blender to regenerate missing portrait footage without separate authorization. Current importer/portrait support remains planned.
+See [dual-aspect scope](dual-aspect-presentations.md). Register existing landscape and portrait video variants under the same animation only with verified content/source relationships and separate file/review bindings; similar names alone do not prove they are the same work. Landscape HD comes from accepted encoded landscape 4K; portrait FHD is reviewed as a direct/imported target with no required 4K source. A crop/reframe is separately proposed and reviewed, never automatic or proof of native portrait 4K. Do not open Blender to regenerate missing portrait footage without separate authorization. Current importer/portrait support remains planned.
