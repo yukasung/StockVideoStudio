@@ -107,7 +107,8 @@ class ContractTests(unittest.TestCase):
 
     def test_seeds_all_categories_are_unapproved_and_not_master(self):
         seed=load_keyword_seed(self.ws,self.catalog)
-        self.assertEqual(len(seed['categories']),19)
+        self.assertEqual(set(seed['categories']),
+                         {entry['id'] for entry in self.catalog.entries('categories')})
         self.assertEqual(seed['status'],'draft')
         self.assertEqual(self.library.candidates([]),[])
         with self.assertRaises(FileNotFoundError):

@@ -24,6 +24,8 @@ Older Blender work: [planned legacy intake and Category review](docs/legacy-blen
 
 Already rendered videos: [planned existing-video intake](docs/existing-render-intake.md) validates existing files without rerendering, derives HD from accepted 4K, and reviews Category/Title/Keywords per animation. Original media is preserved; Manual Upload uses copy-ready metadata without CSV.
 
+Planned orientation support: [16:9 and 9:16 in one project](docs/dual-aspect-presentations.md), with independent cameras/Previews/approvals and HD derived from each aspect's own 4K video. Current production guards remain 16:9-only until implementation/acceptance; no portrait capability is enabled by this documentation.
+
 ## Read the specification
 
 | Document | Purpose |

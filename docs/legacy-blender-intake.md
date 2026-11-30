@@ -147,3 +147,7 @@ Blender capability. This update changes planning documents only.
 ## Companion path for animations already rendered
 
 If finished videos already exist, use [existing-render intake](existing-render-intake.md) first rather than opening/rebuilding the Blender scene. Inspect and review the original video, preserve optional source-scene links as provenance, derive HD only from accepted validated encoded 4K, and confirm Category/Title/Keywords per animation. No automatic rerender is required or authorized. Missing historical evidence stays unknown; the future video-import path must not fabricate jobs/approvals to satisfy current production APIs. Both paths preserve originals, MCP-only for Blender and Manual Upload without CSV.
+
+## Dual-aspect legacy project proposal
+
+For an older scene that should deliver landscape and portrait, follow the [dual-aspect plan](dual-aspect-presentations.md): inspect via MCP only when authorized, preserve the original, then propose two cameras on new working copies within one project. Keep still/motion/approval/budget and 4K→HD evidence per Presentation. Category confirmation alone does not approve the added portrait composition, production or Template publication. This is a plan, not an executed migration.

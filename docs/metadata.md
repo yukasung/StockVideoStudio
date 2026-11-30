@@ -24,7 +24,7 @@ Original submissions are immutable: source ID, supplied text/attachment hash, so
 
 Review lifecycle: submitted → normalized_draft → review_required → approved (per selected term/pack version), or returned_for_revision. A new version never overwrites old approved packs. Approval requires complete term conditions and provenance; partial batch approval includes only approved terms in an active pack. Retired/rejected/pending terms remain traceable but unavailable for automatic suggestion. Approved means eligible for consideration, not mandatory inclusion.
 
-Seed all planned categories as drafts; fully review Cybersecurity first. No prerequisite to finish all 19 categories before MVP. User-provided Master lists take precedence as source input, but only the organized version explicitly confirmed by the user becomes approved. Job-only terms can be approved for a video independently; promotion into a reusable pack requires separate complete review. Reusable preferences learned from edits also require explicit approval with category/style scope.
+Seed all planned categories as drafts; fully review Cybersecurity first. No prerequisite to finish all 20 categories before MVP. User-provided Master lists take precedence as source input, but only the organized version explicitly confirmed by the user becomes approved. Job-only terms can be approved for a video independently; promotion into a reusable pack requires separate complete review. Reusable preferences learned from edits also require explicit approval with category/style scope.
 
 A library change produces an impact report, not silent edits to approved projects. Preserve original metadata/library versions. Confirm corrections per project; block metadata export if a known false factual claim remains. Library changes alone do not trigger re-rendering.
 
@@ -37,6 +37,30 @@ Propose two short English title phrases: visual and conceptual, with Thai ration
 Keywords include visible subjects and supported concepts; words and meaningful phrases are allowed. Use specific distinguishing terms first, broad terms only when adding real context. Deduplicate aliases without losing distinct meanings. Do not infer popularity/search volume from unsupported claims. Provide primary and supplementary candidates, evidence/reasons (especially ambiguous concepts and top ranks), and user-selected ordered export terms. Primary is the initial proposal; supplementary terms enter export only by user selection. Never pad to a target count.
 
 Review as one package: final-video preview, both titles, description, main/supplementary keywords, Thai reasons, unresolved issues and exact output hashes. User chooses title, edits and approves exact English text/order. Separate facts from interpretation: false/unproven factual claims must be corrected or verified before export; supported interpretation can be accepted with user rationale. MVP excludes third-party brands, people, products and IP; fix issues in actual imagery as well as text.
+
+## Shared digital keyword rule
+
+Accepted user rule, 2026-11-29: include `digital` in the primary keyword proposal for Categories and actual videos that concern digital technology, data or digital systems. Relevant category candidates include Digital Technology, Artificial Intelligence and Cybersecurity; Sci-Fi, Finance, Corporate or other categories may also qualify when the video's content clearly supports that context. These examples are not unconditional category-wide approval. Apply the rule across Category/Motion combinations without duplicating a shared term definition into every Master pack, and deduplicate `digital` when already present.
+
+Record the actual visible or clearly supported digital context with a Thai rationale and present the term for human review one animation at a time. Being computer-generated, 3D, neon, a tunnel or a loop alone does not justify `digital` as a subject keyword. The user approves the exact term and order before export; do not force a fixed ranking or change previously approved metadata automatically. This documentation rule does not approve draft Master packs or implement automatic keyword insertion. Manual website upload and copy-ready metadata without CSV remain unchanged.
+
+## Shared abstract background keyword rule
+
+Accepted user rule, 2026-11-29: make the exact phrase `abstract background` a shared keyword candidate for **every Category**, regardless of Motion. Store this as one cross-category rule rather than duplicating the term definition into every Master pack. Consider it for every animation's keyword proposal, including categories beyond Abstract Geometry; include it in the primary candidates when the actual video presents abstract imagery suitable as a background. Deduplicate the phrase when already present.
+
+All-category availability does not mean every video qualifies: a literal subject shot or other non-abstract content must not receive an unsupported keyword merely because it belongs to a Category. Show the applicability decision and Thai rationale during the per-animation metadata review; if unsupported, explain its omission for that job. The user confirms the exact selected terms and order before export. Do not force a fixed rank, alter previously approved metadata automatically, or treat this rule as approval of draft Master packs. Manual website upload without CSV remains unchanged.
+
+## Shared particle keyword rule
+
+Accepted user rule, 2026-11-29: propose `particle` in the primary keyword candidates for any animation with visible particle elements, across every Category and Motion. Judge the actual delivered video, not the project name, catalog label or presence of an invisible particle system. Visible particle imagery may be made with Geometry Nodes, instancing, keyframes or another verified technique; the keyword does not require Blender's legacy particle system or imply simulation/baking.
+
+Provide a Thai rationale tied to actual video evidence and review the term and its position with the user one animation at a time before export. Deduplicate `particle`/`particles` as equivalent word forms rather than inserting both automatically; preserve the exact form selected during review. Do not force a fixed rank or modify existing approved metadata without a new draft/decision. This is a shared proposal rule, not an approved Master pack, automatic classifier or permission to enable simulation. MCP-only, HD from encoded 4K and manual website upload without CSV remain unchanged.
+
+## Shared neon keyword rule
+
+Accepted user rule, 2026-11-29: propose `neon` in the primary keyword candidates for any animation whose actual delivered video visibly presents neon-style lighting, luminous outlines, tubes or a clearly neon color treatment. Apply across every Category and Motion, regardless of whether the look uses emissive materials, lighting or compositing. A style/project name, emission setting or bright color alone does not establish a visible neon look; ground the proposal in the final video.
+
+Show a Thai rationale and let the user confirm the exact term and order in the per-animation metadata review before export. Deduplicate `neon` when already present, rank by actual prominence rather than a fixed position, and do not infer physical neon-gas lighting or other production facts from the artistic look. Preserve existing approved metadata; additions require a new draft/review. This shared rule does not activate a Master pack, execute compositing or expand production scope. MCP-only and manual website upload without CSV remain unchanged.
 
 ## Shared 3D keyword rule
 
@@ -87,3 +111,13 @@ For older Blender work follow [legacy intake and Category review](legacy-blender
 ## Metadata for already rendered videos
 
 Follow [existing-render intake](existing-render-intake.md) to review finished videos without rerendering. A legacy video can be inspected without its source `.blend`; unknown native/3D/rights/AI history must remain explicit rather than inferred from resolution or filename. Confirm Category from the actual video with Thai reasons, then review English Title/Description/Keywords one animation at a time (separate decisions may share one review packet). Same-content accepted 4K/HD share text, with separate measured properties and source-4K-to-HD bindings. Category/text-only edits do not render again. Final text/package export still requires valid media/rights/claim evidence; copy-ready metadata.md and manual website entry only, no CSV.
+
+## Audio Visualizer category
+
+The user added Category `audio-visualizer` (Audio Visualizer). The catalog entry and seed terms `audio visualizer` and `music visualization` are draft candidates, not approved Masters or render capability. Use for animations representing sound/music through visual patterns such as bars, spectra, waveforms or pulses. Category is separate from Motion `audio-waveform`: a visualizer can use other supported motion forms, while a generic wave is not necessarily an audio visualizer.
+
+Actual audio reactivity, frequency analysis or beat synchronization requires production evidence tied to the actual video; an audio-free representational animation must not claim real audio analysis/sync without that evidence. If real audio drives production, record cleared source/rights and processing provenance separately; this category does not authorize audio installation, generation, simulation or an output audio stream. Confirm Category and exact Title/Keywords per animation. Shared `digital`, `abstract background`, `3D` and `vj loop` rules apply only with their existing evidence/review conditions. Manual website upload without CSV remains unchanged.
+
+## Landscape and portrait metadata scope
+
+Follow [dual-aspect presentations](dual-aspect-presentations.md): one project metadata.md covers included 16:9/9:16 outputs, with common English text only for content visible in every included aspect and explicit per-aspect overrides when composition differs. Review one animation at a time, showing both final videos/technical variants and exact common/override Title/Keywords selections. Approval of landscape text does not approve unseen portrait content. HD/4K of unchanged content within one aspect share text but have separate technical/file/lineage bindings. New Title-based delivery copies include aspect and resolution (16x9/9x16, 4k/hd); originals are not renamed. Category/text-only changes do not trigger render. No CSV; the user copies approved text into website fields one file at a time. This is planned scope, not enabled portrait metadata/production support.

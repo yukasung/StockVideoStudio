@@ -80,6 +80,10 @@
     "flags": [
       "flag",
       "banner"
+    ],
+    "audio-visualizer": [
+      "audio visualizer",
+      "music visualization"
     ]
   },
   "motions": {

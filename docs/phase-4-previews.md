@@ -100,3 +100,7 @@ Existing workflow completion/result checks validate the current Phase 4 human re
 Actual Blender Preview generation, real threshold calibration, perceptual/native-video acceptance, the actual Tunnel/Object Reveal/procedural reviewed Previews and final-output checks remain pending. Phase 3 actual acceptance is postponed, not waived. See [Phase 4 readiness/test report](phase-4-readiness.md).
 
 The process options were checked against official [FFprobe](https://ffmpeg.org/ffprobe.html) and [FFmpeg](https://ffmpeg.org/ffmpeg.html) documentation. Actual installed-build integration still needs execution; this documentation does not certify a toolchain.
+
+## Planned landscape/portrait Preview extension
+
+The [dual-aspect plan](dual-aspect-presentations.md) adds two cameras/Presentations within a single project, independent camera-rendered stills before animation, then per-aspect full-motion Preview and exact human decisions. The 16:9 request limits documented above remain current implementation, not portrait acceptance. Extend capability/profile checks and preserve per-Presentation hash/approval bindings in a future authorized implementation; no actual Preview or code change occurs here.

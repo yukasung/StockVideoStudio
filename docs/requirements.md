@@ -50,7 +50,7 @@ Planned category set (seed drafts; review Cybersecurity first, other categories 
 | space | Space | science-and-medical | Science and Medical |
 | sustainability | Sustainability | finance | Finance |
 | entertainment | Entertainment | seasonal | Seasonal |
-| flags | Flags | | |
+| flags | Flags | audio-visualizer | Audio Visualizer |
 
 Future category additions need configuration validation and suitable assets/templates, not a core architecture change. A new rendering algorithm may still require a template/script implementation; configuration alone cannot invent it.
 
@@ -76,3 +76,7 @@ Paths and manifest data are portable across Windows/macOS; local production corr
 ## Accepted Template-batch requirements (planned)
 
 The [Template-batch contract](batch-template-production.md) extends R09/R12/R14–R16/R20 with frozen selected-image intake, immutable Template copies per animation, still approval before animation, motion approval before a selected render run, a local persistent one-worker queue with bounded authorization and safe recovery, HD exclusively from validated encoded 4K, sequential per-animation English metadata approval and new Title-based delivery copies. B01–B10 trace acceptance. These additions require future implementation/real acceptance; no autonomous approval, upload, installation or Blender launch is implied.
+
+## Dual-aspect requirement extension (planned, 2026-11-30)
+
+R09–R16 additionally cover [same-project 16:9/9:16 Presentations](dual-aspect-presentations.md): shared shot/motion, separate cameras/Previews and hash-bound human decisions, aspect-specific render budgets/queues and HD derived exclusively from validated encoded 4K of the same aspect. Common/aspect metadata is reviewed per animation; all outputs remain together with collision-safe aspect/resolution names. A01–A11 are planned evidence, not implementation results. 1:1 and multi-shot remain deferred; MCP-only and manual website upload without CSV are unchanged.

@@ -69,3 +69,7 @@ Preserve stable IDs and internal scene/render filenames. After per-member Title/
 | B10 | Persistent runner survives chat inactivity under its documented lifecycle, reports progress/waits, enforces budgets and needs no upload credentials; no network upload/submission or Blender CLI fallback occurs |
 
 Until these cases and actual media/MCP acceptance pass, report unattended template-batch production as **planned, not production-ready**. Existing `batch run-one` and fixture tests do not certify this full workflow.
+
+## Dual-aspect batch scope update
+
+The [16:9/9:16 extension](dual-aspect-presentations.md) keeps one animation per project, but selected queue rows and all still/motion/final/budget decisions identify the Presentation. Ten animations with both aspects may yield twenty full-size render jobs and twenty matching HD conversions; plan actual storage/time rather than treating each project as one output. Construct/review camera stills and motion Previews per selected aspect, then release only exact approved render rows. A blocked portrait does not approve or fail its landscape sibling automatically. Shared session uncertainty still pauses the worker. HD derives from each aspect's own validated encoded 4K, never cross-aspect. Existing bounded batch services do not implement this extension or persistent unattended readiness by themselves.

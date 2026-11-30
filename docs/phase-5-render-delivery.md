@@ -58,3 +58,7 @@ Authorization JSON: `actor`, `reason`, `binding` from current authorization pack
 ## Planned existing-video delivery extension
 
 The [existing-render intake plan](existing-render-intake.md) proposes receiving validated user-rendered 4K and deriving HD without running Blender. Current native/HD jobs depend on existing Scene/Workflow evidence and human review; they have not been changed to import arbitrary videos. Design a separate evidence-bound import review contract rather than creating fake render jobs or marking old Preview/budget gates approved. Retain source-video human review before conversion, encoded-4K-only lineage and final HD comparison. No importer, conversion execution or new CLI is supplied by this planning update.
+
+## Planned same-project dual-aspect delivery extension
+
+The [dual-aspect plan](dual-aspect-presentations.md) adds proposed landscape 3840×2160→1920×1080 and portrait 2160×3840→1080×1920 delivery profiles. Each HD is converted only from its own accepted encoded 4K video. Final render authorization, native/full-size proof, frame recovery and final reviews are per Presentation with aggregate run budgets. Historical subprocess/PID behavior above is not an MCP capability claim, and current 16:9 guards remain unchanged. No portrait support, crop/upscale substitute, dependency installation or actual render is enabled by this planning update.

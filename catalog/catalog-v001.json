@@ -97,6 +97,11 @@
         "id": "flags",
         "label": "Flags",
         "status": "draft"
+      },
+      {
+        "id": "audio-visualizer",
+        "label": "Audio Visualizer",
+        "status": "draft"
       }
     ],
     "subcategories": [],

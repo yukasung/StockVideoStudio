@@ -104,3 +104,7 @@ Use [B01–B10](batch-template-production.md#planned-acceptance-cases-not-execut
 ## Planned existing-render acceptance
 
 [V01–V12](existing-render-intake.md#planned-acceptance-cases-not-executed) extend technical/media, Category, lineage and no-overwrite checks for finished videos: no implicit Blender rerender, bounded selected-source copies, full decode, honest unknown native/rights history, per-animation Category/metadata decisions, encoded-4K-only HD, retained legacy HD with unverified lineage, HD-only blockers, safe Title delivery copies and backup recovery without CSV or automatic upload. All remain unexecuted planning cases; no actual videos were inspected or converted in this documentation task.
+
+## Planned dual-aspect acceptance
+
+[A01–A11](dual-aspect-presentations.md#implementation-backlog-and-planned-acceptance) add independent camera/still/motion approval bindings, exact aspect render-set authorization, frame-cache isolation, conservative shared/camera-only impact checks, same-aspect encoded-4K-to-HD lineage, per-aspect final loop/technical/human review, actual-visible common metadata and safe delivery copies. Validate legacy/crop provenance and backup/recovery too. These cases are unexecuted; recognizing 9:16 in the pure model does not certify current configuration/Scene/Preview/Delivery support. No Blender/real-media tests are run in this documentation task.

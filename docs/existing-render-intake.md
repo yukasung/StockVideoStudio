@@ -135,3 +135,7 @@ LFS strategy; include real intake/evidence in the production backup plan.
 
 V01–V12 are future acceptance requirements, not test results or claims of a
 working import CLI. Existing MCP/production readiness limitations remain.
+
+## Landscape/portrait extension for existing videos
+
+See [dual-aspect scope](dual-aspect-presentations.md). Register existing landscape and portrait video variants under the same animation only with verified content/source relationships and separate file/review bindings; similar names alone do not prove they are the same work. HD comes from accepted encoded 4K of the same aspect. A crop/reframe is separately proposed and reviewed, never automatic or proof of native portrait 4K. Do not open Blender to regenerate missing portrait footage without separate authorization. Current importer/portrait support remains planned.
