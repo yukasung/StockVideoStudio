@@ -9,6 +9,25 @@ This is documentation only: no configuration, runtime guard or capability is
 changed, no dependencies/MCP connection/Blender launch or actual render occurs.
 MCP-only and manual website upload one file at a time without CSV remain.
 
+## Landscape-first batch sequence
+
+For the selected image set, build/save the **whole landscape Blender scene batch
+first**, with actual-scene still Previews. Preserve user still approval before
+animation, then complete landscape animation and full-motion Preview production
+for eligible members. Only after those passes return to **one animation at a
+time** for portrait triage. Do not require a portrait-method decision to begin
+landscape scene construction or automatically generate second files for the set.
+Record incomplete/failed members and their blockers instead of claiming the
+requested count is complete. See [batch sequence](batch-template-production.md#landscape-first-batch-ordering-latest-agreed-sequence).
+
+At triage choose landscape-only, buyer-rotation-sufficient, separate portrait FHD,
+or revise/defer. Create a portrait `.blend` only after that member's scope is
+confirmed; review its still and full-motion Preview before final rendering.
+Landscapes and portraits enter final render only through an explicit selected
+file/profile/budget authorization. Completing either construction pass does not
+start final rendering. Existing-file intake can begin at its appropriate actual
+review stage; do not regenerate scenes just to imitate these construction passes.
+
 ## Per-job aspect selection and portrait suitability
 
 Clarified user requirement, 2026-11-30: **the stock buyer**, not the operator,
@@ -65,8 +84,8 @@ separate exact-text human-reviewed claim, not an automatic keyword addition.
 
 ### Two review checkpoints for buyer rotation
 
-Accepted timing, 2026-11-30: first review the **full motion Preview before final
-render authorization**, in normal orientation and the proposed 90°/270° directions.
+Accepted timing, 2026-11-30: first review the **full landscape motion Preview after the eligible landscape
+batch Preview pass and before final render authorization**, in normal orientation and the proposed 90°/270° directions.
 The operator uses that evidence to select landscape-only/buyer-rotation-sufficient
 or request separate portrait planning and review. A still may screen composition,
 but cannot approve temporal/loop suitability. Preview acceptance binds the exact
@@ -116,8 +135,10 @@ new versioned artifacts as needed.
 
 ## Saved-file and queue contract
 
-1. Confirm source/Template/reference plan, selected Presentations and exact
-   profiles and portrait suitability/method. Save only selected render-ready files; when both are independently rendered, save them separately
+1. Confirm source/Template/reference plans and landscape profiles first, keeping
+   portrait decisions pending while the landscape batch is built. After the
+   landscape Preview pass and per-member triage, confirm any additional portrait
+   scope/profile. When both are independently rendered, save files separately
    through the reviewed MCP adapter on copies, with explicit absent destinations.
 2. Render actual camera still Previews for each Presentation. User reviews each
    composition before affected animation work. Produce/review full-motion
@@ -230,5 +251,6 @@ Start offline tests, then separately authorized real single-item and batch tests
 | A13 | Suitability and selected delivery aspects are distinct; unknown/unsupported portrait waits for a user decision and no default forces two files/cameras |
 | A14 | Review full motion Preview/directions before render-scope authorization, then recheck actual final 4K and HD before metadata/preparation; exact operator decisions cannot be inherited from Preview to final files; no buyer-return or unsupplied-portrait claim |
 | A15 | Completion follows selected required files and bound buyer-rotation decision, never buyer behavior; scene/video changes stale suitability, while a separately selected missing/rejected portrait stays pending |
+| A16 | Landscape batch scenes/stills are built before normal portrait triage; still-approved landscape motion Previews precede the one-file-at-a-time decision inbox; only selected portraits create extra files |
 
-A01–A15 are planned requirements, not completed tests or real Blender capability.
+A01–A16 are planned requirements, not completed tests or real Blender capability.

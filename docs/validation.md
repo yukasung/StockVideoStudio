@@ -116,3 +116,7 @@ Use the revised [A01–A12](dual-aspect-presentations.md#implementation-backlog-
 ## Optional aspect/buyer-rotation acceptance amendment
 
 [A13–A15](dual-aspect-presentations.md#implementation-backlog-and-planned-acceptance) distinguish source capability, selected products and full-animation buyer-rotation suitability. Check usable direction(s), upright/text/gravity/motion/loop limits, evidence hashes and operator decision; unknown/failed assessment cannot silently drop portrait. Accepted buyer-rotation-sufficient produces only landscape 4K→HD and no portrait/return-video job or buyer-action dependency. Changes stale suitability; metadata must not advertise an unsupplied vertical file. These are unexecuted planning checks, not proof any current animation is rotatable.
+
+## Landscape-first batch acceptance amendment
+
+[B11–B13](batch-template-production.md#additional-planned-batch-acceptance) and A16 in the [aspect contract](dual-aspect-presentations.md#implementation-backlog-and-planned-acceptance) require landscape scene/still construction across the selected set before normal portrait triage, still approval before animation, completed eligible landscape motion Previews before per-file decisions, no automatic extra portrait files and explicit final render authorization. Pending portrait method does not block landscape construction; failed members are reported as shortfalls, not invented completions. These remain unexecuted planning checks.

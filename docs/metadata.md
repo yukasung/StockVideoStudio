@@ -129,3 +129,7 @@ The [latest output profiles](dual-aspect-presentations.md) provide landscape 4K 
 ## Optional portrait and buyer rotation
 
 Common metadata covers actual selected delivery files. A landscape animation reviewed as suitable for stock buyers to rotate still supplies only landscape files when the operator confirms separate portrait production is unnecessary. No portrait-specific metadata/file claim is inferred, no buyer-return video is requested, and rotation suitability is not automatically a Keyword. If proposing any buyer-rotation usage statement, ground it in full-clip direction-specific evidence and obtain exact English-text approval per animation. Source/video changes require affected assessment and text review. Keep ordinary Category/Title/Keywords gates, source preservation and no-CSV manual website upload.
+
+## Landscape-first batch review timing
+
+A batch's portrait/rotation decisions occur per animation after landscape scene construction and the eligible landscape motion-Preview pass. No Title/Keywords or final rotation claim is approved from that early construction alone. Buyer-rotation suitability is rechecked on final landscape 4K/HD; selected portrait files receive their own final-content scope before the per-animation exact metadata review. One metadata.md and no-CSV manual website upload remain unchanged.

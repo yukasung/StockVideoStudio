@@ -131,3 +131,7 @@ The revised [dual-aspect plan](dual-aspect-presentations.md) links a common revi
 ## Planned aspect selection and suitability fields
 
 Distinguish Template supported-aspect assessment, selected_aspects, actual-video buyer_rotation_assessment, tested directions, evidence/hash/reasons/limits, operator confirmation and required-output list. The buyer_rotation_sufficient strategy is not an output artifact or conversion job: it authorizes omitting a separate portrait product after review while delivering landscape 4K→HD only. No buyer-return artifact, purchase or remote event is required. Changed scene/video evidence stales the assessment; metadata cannot imply a supplied portrait file. These are logical planning fields, not implemented schema/enums, migrations or an automated transform capability.
+
+## Planned landscape-pass and portrait-review cursor
+
+The future batch definition tracks the frozen member count/IDs, landscape scene/still-pass outcomes, still decisions, eligible landscape motion-Preview outcomes and per-member portrait decision cursor separately. Portrait method can remain pending during landscape construction; that is not a missing landscape gate or a fabricated landscape success. Failures remain visible and cannot count toward completed requested files. Only a confirmed independent-portrait selection allocates a portrait ready-file/approval scope. Keep final render-set authorization separate from pass completion; no actual schema/enums or automatic runner is implemented here.
