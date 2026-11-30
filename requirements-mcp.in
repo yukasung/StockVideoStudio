@@ -1,0 +1,2 @@
+# Runtime transport only. Core/offline tests remain standard-library compatible.
+mcp==2.3.0

@@ -139,7 +139,7 @@ The [Template-batch plan](batch-template-production.md) defines the operator-req
 
 See [server evaluation and ordered adapter/tests plan](blender-mcp-evaluation.md). Preferred development candidate: pinned djeada/blender-mcp-server local bridge, conditional on capability gaps. Next implementation proposal is backend/transport contracts and offline fixtures, then read-only adapter parsing/readiness; real transport and installation remain separate. M01–M14 are proposed tests, not results. Preserve native-render uncertainty and compositing safety gates before unattended queues.
 
-Implementation update: [MCP step 1](blender-mcp-contracts.md) delivers contracts, pinned synthetic fixtures and a test-only strict fake transport with 19 passing tests. Read-only adapter/schema validation and readiness (step 2), all real connections, service migration and production acceptance remain pending. The broad M01–M14 matrix is not marked complete by these contract tests.
+Implementation update: [MCP steps 1–4](blender-mcp-contracts.md) deliver contracts, read-only SDK capture, typed Scene/save/still service injection and an exact still-before-motion approval gate. Step 1 retains 19 tests, Step 2 has 11, Step 3 has 4 and Step 4 adds 8 focused tests. The connected server lacks the typed bridge, so live mutation/render and production acceptance remain pending; broad execute-code is not used. The broader M01–M14 matrix is not marked complete by fixture integration.
 
 ## Manual website entry update
 

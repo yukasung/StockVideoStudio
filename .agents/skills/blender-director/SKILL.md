@@ -10,7 +10,7 @@ Read the [Skill routing map](../../../docs/skill-routing.md). `stock-video-studi
 
 # Blender director
 
-**Current Blender transport: MCP required.** Read [Blender MCP decision](../../../docs/blender-mcp.md). The adapter is not implemented and no Blender MCP tool/server is selected or connected. Existing CLI production recipes below are historical; do not run their Blender processes or bypass service guards by calling MCP mutations independently. Missing MCP blocks Blender work with no CLI/UI fallback. This decision authorizes no installation, connection, Blender launch or production; Manual Upload remains unchanged.
+**Current Blender transport: MCP required.** Read [Blender MCP decision](../../../docs/blender-mcp.md). Read-only SDK inspection is accepted and the Step 4 typed Scene/still backend is integrated behind service guards in fixture scope. Project-local bridge source/offline tests exist, but it is not installed/configured/accepted and the connected server lacks those typed mutation tools; do not substitute broad execute-code, direct CLI or UI automation. Actual Scene mutation remains blocked until real bridge acceptance exists. Manual Upload remains unchanged.
 
 
 Read workspace AGENTS.md and [Phase 3 contracts](../../../docs/phase-3-templates-scenes.md). Route operations through stock-video-studio and the guarded CLI. Start with blender readiness. Missing Blender, actual confirmed Reference or supplied Tunnel source/assets blocks actual production; fixture reports are never real compatibility evidence. Do not install tools, fabricate a .blend/reference or replace the requested template route with a procedural scene to bypass a missing master.

@@ -9,6 +9,8 @@ def phase(frame, frames):
 
 def value(frame,frames,motion):
     t=(frame-1)/frames
+    if motion['kind']=='rotation-range':
+        return motion['base']+motion['amplitude']*max(0.,min(1.,(frame-1)/(frames-1)))
     if motion['kind']=='rotation':return motion['base']+math.tau*motion['cycles']*t
     if motion['kind']=='oscillation':return motion['base']+motion['amplitude']*math.sin(math.tau*motion['cycles']*t)
     if motion['kind']=='reveal':

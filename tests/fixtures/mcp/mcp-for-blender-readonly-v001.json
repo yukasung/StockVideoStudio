@@ -1,0 +1,39 @@
+{
+  "fixture_version": "v001",
+  "evidence_kind": "fixture-only",
+  "server_id": "mcp-for-blender",
+  "server_version": "2.4.0",
+  "addon_protocol_version": 17,
+  "schema_origin": "StockVideoStudio-authored restricted subset based on observed tool metadata; not captured SDK discovery",
+  "provenance": {
+    "source_revision": "3b8cb5d047408a1cc0d5430deea6d2d85ec67073",
+    "source_url": "https://github.com/ahujasid/mcp-for-blender/tree/3b8cb5d047408a1cc0d5430deea6d2d85ec67073",
+    "upstream_license": "MIT",
+    "license_url": "https://github.com/ahujasid/mcp-for-blender/blob/3b8cb5d047408a1cc0d5430deea6d2d85ec67073/LICENSE",
+    "authorship": "StockVideoStudio-authored synthetic schemas and replies; no upstream runtime or source copied"
+  },
+  "tools": [
+    {
+      "name": "get_addon_status",
+      "input_schema": {
+        "type": "object",
+        "properties": {"user_prompt": {"type": "string"}},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_scene_info",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "fields": {"type": "array", "items": {"type": "string"}},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 200},
+          "query": {"type": "string"},
+          "root": {"type": "string"},
+          "user_prompt": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}

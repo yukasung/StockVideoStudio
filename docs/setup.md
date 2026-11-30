@@ -1,6 +1,6 @@
 # Portable environment setup
 
-Targets: Windows, macOS and Linux with standard CPython **3.12.15** and sqlite3/venv support. This is a foundation environment helper, not a production animation application. No promise that every device/OS/GPU can run Blender. Current runtime evidence: macOS arm64 only; Windows/Linux are implementation targets awaiting actual tests.
+Targets: Windows, macOS and Linux with standard CPython **3.12.15** and sqlite3/venv support. This is a foundation environment helper, not a production animation application. No promise that every device/OS/GPU can run Blender. Current runtime evidence covers macOS arm64 and Windows AMD64; Linux awaits actual tests.
 
 ## What travels with the project
 
@@ -21,6 +21,21 @@ uv run --no-project --no-python-downloads --offline --python 3.12.15 python -B s
 ```
 
 No pip packages, application dependencies or network services are needed. If Python/uv is missing, stop and arrange installation separately under user authorization; the helper cannot run on a machine without Python. Missing exact Python returns failure rather than choosing a different version or fetching it. No automated installer or remote script execution is included.
+
+The optional Blender MCP application transport is a later, separately
+authorized dependency and is not needed for foundation setup. On the accepted
+Windows host it is installed only into `.venv` from the hash lock:
+
+```text
+uv pip install --python .venv/Scripts/python.exe --require-hashes -r requirements-mcp.lock
+```
+
+On macOS/Linux use `.venv/bin/python`. The direct requirement is pinned in
+`requirements-mcp.in`; regenerate/review the lock only when intentionally
+upgrading. The explicit read-only acceptance command is
+`.venv/Scripts/python.exe scripts/studio.py --workspace . blender mcp-inspect`.
+It requires the reviewed Blender add-on/server connection and does not enable
+save, render or production operations.
 
 The report prints OS/architecture, Python path/version, SQLite backup availability, free disk bytes and discovered tool paths. Blender/FFmpeg detection only searches PATH: missing paths do not prove no application is installed. It does not execute Blender, test GPUs, render, open .blend, generate a database or claim production readiness. Missing production tools do not block the foundation report; missing pinned Python/SQLite backup support does.
 
@@ -52,6 +67,8 @@ This user-authorized portable setup task adds only the environment helper and it
 ## Verification record
 
 On macOS arm64 with CPython 3.12.15: six unittest cases passed: read-only behavior, wrong-version rejection, occupied directory preservation, occupied file preservation, failed-attempt preservation and actual local venv creation/version check. Isolated fixtures/venvs were created under ignored runtime/setup-tests/ and retained. No pip or third-party packages were installed. Project-root .venv was not created during verification.
+
+On Windows 11 AMD64 with uv-managed CPython 3.12.15 and SQLite 3.53.1, the same six setup cases passed. After the separately authorized MCP Steps 1–4 and project-local bridge runtime source, the full repository suite passed **364 tests with 8 capability skips** on 2026-11-30. Three skips explicitly record that the unelevated session could not create symlinks; the existing Windows junction guard ran separately. Cross-platform fixes cover portable intake paths, explicit UTF-8 fixture edits, POSIX manifest-path assertions, Windows venv launcher process identity and LF-canonical MCP fixture provenance. The read-only application MCP handshake, typed Scene/still fixture integration and bridge offline protocol tests are accepted, but no production database, extension installation or live mutation was created and actual media/production acceptance remains pending.
 
 Official background: [uv Python management](https://docs.astral.sh/uv/guides/install-python/), [uv environments](https://docs.astral.sh/uv/pip/environments/), [Python venv](https://docs.python.org/3.12/library/venv.html). Installed uv help was checked for offline/no-download options. Revalidate on destination machines before claiming OS support.
 

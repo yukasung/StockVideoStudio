@@ -97,7 +97,8 @@ class TransportContractTests(unittest.TestCase):
         self.assertIn(PIN, value['provenance']['source_url'])
         self.assertEqual(value['provenance']['upstream_license'], 'MIT')
         self.assertIn('not-SDK-discovery', value['schema_origin'])
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), FIXTURE_SHA256)
+        canonical = raw.replace(b'\r\n', b'\n')
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(), FIXTURE_SHA256)
 
     def test_call_budget_and_identifiers_are_strict(self):
         for budget in (True, 0, -1, float('nan'), float('inf'), 86401, 10 ** 1000):

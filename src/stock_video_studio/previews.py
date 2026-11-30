@@ -13,8 +13,11 @@ from .preview_metrics import PreviewProfiles, METRIC, measure
 from .preview_media import FFmpegInspector
 from .reference_image import inspect_png, MAX_BYTES
 from .workflow import Workflow
+from .mcp_contracts import (BackendAction, BackendRequest, BlenderBackend,
+                            ExecutionState, JsonObject, TransportFailure)
 
 CONTRACT='phase-4-reviewed-preview-v001'
+STILL_CONTRACT='phase-4-mcp-still-gate-v001'
 STATE_KEYS=('transforms','camera','materials','lights','procedural_time','temporal_history')
 HUMAN_FLAGS=('reference_fidelity','whole_clip','native_still','seam_slow','no_unwanted_text',
              'no_logos_watermarks','no_clipping_zfighting','acceptable_aliasing_banding','motion_quality','lighting_consistency')
@@ -25,7 +28,7 @@ class Previews:
         require(repo.db.execute('PRAGMA user_version').fetchone()[0]==3,'Preview services require schema 3.')
         self.repo=repo;self.ws=repo.workspace;self.flow=Workflow(repo);self.profiles=PreviewProfiles(self.ws);self.inspector=inspector
 
-    def request(self,project_id,presentation_id,scene_job,profile_path,*,round_version='v001'):
+    def request(self,project_id,presentation_id,scene_job,profile_path,*,round_version='v001',require_still_gate=False):
         version(round_version);profile=self.profiles.load(profile_path);source=self.flow.job(scene_job)
         require(source['project_id']==project_id and source['stage']=='scene','Select a scene job in this project.')
         result=self.flow._result_valid(source);model=self.repo.snapshot(project_id)
@@ -37,7 +40,8 @@ class Previews:
         item=self.repo._intent(result['scene'])
         return self.flow.enqueue(project_id,stage='preview',scope_id=presentation_id,
             inputs={'scene':{'path':item['path'],'sha256':item['expected_sha256']}},dependencies=[scene_job],
-            parameters={'preview_contract':CONTRACT,'profile':binding(self.ws,profile_path),'round':round_version},
+            parameters={'preview_contract':CONTRACT,'profile':binding(self.ws,profile_path),'round':round_version,
+                        'still_gate':STILL_CONTRACT if require_still_gate else None},
             versions={'validator':METRIC,'preview_contract':CONTRACT})
 
     def _job(self,job_id):
@@ -78,6 +82,8 @@ class Previews:
         require(manifest['scene_sha256']==spec['inputs']['scene']['sha256'] and manifest['conditions']==profile['conditions'],
                 'Producer Scene/conditions differ from current Preview request.')
         require((manifest['endpoint'] is not None)==(shot.clip_kind=='loop'),'Loop requires diagnostic-only endpoint N+1.')
+        if spec['parameters'].get('still_gate') is not None:
+            PreviewStills(self.repo).approved(job_id)
         inspector=self.inspector or FFmpegInspector(self.ws)
         require(profile['scope']=='production' or getattr(inspector,'is_fixture',False),'Fixture calibration cannot validate production media.')
         attempt=uuid4().hex;process_prefix='runtime/jobs/preview-'+attempt
@@ -137,6 +143,11 @@ class Previews:
             return {'job_id':job_id,'bundle_artifact':bundle['artifact_id'],'state':'waiting_input','technical':metrics['technical'],'approved':False}
         except Cancelled:
             self.flow.acknowledge_cancel(job_id,token);return {'job_id':job_id,'state':'cancelled','attempt_preserved':True}
+        except TransportFailure as error:
+            if error.execution_state is ExecutionState.NOT_STARTED:
+                self.flow.fail(job_id,token,reason='Typed MCP still dispatch did not start; attempt retained.')
+            # Started/unknown stays running until explicit bridge reconciliation.
+            raise
         except BaseException:
             current=self.flow.job(job_id)
             if current['status']=='running' and current['claim_token']==token:self.flow.fail(job_id,token,reason='Preview validation failed; retain attempt and inspect local evidence.')
@@ -227,3 +238,101 @@ class Previews:
                           production_preview_verified=profile['scope']=='production' and job['status']=='succeeded' and approved['packet']['validation']['validation_mode']=='real-media-tools')
         except (ValueError,OSError):pass
         return result
+
+
+class PreviewStills:
+    """Hash-bound still gate before a typed-MCP motion Preview handoff."""
+    def __init__(self, repo, backend=None):
+        self.repo=repo;self.ws=repo.workspace;self.flow=Workflow(repo)
+        self.previews=Previews(repo);self.backend=backend
+
+    def _job(self,job_id):
+        job,spec,profile,model,p,shot=self.previews._job(job_id)
+        require(spec['parameters'].get('still_gate')==STILL_CONTRACT,
+                'Preview job does not require the typed MCP still gate.')
+        return job,spec,model,p,shot
+
+    def capture(self,job_id,*,frame=1):
+        require(isinstance(self.backend,BlenderBackend),'Typed Blender backend required.')
+        job,spec,model,p,shot=self._job(job_id)
+        require(job['status'] in ('queued','waiting_input'),'Resume explicitly before a new still attempt.')
+        require(type(frame) is int and 1<=frame<=shot.frame_count,'Still frame outside reviewed shot.')
+        attempt=str(uuid4());root='runtime/jobs/preview-still-'+attempt
+        claim=self.flow.claim('preview-still-service',process_identity=root,job_id=job_id,lease_seconds=60)
+        require(claim is not None,'Preview still prerequisites/worker availability block execution.')
+        token=claim['claim_token']
+        try:
+            with self.ws._writer():
+                reserve(self.ws,root)
+                scene=spec['inputs']['scene'];actual=binding(self.ws,scene['path'])
+                require(actual['sha256']==scene['sha256'],'Preview Scene changed before still capture.')
+                target=root+'/native-still.png'
+                result=self.backend.execute(BackendRequest(
+                    job_id,attempt,BackendAction.STILL,job['input_key'],
+                    JsonObject.from_dict({'attempt_root':root,'source':actual,'output':target,
+                                          'frame':frame,'width':p.render_width,
+                                          'height':p.render_height}))).to_dict()
+                image=inspect_png(self.ws.read_bytes(result['image']['path']))
+                require((image['width'],image['height'])==(p.render_width,p.render_height),
+                        'Typed MCP still dimensions differ from presentation.')
+                prefix=model.project.relative_dir+f'/previews/stills/r{model.revision.number:03d}/'+p.id+'/'+attempt
+                published=self.previews._register(job,result['image']['path'],prefix+'/native-still.png',
+                                                  'preview-still-candidate','preview-still-candidate')
+                packet=self.previews._json(job,prefix+'/still.json',{
+                    'schema_version':1,'contract':STILL_CONTRACT,'job_id':job_id,
+                    'scene':scene,'frame':frame,'image':published,
+                    'scope':self.flow._scope_signature(model,'preview',job['scope_id'])},
+                    'preview-still-packet','preview-still-packet')
+                with self.repo.transaction():
+                    self.flow._owned(job_id,token)
+                    self.flow._stop(job,'waiting_input','Human still Preview review required before motion handoff.')
+            return {'job_id':job_id,'packet_artifact':packet['artifact_id'],
+                    'state':'waiting_input','approved':False}
+        except BaseException:
+            current=self.flow.job(job_id)
+            if current['status']=='running' and current['claim_token']==token:
+                self.flow.fail(job_id,token,reason='Typed MCP still capture failed; preserve attempt.')
+            raise
+
+    def packet(self,job_id):
+        job,spec,model,p,shot=self._job(job_id)
+        row=self.previews._latest(job,'preview-still-packet')
+        require(row is not None,'No typed MCP still Preview packet.')
+        self.flow._artifact(row['id'],job);value=decode_json(self.ws.read_bytes(row['path']))
+        fields(value,('schema_version','contract','job_id','scene','frame','image','scope'))
+        current_scope=decode_json(encode_json(self.flow._scope_signature(model,'preview',job['scope_id'])))
+        require(value['contract']==STILL_CONTRACT and value['job_id']==job_id and
+                value['scene']==spec['inputs']['scene'] and
+                value['scope']==current_scope,
+                'Still Preview packet is stale/mismatched.')
+        self.flow._artifact(value['image']['artifact_id'],job)
+        verify(self.ws,{key:value['image'][key] for key in ('path','sha256','bytes')})
+        return {'packet_artifact':row['id'],'packet':value,
+                'binding':digest(encode_json({'packet':binding(self.ws,row['path']),
+                                              'image':binding(self.ws,value['image']['path']),
+                                              'scope':value['scope']}))}
+
+    def review(self,job_id,*,actor,decision,reason,confirmed_binding):
+        text(actor);text(reason);require(decision in ('approved','rejected'),'Invalid still Preview decision.')
+        with self.ws._writer():
+            packet=self.packet(job_id);job=self.flow.job(job_id)
+            require(job['status']=='waiting_input' and confirmed_binding==packet['binding'],
+                    'Still Preview confirmation stale or worker active.')
+            prefix=packet['packet']['image']['path'].rsplit('/',1)[0]
+            receipt={'schema_version':1,'contract':STILL_CONTRACT,'job_id':job_id,
+                     'packet_artifact':packet['packet_artifact'],'binding':confirmed_binding,
+                     'actor':actor,'decision':decision,'reason':reason}
+            review=self.previews._json(job,prefix+'/still-review-'+uuid4().hex+'.json',receipt,
+                                       'preview-still-review','preview-still-review')
+        return {'job_id':job_id,'review_artifact':review['artifact_id'],'decision':decision}
+
+    def approved(self,job_id):
+        job,_,_,_,_=self._job(job_id);packet=self.packet(job_id)
+        row=self.previews._latest(job,'preview-still-review')
+        require(row is not None,'Still Preview has no human confirmation.')
+        self.flow._artifact(row['id'],job);receipt=decode_json(self.ws.read_bytes(row['path']))
+        require(receipt['contract']==STILL_CONTRACT and receipt['job_id']==job_id and
+                receipt['decision']=='approved' and receipt['binding']==packet['binding'] and
+                receipt['packet_artifact']==packet['packet_artifact'],
+                'Still Preview confirmation rejected/stale.')
+        return {'review':binding(self.ws,row['path']),'receipt':receipt,'packet':packet}

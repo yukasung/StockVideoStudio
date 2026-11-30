@@ -10,7 +10,7 @@ Read the [Skill routing map](../../../docs/skill-routing.md). `stock-video-studi
 
 # StockVideoStudio
 
-**Current Blender transport: MCP required.** Read [Blender MCP decision](../../../docs/blender-mcp.md). The adapter is not implemented and no Blender MCP tool/server is selected or connected. Existing CLI production recipes below are historical; do not run their Blender processes or bypass service guards by calling MCP mutations independently. Missing MCP blocks Blender work with no CLI/UI fallback. This decision authorizes no installation, connection, Blender launch or production; Manual Upload remains unchanged.
+**Current Blender transport: MCP required.** Read [Blender MCP decision](../../../docs/blender-mcp.md). Steps 1–4 implement contracts/fake transport, read-only SDK capture, and injected typed Scene/still integration behind job/path/hash/approval guards. Project-local typed bridge source/offline tests exist, but it is not installed/configured/accepted; the connected MCP for Blender 2.4.0 server does not implement those tools and broad execute-code is deliberately excluded, so actual mutation remains blocked. Existing CLI production recipes below are historical; do not run their Blender processes or call execute_code independently. Missing accepted typed bridge runtime blocks Blender work with no CLI/UI fallback; Manual Upload remains unchanged.
 
 
 Read workspace AGENTS.md and [current CLI contract](../../../docs/phase-1-7-cli.md) and [backup/recovery contract](../../../docs/phase-1-8-backup.md) before operating. Locate the actual checkout; never assume a Mac path or D: drive. Use the pinned Python from .python-version. If missing, report the requirement; do not install or trigger interpreter/package downloads without authorization.
@@ -45,12 +45,15 @@ Current capabilities include the foundation, Phase 2 concept/reference intake, P
 | Inspect/analyze reference | `reference inspect <candidate>` / `reference analyze <candidate> --file <relative-json>` |
 | Confirm/reject exact reviewed packet | `reference review <candidate> --decision <approved-or-rejected> --actor <alias> --reason <text> --binding <hash>` |
 | Phase 3 readiness / explicit probe | `blender readiness` / `blender probe --executable <path-or-command>` |
+| Offline MCP adapter readiness | `blender mcp-readiness`; reports not-configured without starting transport and never accepts fixture evidence as production-ready |
+| Explicit live MCP inspection | `blender mcp-inspect`; starts the pinned SDK stdio server, validates exact schemas, calls only status/Scene and reports `production_ready=false` |
+| Typed Scene/still readiness | `blender mcp-scene-readiness`; starts no transport and reports blocked until the reviewed typed bridge exists |
 | Copy declared source bundle | `template import --source-root <path> --inventory <relative-json>` (external read requires `--allow-external-source`) |
 | Inspect / review / publish immutable template | `template inspect`, `template binding`, `template promote` per Phase 3 contract |
 | Consolidated plan and guarded allocation | `scene-plan propose`, `binding`, `approve`, `allocate` per Phase 3 contract |
 | Assemble one approved scene job | `scene build <job-uuid>` (optional `--executable <path-or-command>`) |
 | Phase 4 readiness / metric calibration | `preview readiness` / `preview profile propose`, `binding`, `approve` per Phase 4 contract |
-| Request a Preview / supply existing media | `preview request` / `preview publish` per Phase 4 contract; generation remains a handoff |
+| Request a Preview / supply existing media | `preview request` / `preview publish` per Phase 4 contract; use `--require-still-gate` for the typed MCP still-before-motion contract; live generation remains blocked until the bridge exists |
 | Inspect / confirm exact Preview | `preview inspect`, `status`, `review`; only explicit human confirmation permits completion |
 | Recover recorded approval completion | `preview complete <job-uuid>`; never infer approval from file presence |
 | Phase 5 profiles/sample/authorization | `render profile-create`, `profile-select`, `sample-request`, `request`, `authorization`, `authorize` per delivery contract |

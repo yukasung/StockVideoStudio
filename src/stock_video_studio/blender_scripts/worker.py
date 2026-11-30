@@ -108,7 +108,7 @@ def configure(bpy,settings,motions):
     for motion in motions:
         obj=bpy.data.objects.get(motion['object']);ensure(obj is not None,'Declared control object missing.')
         obj.animation_data_clear()  # only explicitly approved transform controls on the disposable copy
-        prop='rotation_euler' if motion['kind']=='rotation' else 'location'
+        prop='rotation_euler' if motion['kind'] in ('rotation','rotation-range') else 'location'
         if prop=='rotation_euler':obj.rotation_mode='XYZ'
         for frame in range(0,settings['frames']+3):
             getattr(obj,prop)[motion['axis']]=value(frame,settings['frames'],motion)

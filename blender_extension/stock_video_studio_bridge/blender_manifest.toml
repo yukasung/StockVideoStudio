@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+id = "stock_video_studio_bridge"
+version = "0.1.5"
+name = "StockVideoStudio Blender Bridge"
+tagline = "Runs reviewed typed scene operations for StockVideoStudio"
+maintainer = "StockVideoStudio"
+type = "add-on"
+blender_version_min = "5.3.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Read bound workspace inputs and create absent attempt outputs"
+network = "Listen on an authenticated loopback socket after an explicit start"

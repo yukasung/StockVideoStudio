@@ -60,11 +60,13 @@ def motions(value,clip_kind):
         fields(item,('object','kind','axis','base','amplitude','cycles'))
         text(item['object']);require('\x00' not in item['object'] and item['object'] not in objects,'Duplicate/unsafe control object.')
         objects.add(item['object'])
-        require(item['kind'] in ('rotation','oscillation','reveal') and type(item['axis']) is int and 0<=item['axis']<=2,
+        require(item['kind'] in ('rotation','rotation-range','oscillation','reveal') and type(item['axis']) is int and 0<=item['axis']<=2,
                 'Unsupported transform control.')
         for key in ('base','amplitude'):require(type(item[key]) in (int,float) and -1000<=item[key]<=1000,'Invalid motion magnitude.')
         require(type(item['cycles']) is int and 1<=item['cycles']<=20,'Loop harmonic must be an integer.')
         require(clip_kind!='loop' or item['kind']!='reveal','Nonperiodic reveal cannot be a loop.')
+        if item['kind']=='rotation-range':
+            require(clip_kind=='start-end' and item['cycles']==1,'Bounded rotation requires one start-end interval.')
     return decode_json(encode_json(value))
 
 

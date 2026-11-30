@@ -18,7 +18,7 @@
 - Repository: https://github.com/yukasung/StockVideoStudio.git — branch `main`
 - Baseline ก่อนเพิ่มโน้ตนี้: `d442a48a976fe23cae394d4c19d2a03bec450579` — Skills ทั้งสองแหล่งพร้อม License/provenance ถูก push แล้ว
 - โค้ดระบบ Phase 1–8 มีแล้วในขอบเขต services/fixtures; **ยังไม่ผ่าน exit criteria งาน production จริงครบทุก Phase**
-- **MCP adapter สำหรับ Blender ยังไม่ได้พัฒนา/ตรวจรับ** และยังไม่ได้เลือก/ตั้งค่า MCP server/add-on
+- MCP Steps 1–4 พัฒนาแล้ว: offline contracts/fake, read-only SDK capture และ typed Scene/still service integration พร้อม still-before-motion gate. Project-local typed bridge มี source/offline tests แล้ว แต่ยังไม่ติดตั้ง/ตั้งค่า/เปิดใน Blender. Application read-only handshake ผ่านแล้ว แต่ server ปัจจุบันไม่มี typed tools และห้ามใช้ broad execute-code แทน จึงยังไม่มี live mutation/render หรือ production acceptance
 - โค้ด BlenderRunner/CLI เดิมยังอยู่เป็น implementation ย้อนหลัง ห้ามเรียกใช้งานจริงหรือใช้เป็น fallback
 - Preview package/validation/review มีแล้ว แต่การผลิต Preview จริงยังเป็น handoff; ต้องกำหนดเส้นทางผ่าน MCP และเชื่อมกับ guards เดิม
 - ยังไม่มี Concept/Reference งานจริงที่อนุมัติ, Tunnel source/master ที่ตรวจรับ หรือวิดีโอ production
@@ -123,7 +123,7 @@ doctor ตรวจ path/configuration เท่านั้น ไม่ใช�
 
 ## MCP ขั้นแรกที่พัฒนาแล้ว
 
-[Contracts และ fake transport](blender-mcp-contracts.md) พัฒนาแล้วตามคำสั่งแยกของผู้ใช้: immutable JSON/tool/backend interfaces, failure/cancel contracts และ fake แบบตรวจคำขอตามลำดับ ใช้ fixtures จำลองที่อ้างอิง source/version/license และ pin hash ผ่าน 19 tests โดยไม่ติดตั้ง dependency หรือเชื่อม/เปิด Blender ยังไม่มี runtime adapter, SDK transport, CLI readiness ใหม่ หรือการเชื่อมกับ production services ขั้นถัดไปคือ read-only adapter parsing/capability checks ด้วย fake เท่านั้นหลังได้รับคำสั่งเพิ่มเติม คง MCP-only, HD จาก 4K, ตรวจ metadata ทีละงาน และ Manual Upload
+[Contracts, read-only SDK capture และ typed Step 4](blender-mcp-contracts.md) พัฒนาแล้ว: Step 1 ผ่าน 19 tests, Step 2 ผ่าน 11, Step 3 ผ่าน 4 และ Step 4 เพิ่ม 8 tests สำหรับ typed Scene/save/still, SceneExecutor guards, uncertainty และ still-before-motion approval. MCP SDK 2.3.0 ถูก hash-lock เฉพาะ `.venv`; read-only application handshake กับ Blender 5.3.0/protocol 17 ผ่านแล้ว. Project-local `stock-video-studio-blender-bridge` source/offline protocol tests มีแล้วตาม [blender-bridge-runtime.md](blender-bridge-runtime.md) แต่ extension ยังไม่ติดตั้ง/ตั้งค่า/เริ่มทำงาน; `blender mcp-scene-readiness` จึง blocked/production_ready=false และห้ามใช้ execute_code แทน. ยังไม่มี live mutation/render หรือ production DB. คง MCP-only, HD จาก 4K, ตรวจ metadata ทีละงาน และ Manual Upload
 
 ## อัปเดตการส่งไฟล์: ไม่ใช้ CSV
 

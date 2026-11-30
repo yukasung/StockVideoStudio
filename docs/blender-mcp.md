@@ -6,13 +6,13 @@ Accepted user direction, 2026-11-29 (Asia/Bangkok): StockVideoStudio communicate
 
 MCP is the required Blender communication channel, including inspection, Scene manipulation, Preview and render requests where supported. The existing deterministic service layer remains the authority for approvals, single-worker claims, filesystem containment, hashes, artifact registration and audit history. MCP is a transport; it does not become another job/state authority.
 
-No Blender-specific MCP tools are exposed in this session's available tool inventory. This is not an exhaustive audit of installed applications or global MCP configuration. No server/add-on implementation, package/version, endpoint or authentication scheme has been selected or configured. No connection, installation, Blender launch, scene inspection or production job was performed for this decision.
+MCP for Blender 2.4.0 with addon protocol 17 is installed and connected on the accepted Windows host. The live tool inventory and read-only Scene/status calls have been observed; this does not authorize production jobs.
 
-The current Python production adapters still contain the earlier direct BlenderRunner/CLI implementation and tests. **An MCP adapter is not implemented or verified yet.** Updating these documents/Skills does not convert that code into MCP or establish runtime readiness. Keep the old implementation/history intact, but do not invoke its Blender process routes as a fallback. Read-only workspace/environment checks remain permitted; they do not establish MCP connectivity.
+The current Python production adapters still contain the earlier direct BlenderRunner/CLI implementation and tests. MCP Steps 1–4 add contracts/fake transport, read-only SDK capture, and injected typed Scene/save/still service integration. The application-level read-only handshake is accepted. [Project-local typed bridge runtime](blender-bridge-runtime.md) source and offline tests now exist, but the extension is not installed/configured/started and has no real Blender acceptance. **No live mutation, save, motion Preview or final render is verified.** Keep the old implementation/history intact, do not invoke its process routes as fallback and do not use broad execute-code capabilities to bypass guards.
 
 ## Target integration boundary
 
-Implementation update: [step 1 contracts and fake transport](blender-mcp-contracts.md) now exist under explicit authorization. They are offline value interfaces/test support only; no runtime MCP adapter, SDK transport, production integration or connection is implemented by this step.
+Implementation update: [steps 1–4](blender-mcp-contracts.md) include explicit read-only inspection and a typed Scene/still contract behind existing guards. `blender mcp-scene-readiness` reports the absent bridge without starting a transport; all current results remain `production_ready=false`.
 
 ```mermaid
 flowchart LR

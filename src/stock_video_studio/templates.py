@@ -119,7 +119,7 @@ class Templates:
     def review_binding(self,path):
         record=decode_json(self.ws.read_bytes(path))
         fields(record,('schema_version','source','definition','capability','inspection','proof','tool','status'))
-        source=self.intake(str(verify(self.ws,record['source']).relative_to(self.ws.root)))
+        source=self.intake(verify(self.ws,record['source']).relative_to(self.ws.root).as_posix())
         verify(self.ws,record['capability']);verify(self.ws,record['inspection']['report'])
         proof=record['proof']
         for item in (proof['scene'],proof['build']['report'],proof['smoke']['report'],*proof['images']):verify(self.ws,item)

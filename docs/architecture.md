@@ -166,7 +166,7 @@ Current upload policy (2026-11-29): the user uploads/submits manually in Adobe C
 
 ## Required Blender MCP boundary
 
-The user selected [MCP communication](blender-mcp.md) on 2026-11-29. It supersedes the direct Blender CLI transport proposal. Existing services still enforce filesystem/approval/state guards; specialists do not mutate Blender independently. The MCP adapter is not implemented and no server/add-on is selected/connected. Missing MCP blocks operations without automatic CLI/UI fallback. Existing subprocess code/tests are retained as historical implementation, not active permission or MCP acceptance. FFmpeg/FFprobe and Manual Upload remain unchanged.
+The user selected [MCP communication](blender-mcp.md) on 2026-11-29. It supersedes the direct Blender CLI transport proposal. Existing services still enforce filesystem/approval/state guards; specialists do not mutate Blender independently. MCP Steps 1–4 provide contracts/fake transport, read-only SDK capture, and an injected typed Scene/save/still backend plus still-before-motion review gate. MCP for Blender 2.4.0/protocol 17 passed read-only application inspection, but it lacks the typed bridge; no live mutation or render binding exists and execute-code is not a substitute. Missing accepted integration blocks operations without automatic CLI/UI fallback. Existing subprocess code/tests are retained as historical implementation, not active permission or MCP acceptance. FFmpeg/FFprobe and Manual Upload remain unchanged.
 
 ## Planned legacy intake boundary
 

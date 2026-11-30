@@ -388,7 +388,9 @@ os._exit(0)
         self.time[0]=1002
         def probe(identity):
             actual=json.loads(identity)
-            return 'dead' if actual=={'pid':child.pid,'nonce':nonce} and child.poll() is not None else 'unknown'
+            # A Windows venv launcher may spawn the managed interpreter, so its
+            # Popen PID need not equal the PID recorded by the actual worker.
+            return 'dead' if actual.get('nonce')==nonce and type(actual.get('pid')) is int and child.poll() is not None else 'unknown'
         self.assertEqual(self.flow.recover_expired(job,probe=probe),'interrupted')
         self.assertIsNone(self.flow.claim('other',process_identity='other'))
 

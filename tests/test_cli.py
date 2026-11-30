@@ -90,7 +90,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code,0);self.assertTrue(value['result']['valid'])
         code,value,_=self.run_cli('catalog','list','--dimension','categories')
         self.assertEqual(code,0)
-        self.assertEqual(len(value['result']['dimensions']['categories']),19)
+        self.assertEqual(len(value['result']['dimensions']['categories']),20)
         self.assertTrue(all(e['status']=='draft' for e in value['result']['dimensions']['categories']))
 
     def test_local_config_values_not_echoed_and_configured_tools_not_launched(self):

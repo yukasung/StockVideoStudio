@@ -1,7 +1,7 @@
 """Pure model/impact fixtures; no production files, state engine or database."""
 from dataclasses import FrozenInstanceError, replace
 from fractions import Fraction
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import sys
 import unittest
 from uuid import uuid4
@@ -106,7 +106,7 @@ class ModelTests(unittest.TestCase):
     def test_hd_4k_share_exports_folder_and_filename_is_not_title(self):
         paths=[self.model.output_path(o.id) for o in self.model.outputs]
         self.assertEqual(len(paths),len(set(paths)))
-        self.assertEqual({str(Path(p).parent) for p in paths},{self.model.project.relative_dir+'/exports'})
+        self.assertEqual({str(PurePosixPath(p).parent) for p in paths},{self.model.project.relative_dir+'/exports'})
         updated=next_revision(self.model,metadata_sha256=H(9))
         # A revision changes the filename revision; title itself never participates.
         self.assertTrue(all('blue-tunnel' in p for p in paths))

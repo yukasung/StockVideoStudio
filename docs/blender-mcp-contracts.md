@@ -59,7 +59,8 @@ restricted project tool schemas and text/structured/error response examples.
 They reference djeada source revision
 `bdab41ed9571e23a83771fcd1dd674039ec9e51c`, source URL and MIT license.
 Source signatures were read through the GitHub connector; no upstream runtime
-was imported or executed. The fixture SHA-256 is pinned in the tests:
+was imported or executed. The fixture SHA-256 is pinned in the tests over
+LF-canonical bytes so checkout line endings cannot change the provenance check:
 `b368fd122512c3bc1c897cf5bcc296c89386933e698d15c02ed28efb203c5302`.
 
 These are manually authored contract subsets, **not captured tools/list schemas**.
@@ -95,13 +96,100 @@ two suites). Its isolated DB/backup fixtures remain under ignored runtime test
 paths; no actual production DB is initialized. Changed Python AST, local Markdown
 file links and Git whitespace checks passed. No full real-media suite was run.
 
+## Step 2 — restricted read-only adapter
+
+Implemented under explicit authorization on 2026-11-30 for MCP for Blender
+server 2.4.0 / addon protocol 17. `src/stock_video_studio/blender_mcp.py`
+validates pinned server/revision/tool-schema discovery, normalizes structured and
+text results, rejects remote errors without echoing payloads, validates the
+native/current addon handshake and confines any reported active file to the
+workspace. It exposes only injected `get_addon_status` and `get_scene_info`
+calls. Broad capabilities including `execute_code` and telemetry mutation are
+reported as denied and are never dispatched.
+
+The synthetic v001 fixture remains preserved. The LF-canonical v002 fixture
+records the exact pinned SDK `list_tools` input schemas while keeping replies
+synthetic. `blender mcp-readiness` starts no
+transport, creates no database and reports `not-configured`; internal readiness
+distinguishes fixture-only from observed-unverified evidence while always
+returning `production_ready=false`. There is no public fake selector.
+
+Step 2 adds **11 passing tests** for provenance, exact schema/server pinning,
+fixture/observed readiness separation, text/structured response parsing,
+correlation/error redaction, protocol/capability rejection, workspace path
+containment, session consistency and inert construction/CLI behavior. The Step
+1 suite remains **19 passing tests**. The core adapter still imports no MCP SDK
+or bpy.
+
+A live MCP for Blender protocol-17 status/Scene handshake was first observed
+through the chat connector on Windows. It did not certify the application.
+
+## Step 3 — explicit read-only SDK transport
+
+Implemented and accepted on 2026-11-30 under the user's separate instruction.
+`requirements-mcp.in` pins `mcp==2.3.0`; `requirements-mcp.lock` pins all 29
+packages with hashes, installed only in the project `.venv`. Import and object
+construction remain inert. `blender mcp-inspect` is the explicit startup
+boundary and launches only `uvx mcp-for-blender@2.4.0` over stdio.
+
+The transport verifies MCP initialize identity `MCP for Blender` / `1.30.0`,
+captures and hashes the advertised tool schemas, validates the pinned source
+revision, and only then dispatches `get_addon_status` and `get_scene_info` in
+one session. It drops extra SDK envelope fields, never echoes remote exception
+text, does not retry, rejects any other argument/tool/epoch, closes the server,
+and returns immutable observed evidence. It cannot execute code, change
+telemetry, save, render, mutate workflow state, or create a production DB.
+
+The real application command passed against Blender 5.3.0, addon `[2,0]`,
+protocol 17, an unsaved default Scene, and tool digest
+`8e8ff5beb3a6045ddfa9fc8614233f8ed064da7fd9f0b7ee3e4b2ef274dea18c`.
+It reports `observed-unverified` and `production_ready=false`. Four focused
+runtime boundary tests supplement the 11 Step 2 tests.
+
 ## Next boundary
 
-Next proposed step is read-only adapter parsing/capability validation with fake
-transport and explicit fixture-only readiness, after further authorization.
-Actual SDK transport, upstream schema capture, connection/installation, backend
-integration, still approval gates, persistent queues and real Blender tests remain
-separate work. Existing historical CLI adapters are not a fallback. Landscape HD must still
-come from accepted encoded landscape 4K; the [latest planned profile](dual-aspect-presentations.md) adds a separate direct portrait FHD target without changing these offline contracts; Title/Keywords review remains per animation and
-all upload/submission remains manual. This implementation adds no operator route
-that can select a fake or launch any production backend.
+## Step 4 — typed guarded Scene and still integration
+
+Implemented under explicit user authorization on 2026-11-30 as system/fixture
+scope. `mcp_scene_backend.py` defines an exact three-tool bridge contract for
+inspect, unique construct/save and bounded Preview still. It validates server,
+contract revision and every schema; binds canonical job/attempt/input hashes;
+requires workspace-relative regular-file sources; rejects traversal, links and
+occupied/escaping outputs; independently verifies returned file hashes and
+still dimensions; and exposes no final-render action.
+
+`mcp_scene_runner.py` injects that backend into the existing Template/Scene
+services without a Blender subprocess. Existing reference/plan decisions,
+single-job claim, disk/time budgets, copied source layout, unique staging,
+reopen/smoke evidence, artifact intents and manifest publication remain the
+authority. Started/unknown MCP failures stay running for explicit
+reconciliation rather than being replayed or reported failed. Fixture evidence
+never returns production readiness.
+
+The optional `phase-4-mcp-still-gate-v001` Preview request captures a still
+through the typed backend, registers an immutable packet, binds review to the
+exact Scene/image/presentation scope, and blocks motion Preview publication
+until an exact human approval exists. Rejection or changed bytes/scope remains
+blocked. Existing Preview requests without this opt-in gate remain compatible.
+Eight focused Step 4 tests exercise schema/identity/readiness, correlation,
+path collision/escape, output hash verification, real SceneExecutor injection,
+unknown mutation state, and still-before-motion gating.
+
+The connected MCP for Blender 2.4.0 server does **not** implement these typed
+tools. Its broad `execute_blender_code` capability is not used as a wrapper for
+the historical worker. `blender mcp-scene-readiness` starts no transport and
+therefore reports `typed_bridge_not_configured`,
+`mutation_transport_unavailable`, and `production_ready=false`. No live Scene
+mutation, save, still, full-motion Preview or final render was performed.
+
+## Next boundary
+
+The separately authorized next step now provides project-local runtime source
+and offline protocol tests; see
+[blender-bridge-runtime.md](blender-bridge-runtime.md). The extension remains
+uninstalled/unconfigured and real copy/save/still/cancel/reconnect acceptance
+is still separately gated. Full-motion/final render, persistent queues and production
+acceptance remain later scopes. Existing historical CLI adapters
+are not a fallback. Landscape HD still comes from accepted encoded landscape
+4K; direct portrait FHD retains its separate planned target. Title/Keywords
+review remains per animation and all upload/submission remains manual.

@@ -136,7 +136,8 @@ class SceneTests(unittest.TestCase):
         with self.assertRaises(ContractError):self.templates.import_source(source,bad)
         bad=deepcopy(inventory);bad['files'][0]['path']='../escape.blend'
         with self.assertRaises(WorkspaceError):self.templates.import_source(source,bad)
-        (self.root/source/'linked.png').symlink_to(self.root/source/'texture.png')
+        try:(self.root/source/'linked.png').symlink_to(self.root/source/'texture.png')
+        except (OSError,NotImplementedError) as error:self.skipTest('Symlink creation unavailable: '+str(error))
         bad=deepcopy(inventory);bad['files'][1]['path']='linked.png'
         with self.assertRaises(WorkspaceError):self.templates.import_source(source,bad)
         with self.assertRaises(ContractError):self.templates.import_source('missing',inventory)
@@ -270,7 +271,7 @@ class SceneTests(unittest.TestCase):
             prefix=reserve(self.ws,'runtime/jobs/runner-test-'+uuid4().hex)
             request={'action':'probe','attempt_root':str(self.ws.path(prefix)),'report':str(self.ws.path(prefix+'/report.json'))}
             process=Mock();process.pid=999999;process.poll.return_value=None
-            with patch('stock_video_studio.blender.subprocess.Popen',return_value=process) as popen,patch('stock_video_studio.blender.os.killpg') as kill:
+            with patch('stock_video_studio.blender.subprocess.Popen',return_value=process) as popen,patch('stock_video_studio.blender.os.killpg',create=True) as kill:
                 with self.assertRaises(Cancelled):runner.run(request,tick=lambda pid:(_ for _ in ()).throw(Cancelled()))
                 command=popen.call_args.args[0]
                 self.assertIn('--disable-autoexec',command);self.assertIn('--factory-startup',command);self.assertIn('--python-exit-code',command)
@@ -331,7 +332,7 @@ class SceneTests(unittest.TestCase):
             prefix=reserve(self.ws,'runtime/jobs/timeout-test-'+uuid4().hex)
             request={'action':'probe','attempt_root':str(self.ws.path(prefix)),'report':str(self.ws.path(prefix+'/report.json'))}
             process=Mock();process.pid=999999;process.poll.return_value=None
-            with patch('stock_video_studio.blender.subprocess.Popen',return_value=process),patch('stock_video_studio.blender.os.killpg'),patch('stock_video_studio.blender.time.monotonic',side_effect=[0,10]):
+            with patch('stock_video_studio.blender.subprocess.Popen',return_value=process),patch('stock_video_studio.blender.os.killpg',create=True),patch('stock_video_studio.blender.time.monotonic',side_effect=[0,10]):
                 with self.assertRaises(OSError):runner.run(request,timeout=1)
                 process.wait.assert_called()
             self.assertTrue(list(self.ws.path(prefix).glob('process-*.json')))

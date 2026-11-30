@@ -109,7 +109,9 @@ class BackupTests(unittest.TestCase):
         with self.assertRaises(ContractError):self.create(backup_id='partial')
 
     def test_symlink_rejected(self):
-        (self.root/'assets').mkdir();(self.root/'assets/linked').symlink_to(self.root/'README.md')
+        (self.root/'assets').mkdir()
+        try:(self.root/'assets/linked').symlink_to(self.root/'README.md')
+        except (OSError,NotImplementedError) as error:self.skipTest('Symlink creation unavailable: '+str(error))
         with self.assertRaises(WorkspaceError):self.create()
 
     def test_unresolved_lfs_pointer_rejected(self):

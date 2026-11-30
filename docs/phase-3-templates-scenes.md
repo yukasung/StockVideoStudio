@@ -100,3 +100,17 @@ Existing backups include master/source bundles, project dependencies, plans and 
 API/CLI details were checked against official [Blender command-line arguments](https://docs.blender.org/manual/en/5.0/advanced/command_line/arguments.html), [window-manager operators](https://docs.blender.org/api/latest/bpy.ops.wm.html) and [external dependency inventory](https://docs.blender.org/api/5.2/bpy.utils.html). Documentation review does not replace running the selected actual build.
 
 Additional API references reviewed for the built-in worker: [action channel bags](https://docs.blender.org/api/5.1/bpy.types.ActionKeyframeStrip.html) and [Compositor File Output nodes](https://docs.blender.org/api/5.1/bpy.types.CompositorNodeOutputFile.html). File-output nodes are reported by passive inventory and blocked before any render.
+
+## MCP Step 4 amendment (2026-11-30)
+
+The Scene service now accepts an injected typed `BlenderBackend` through
+`McpSceneRunner` while retaining all plan/reference/claim/budget/copy/artifact
+guards above. The typed contract supports inspect, unique construct/save and
+two bounded technical stills; it rejects occupied/escaping paths and verifies
+returned hashes. Started/unknown transport failures remain running for explicit
+reconciliation. This does not activate the historical subprocess route.
+
+The connected MCP for Blender server does not implement the typed contract and
+its broad execute-code capability is excluded. Consequently this amendment is
+fixture acceptance only: no actual Scene was opened, changed or saved, and the
+original Phase 3 production blockers remain.

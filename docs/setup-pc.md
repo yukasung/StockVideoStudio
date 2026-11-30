@@ -2,6 +2,8 @@
 
 วันที่ 2026-11-29 — เตรียม repository สำหรับอีกเครื่อง โดยยังไม่ติดตั้งเครื่องมือหรือเริ่ม Phase 1.2 บนเครื่องปัจจุบัน เป้าหมายตั้งต้นคือ Windows PC ตาม path ที่ผู้ใช้เคยระบุ; รุ่น Windows/CPU/GPU/RAM ของเครื่องปลายทางยังรอยืนยัน คำสั่ง PowerShell ด้านล่างเป็นคู่มือให้ทำบน PC ภายหลัง ไม่ใช่คำสั่งที่ได้รันแล้ว
 
+อัปเดต 2026-11-30: เครื่อง Windows 11 AMD64 ปลายทางมี uv-managed CPython 3.12.15 และสร้าง `.venv` สำเร็จแล้ว ชุดทดสอบ repository ผ่าน 336 tests โดยข้าม 8 capability cases; session ที่ไม่ยกระดับสิทธิ์สร้าง symlink ไม่ได้จึงข้ามสามกรณีอย่างชัดเจน Blender ยังไม่พบและ production acceptance ยังไม่เริ่ม รายละเอียดอยู่ใน [Portable setup](setup.md)
+
 ## เครื่องมือ setup ที่เพิ่มภายหลัง
 
 มี [คู่มือข้ามแพลตฟอร์ม](setup.md) และ scripts/setup_environment.py สำหรับตรวจเครื่องหรือสร้าง environment เมื่อสั่ง --create-venv โดยไม่ดาวน์โหลด/ติดตั้งแพ็กเกจ มี workspace service ของ Phase 1.2 เพิ่มแล้วตาม [รายงาน](phase-1-2-workspace.md); แอป production และ Phase 1.3 ยังไม่เริ่ม ขั้นตอนด้านล่างเป็นทางเลือกแบบ manual ไม่ต้องทำซ้ำหากใช้ helper แล้ว

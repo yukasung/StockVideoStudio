@@ -16,6 +16,7 @@ from .projects import Project, Revision, Shot, Presentation, Output, ProjectSnap
 from .repository import now
 from .templates import Templates, construct
 from .workflow import Workflow
+from .mcp_contracts import ExecutionState, TransportFailure
 
 
 def plan_value(value,build):
@@ -184,6 +185,8 @@ class SceneExecutor:
             if time.monotonic()-started>=plan['value']['budget']['seconds']:raise OSError('Technical scene time budget exceeded.')
             if time.monotonic()-heartbeat[0]>5:self.flow.heartbeat(job_id,token,lease_seconds=60);heartbeat[0]=time.monotonic()
         try:
+            if hasattr(self.runner,'begin_job'):
+                self.runner.begin_job(job_id,attempt,job['input_key'])
             with self.ws._writer():
                 tick()
                 budget=plan['value']['budget'];estimated=16*1024*1024+6*sum(i['artifact']['bytes'] for i in source['files']) if source else 16*1024*1024
@@ -210,10 +213,17 @@ class SceneExecutor:
         except Cancelled:
             self.flow.acknowledge_cancel(job_id,token)
             return {'job_id':job_id,'state':'cancelled','attempt_preserved':True}
+        except TransportFailure as error:
+            if error.execution_state is ExecutionState.NOT_STARTED:
+                self.flow.fail(job_id,token,reason='Typed MCP dispatch did not start; attempt retained.')
+            # Started/unknown stays running until explicit bridge reconciliation.
+            raise
         except BaseException:
             active=self.flow.job(job_id)
             if active['status']=='running' and active['claim_token']==token:self.flow.fail(job_id,token,reason='Scene assembly failed; preserve attempt and inspect local evidence.')
             raise
+        finally:
+            if hasattr(self.runner,'end_job'):self.runner.end_job()
 
     def _register(self,job,source,target,kind,role):
         item=binding(self.ws,source)

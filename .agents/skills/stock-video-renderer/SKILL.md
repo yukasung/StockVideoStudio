@@ -10,7 +10,7 @@ Read the [Skill routing map](../../../docs/skill-routing.md). `stock-video-studi
 
 # Stock video renderer
 
-**Current Blender transport: MCP required.** Read [Blender MCP decision](../../../docs/blender-mcp.md). The adapter is not implemented and no Blender MCP tool/server is selected or connected. Existing CLI production recipes below are historical; do not run their Blender processes or bypass service guards by calling MCP mutations independently. Missing MCP blocks Blender work with no CLI/UI fallback. This decision authorizes no installation, connection, Blender launch or production; Manual Upload remains unchanged.
+**Current Blender transport: MCP required.** Read [Blender MCP decision](../../../docs/blender-mcp.md). Step 4 integrates typed still evidence and an exact human still-before-motion gate in fixture scope. The connected server lacks the required typed bridge; do not substitute execute-code, Blender CLI or UI automation. Full-motion Preview and final rendering remain blocked pending real bridge/runtime acceptance. Manual Upload remains unchanged.
 
 
 Read AGENTS.md and [Phase 4 contracts](../../../docs/phase-4-previews.md). Return requests/evidence through stock-video-studio; do not independently claim work, approve results, install tools or start final rendering.

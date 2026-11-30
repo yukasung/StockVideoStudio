@@ -14,6 +14,7 @@ from .environment import inspect
 from .git_policy import audit as audit_git
 from .intake import Intake
 from .blender import BlenderRunner, probe, binding
+from .blender_mcp import readiness_report as mcp_readiness_report
 from .templates import Templates
 from .scenes import ScenePlans, SceneExecutor, readiness
 from .metadata import Metadata, PlatformProfiles
@@ -103,6 +104,9 @@ def parser():
     for name in ('actor','reason','binding'):review.add_argument('--'+name,required=True)
     blender=sub.add_parser('blender').add_subparsers(dest='action',required=True,parser_class=Parser)
     ready=blender.add_parser('readiness');ready.add_argument('--executable');ready.add_argument('--request')
+    blender.add_parser('mcp-readiness')
+    blender.add_parser('mcp-inspect')
+    blender.add_parser('mcp-scene-readiness')
     probe_parser=blender.add_parser('probe');probe_parser.add_argument('--executable')
     template=sub.add_parser('template').add_subparsers(dest='action',required=True,parser_class=Parser)
     imported=template.add_parser('import');imported.add_argument('--source-root',required=True);imported.add_argument('--inventory',required=True)
@@ -134,6 +138,7 @@ def parser():
     request=preview.add_parser('request');request.add_argument('project_id')
     for name in ('presentation','scene-job','profile'):request.add_argument('--'+name,required=True)
     request.add_argument('--round',default='v001')
+    request.add_argument('--require-still-gate',action='store_true')
     for action in ('publish','inspect','status','review','complete'):
         command=preview.add_parser(action);command.add_argument('job_id')
         if action=='publish':command.add_argument('--manifest',required=True)
@@ -344,7 +349,7 @@ def dispatch(args):
             return {'profile':profiles.approve(args.proposal,actor=args.actor,reason=args.reason,confirmed_binding=args.binding)},0
         with Repository(ws,args.database,read_only=args.action in ('inspect','status')) as repo:
             previews=Previews(repo)
-            if args.action=='request':return {'job_id':previews.request(args.project_id,args.presentation,args.scene_job,args.profile,round_version=args.round),'awaiting':'Preview producer handoff'},0
+            if args.action=='request':return {'job_id':previews.request(args.project_id,args.presentation,args.scene_job,args.profile,round_version=args.round,require_still_gate=args.require_still_gate),'awaiting':'Still review before motion handoff' if args.require_still_gate else 'Preview producer handoff'},0
             if args.action=='publish':
                 tools=load_config(ws).values['executables']
                 previews.inspector=FFmpegInspector(ws,ffmpeg=tools.get('ffmpeg','ffmpeg'),ffprobe=tools.get('ffprobe','ffprobe'))
@@ -357,6 +362,14 @@ def dispatch(args):
                   confirmed_binding=value['binding'],checklist=value['checklist'],exceptions=value['exceptions']),0
     if args.command in ('blender','template','scene-plan','scene'):
         load=lambda relative:decode_json(ws.read_bytes(relative))
+        if args.command=='blender' and args.action=='mcp-readiness':
+            return mcp_readiness_report(),0
+        if args.command=='blender' and args.action=='mcp-inspect':
+            from .mcp_sdk_transport import McpSdkReadOnlyTransport
+            return McpSdkReadOnlyTransport().inspect(ws.root).to_dict(),0
+        if args.command=='blender' and args.action=='mcp-scene-readiness':
+            from .mcp_scene_backend import bridge_readiness
+            return bridge_readiness(),0
         if args.command=='blender' and args.action=='readiness':
             executable=args.executable or load_config(ws).values['executables'].get('blender')
             if args.request and Repository.database_path(ws,args.database).is_file():

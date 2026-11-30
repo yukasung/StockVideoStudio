@@ -204,7 +204,9 @@ class IntakeTests(unittest.TestCase):
         before=source.read_bytes();candidate=self.intake.import_reference(prompt,source,provenance(),allow_external=True)
         self.assertEqual(source.read_bytes(),before)
         self.assertEqual(self.ws.read_bytes(self.intake._candidate(candidate)['path']),before)
-        linked=self.root/'assets/linked.png';linked.parent.mkdir(exist_ok=True);linked.symlink_to(source)
+        linked=self.root/'assets/linked.png';linked.parent.mkdir(exist_ok=True)
+        try:linked.symlink_to(source)
+        except (OSError,NotImplementedError) as error:self.skipTest('Symlink creation unavailable: '+str(error))
         with self.assertRaises((ContractError,WorkspaceError)):self.intake.import_reference(prompt,'assets/linked.png',provenance())
         with self.assertRaises(WorkspaceError):self.intake.import_reference(prompt,'../escape.png',provenance())
 

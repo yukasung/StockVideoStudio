@@ -1,0 +1,203 @@
+{
+  "fixture_version": "v002",
+  "evidence_kind": "fixture-only",
+  "server_id": "stock-video-studio-blender-bridge",
+  "contract_revision": "ba674d03b5f1e9b976cf941b7515b976947e8a72",
+  "schema_origin": "StockVideoStudio-authored typed bridge contract; no deployed server or SDK discovery",
+  "tools": [
+    {
+      "name": "svs_scene_inspect",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "attempt_id": {
+            "type": "string"
+          },
+          "binding_sha256": {
+            "type": "string"
+          },
+          "source": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "attempt_root": {
+            "type": "string"
+          },
+          "autoexec": {
+            "const": false
+          }
+        },
+        "required": [
+          "job_id",
+          "attempt_id",
+          "binding_sha256",
+          "source",
+          "attempt_root",
+          "autoexec"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "svs_scene_construct",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "attempt_id": {
+            "type": "string"
+          },
+          "binding_sha256": {
+            "type": "string"
+          },
+          "source": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "attempt_root": {
+            "type": "string"
+          },
+          "autoexec": {
+            "const": false
+          },
+          "output": {
+            "type": "string"
+          },
+          "adapter": {
+            "type": "string"
+          },
+          "settings": {
+            "type": "object"
+          },
+          "motion": {
+            "type": "array"
+          },
+          "overwrite": {
+            "const": false
+          }
+        },
+        "required": [
+          "job_id",
+          "attempt_id",
+          "binding_sha256",
+          "source",
+          "attempt_root",
+          "autoexec",
+          "output",
+          "adapter",
+          "settings",
+          "motion",
+          "overwrite"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "svs_preview_still",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "attempt_id": {
+            "type": "string"
+          },
+          "binding_sha256": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object"
+          },
+          "attempt_root": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          },
+          "frame": {
+            "type": "integer"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "autoexec": {
+            "const": false
+          },
+          "overwrite": {
+            "const": false
+          }
+        },
+        "required": [
+          "job_id",
+          "attempt_id",
+          "binding_sha256",
+          "source",
+          "attempt_root",
+          "output",
+          "frame",
+          "width",
+          "height",
+          "autoexec",
+          "overwrite"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "svs_scene_save_copy",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "attempt_id": {
+            "type": "string"
+          },
+          "binding_sha256": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object"
+          },
+          "attempt_root": {
+            "type": "string"
+          },
+          "autoexec": {
+            "const": false
+          },
+          "output": {
+            "type": "string"
+          },
+          "overwrite": {
+            "const": false
+          }
+        },
+        "required": [
+          "job_id",
+          "attempt_id",
+          "binding_sha256",
+          "source",
+          "attempt_root",
+          "autoexec",
+          "output",
+          "overwrite"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

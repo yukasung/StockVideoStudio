@@ -217,8 +217,8 @@ class ContractTests(unittest.TestCase):
     def test_changed_source_or_pack_blocks_loading(self):
         review=self.review();pack=self.approve(review)
         # Simulate unauthorized external editing to prove hash/evidence mismatch detection.
-        p=self.root/pack;value=json.loads(p.read_text());value['terms'][0]['canonical']='tampered'
-        p.write_text(json.dumps(value))
+        p=self.root/pack;value=json.loads(p.read_text(encoding='utf-8'));value['terms'][0]['canonical']='tampered'
+        p.write_text(json.dumps(value),encoding='utf-8')
         with self.assertRaises(ContractError):self.library.approved_pack('categories','cybersecurity','v001')
         original=self.root/'catalog/keywords/sources/draft-source/original.txt'
         original.write_bytes(b'externally changed')
@@ -236,8 +236,8 @@ class ContractTests(unittest.TestCase):
     def test_modified_parent_draft_blocks_review(self):
         review=self.review()
         parent=self.root/'catalog/keywords/drafts/draft/v001.json'
-        value=json.loads(parent.read_text());value['changes_th']='เปลี่ยนภายหลัง'
-        parent.write_text(json.dumps(value))
+        value=json.loads(parent.read_text(encoding='utf-8'));value['changes_th']='เปลี่ยนภายหลัง'
+        parent.write_text(json.dumps(value),encoding='utf-8')
         with self.assertRaises(ContractError):self.approve(review)
 
     def test_seed_cannot_be_marked_approved(self):
